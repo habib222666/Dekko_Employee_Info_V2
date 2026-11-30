@@ -203,90 +203,184 @@ if (hashParams.get("access_token")) {
 ========================= */
 
 const DESIGNATION_RANK = new Map([
-    ["Executive Director (ED)", 1],
-    ["Chief Financial Officer (CFO)", 2],
-    ["Chief Marketing Officer (CMO)", 2],
+    ["Executive Director", 1],
+
+    ["Chief Financial Officer", 2],
+    ["Chief Marketing Officer", 2],
     ["Head of Operation", 2],
+    ["General Manager", 2],
+    ["General Manager & Head", 2],
+    ["Head of General Operations", 2],
+
     ["Head of Planning", 3],
-    ["Head of CS", 3],
     ["Head of Supply Chain Management", 3],
+    ["Head of HR & Administration", 3],
     ["Divisional Head", 3],
-    ["Deputy General Manager (DGM)", 4],
-    ["Asst. General Manager (AGM)", 5],
+    ["Head of CS", 3],
+
+    ["Deputy General Manager", 4],
+    ["Regional Sales Head (DGM)", 4],
+
+    ["Asst. General Manager", 5],
+    ["Team Lead AGM", 5],
+
     ["Sr. Manager", 6],
+    ["In Charge", 6],
+
     ["Manager", 7],
-    ["In Charge", 7],
+    ["Lab Manager", 7],
+
     ["Deputy Manager", 8],
+    ["Dy. Manager", 8],
+    ["Regional Team Lead", 8],
+
+    ["Assistant Manager", 9],
     ["Asst. Manager", 9],
     ["CS Team Lead", 9],
     ["Team Lead", 9],
-    ["Regional Team Lead", 9],
+
     ["Sr. Executive", 10],
-    ["Supply Chain Analyst", 11],
     ["Sr. Designer", 10],
+    ["Sr. Creative Designer", 10],
+    ["Sr. Supervisor", 10],
+    ["Sr. Production Officer", 10],
+    ["Sr. Welfare Officer", 10],
+    ["Sr. Assistant", 10],
+    ["Sr. Operator", 10],
+    ["Sr. Proof Reader", 10],
+
     ["Executive", 11],
+    ["Executive-ECR", 11],
     ["Designer", 11],
     ["Graphics Designer", 11],
     ["3D Designer", 11],
     ["Fashion Designer", 11],
     ["Interior Designer", 11],
+    ["Creative Designer", 11],
+    ["Supply Chain Analyst", 11],
+    ["Supervisor", 11],
+    ["Medical Officer", 11],
+    ["Chemist", 11],
+    ["Operator", 11],
+    ["Sub Assistant Engineer", 11],
+    ["Sub Asst. Engineer", 11],
+
     ["Jr. Executive", 12],
     ["Jr. Merchandiser", 12],
-    ["Data Management Officer (DMO)", 13],
+    ["Jr. Supervisor", 12],
+    ["Jr. Operator", 12],
+
+    ["Data Management Officer", 13],
     ["Pattern Master", 13],
-    ["Messenger", 14],
-    ["Office Assistant", 14],
-    ["Driver", 15],
-    ["Delivery Man", 16],
-    ["Intern", 17]
+    ["Data Entry Operator", 13],
+    ["Computer Operator", 13],
+    ["Store Keeper", 13],
+    ["Jr. Operator (Store)", 13],
+
+    ["Intern", 14],
+
+    ["Messenger", 15],
+    ["Office Assistant", 15],
+
+    ["Driver", 16],
+
+    ["Delivery Man", 17]
 ]);
 
 const DESIGNATION_ORDER = [...DESIGNATION_RANK.keys()];
 
 const DESIGNATION_ALIASES = new Map([
-    ["executive director", "Executive Director (ED)"],
-    ["ed", "Executive Director (ED)"],
-    ["chief financial officer", "Chief Financial Officer (CFO)"],
-    ["cfo", "Chief Financial Officer (CFO)"],
-    ["chief marketing officer", "Chief Marketing Officer (CMO)"],
-    ["cmo", "Chief Marketing Officer (CMO)"],
+    ["executive director (ed)", "Executive Director"],
+    ["chief financial officer (cfo)", "Chief Financial Officer"],
+    ["chief marketing officer (cmo)", "Chief Marketing Officer"],
+    ["deputy general manager (dgm)", "Deputy General Manager"],
+    ["asst. general manager (agm)", "Asst. General Manager"],
+    ["data management officer (dmo)", "Data Management Officer"],
+    ["executive director", "Executive Director"],
+    ["ed", "Executive Director"],
+
+    ["chief financial officer", "Chief Financial Officer"],
+    ["cfo", "Chief Financial Officer"],
+    ["chief marketing officer", "Chief Marketing Officer"],
+    ["cmo", "Chief Marketing Officer"],
     ["head of operation", "Head of Operation"],
+    ["general manager", "General Manager"],
+    ["general manager & head", "General Manager & Head"],
+    ["head of general operations", "Head of General Operations"],
+
     ["head of planning", "Head of Planning"],
-    ["head of cs", "Head of CS"],
     ["head of supply chain management", "Head of Supply Chain Management"],
+    ["head of hr & administration", "Head of HR & Administration"],
     ["divisional head", "Divisional Head"],
-    ["deputy general manager", "Deputy General Manager (DGM)"],
-    ["regional sales head (dgm)", "Deputy General Manager (DGM)"],
-    ["dgm", "Deputy General Manager (DGM)"],
-    ["asst. general manager", "Asst. General Manager (AGM)"],
-    ["agm", "Asst. General Manager (AGM)"],
+    ["head of cs", "Head of CS"],
+
+    ["deputy general manager", "Deputy General Manager"],
+    ["dgm", "Deputy General Manager"],
+    ["regional sales head (dgm)", "Regional Sales Head (DGM)"],
+
+    ["asst. general manager", "Asst. General Manager"],
+    ["agm", "Asst. General Manager"],
+    ["team lead agm", "Team Lead AGM"],
+
     ["sr. manager", "Sr. Manager"],
-    ["manager", "Manager"],
     ["in charge", "In Charge"],
+
+    ["manager", "Manager"],
+    ["lab manager", "Lab Manager"],
+
     ["deputy manager", "Deputy Manager"],
+    ["dy. manager", "Dy. Manager"],
+    ["regional team lead", "Regional Team Lead"],
+
+    ["assistant manager", "Assistant Manager"],
     ["asst. manager", "Asst. Manager"],
     ["cs team lead", "CS Team Lead"],
     ["team lead", "Team Lead"],
-    ["regional team lead", "Regional Team Lead"],
+
     ["sr. executive", "Sr. Executive"],
-    ["supply chain analyst", "Supply Chain Analyst"],
     ["sr. designer", "Sr. Designer"],
+    ["sr. creative designer", "Sr. Creative Designer"],
+    ["sr. supervisor", "Sr. Supervisor"],
+    ["sr. production officer", "Sr. Production Officer"],
+    ["sr. welfare officer", "Sr. Welfare Officer"],
+    ["sr. assistant", "Sr. Assistant"],
+    ["sr. operator", "Sr. Operator"],
+    ["sr. proof reader", "Sr. Proof Reader"],
+
     ["executive", "Executive"],
+    ["executive-ecr", "Executive-ECR"],
     ["designer", "Designer"],
     ["graphics designer", "Graphics Designer"],
     ["3d designer", "3D Designer"],
     ["fashion designer", "Fashion Designer"],
     ["interior designer", "Interior Designer"],
+    ["creative designer", "Creative Designer"],
+    ["supply chain analyst", "Supply Chain Analyst"],
+    ["supervisor", "Supervisor"],
+    ["medical officer", "Medical Officer"],
+    ["chemist", "Chemist"],
+    ["operator", "Operator"],
+    ["sub assistant engineer", "Sub Assistant Engineer"],
+    ["sub asst. engineer", "Sub Asst. Engineer"],
+
     ["jr. executive", "Jr. Executive"],
     ["jr. merchandiser", "Jr. Merchandiser"],
-    ["data management officer", "Data Management Officer (DMO)"],
-    ["dmo", "Data Management Officer (DMO)"],
+    ["jr. supervisor", "Jr. Supervisor"],
+    ["jr. operator", "Jr. Operator"],
+
+    ["data management officer", "Data Management Officer"],
+    ["dmo", "Data Management Officer"],
     ["pattern master", "Pattern Master"],
+    ["data entry operator", "Data Entry Operator"],
+    ["computer operator", "Computer Operator"],
+    ["store keeper", "Store Keeper"],
+    ["jr. operator (store)", "Jr. Operator (Store)"],
+
+    ["intern", "Intern"],
     ["messenger", "Messenger"],
     ["office assistant", "Office Assistant"],
     ["driver", "Driver"],
-    ["delivery man", "Delivery Man"],
-    ["intern", "Intern"]
+    ["delivery man", "Delivery Man"]
 ]);
 
 function normalizeDesignation(designation) {
