@@ -1109,7 +1109,9 @@ async function setupDetailsEdit(employee, source, previousPage) {
         const isAdmin = await verifyEmployeeAdminAccess();
 
         const params = new URLSearchParams({
-            select: "employee_no,employee_name,designation,company,department,phone_official,personal_no,email_official,pabx_number,blood_group,joining_date,birthday_text,date_of_birth,nid,tin_no,bank_name,account_no",
+            select: isAdmin
+                ? "employee_no,employee_name,designation,company,department,phone_official,personal_no,email_official,pabx_number,blood_group,joining_date,birthday_text,date_of_birth,nid,tin_no,bank_name,account_no"
+                : "employee_no,employee_name,designation,company,department,phone_official,email_official,pabx_number,blood_group,joining_date,birthday_text,date_of_birth",
             employee_no: "eq." + employeeNo,
             limit: "1"
         });
@@ -1182,6 +1184,9 @@ async function setupDetailsEdit(employee, source, previousPage) {
             ["account_no", "Account No.", "text"]
         ];
 
+        const privateFields = new Set([
+            "personal_no", "nid", "tin_no", "bank_name", "account_no"
+        ]);
         const inputs = {};
 
         fields.forEach(([key, labelText, type]) => {
@@ -1192,7 +1197,10 @@ async function setupDetailsEdit(employee, source, previousPage) {
             const input = document.createElement("input");
             input.type = type;
             input.name = key;
-            input.value = record[key] == null ? "" : String(record[key]);
+            input.value = !isAdmin && privateFields.has(key)
+                ? ""
+                : (record[key] == null ? "" : String(record[key]));
+            if (!isAdmin && privateFields.has(key)) input.readOnly = true;
 
             if (type === "date" && input.value) {
                 input.value = input.value.slice(0, 10);
@@ -1328,8 +1336,10 @@ async function setupDetailsEdit(employee, source, previousPage) {
                 }
                 if (!isCurrentEmployee()) return;
 
+                const canEditPrivateFields = await verifyEmployeeAdminAccess();
                 const payload = {};
                 fields.forEach(([key, labelText, type]) => {
+                    if (!canEditPrivateFields && privateFields.has(key)) return;
                     const value = inputs[key].value.trim();
                     payload[key] = type === "date" ? (value || null) : value;
                 });
@@ -3863,6 +3873,16 @@ function setupEmployeeForm(config) {
 
     if (!button || !form || !saveButton || !editButton || !status) return;
 
+    const privateFieldSuffixes = ["PersonalNo", "Nid", "Tin", "BankName", "AccountNo"];
+    function applyPrivateFieldAccess(isAdmin) {
+        privateFieldSuffixes.forEach(suffix => {
+            const input = field(suffix);
+            if (!input) return;
+            input.readOnly = !isAdmin;
+            if (!isAdmin) input.value = "";
+        });
+    }
+
     let editingEmployeeNo = null;
     let lastSavedEmployee = null;
 
@@ -3875,6 +3895,12 @@ function setupEmployeeForm(config) {
 
         setEmployeeAdminPanelVisible(true);
         const opening = form.style.display === "none";
+        if (opening && editingEmployeeNo === null) {
+            privateFieldSuffixes.forEach(suffix => {
+                const input = field(suffix);
+                if (input) input.readOnly = false;
+            });
+        }
         form.style.display = opening ? "block" : "none";
         button.textContent = opening ? config.closeLabel : config.openLabel;
     });
@@ -3885,6 +3911,7 @@ function setupEmployeeForm(config) {
             alert("Authorized Employee Management account required.");
             return;
         }
+        const isAdmin = await verifyEmployeeAdminAccess();
         if (!lastSavedEmployee) return;
 
         const employee = lastSavedEmployee;
@@ -3912,6 +3939,7 @@ function setupEmployeeForm(config) {
             if (input) input.value = value == null ? "" : String(value);
         });
 
+        applyPrivateFieldAccess(isAdmin);
         editingEmployeeNo = String(employee.employee_no);
         saveButton.textContent = "Update Employee";
         status.textContent = "Edit the details, then select Update Employee to save changes.";
@@ -3949,6 +3977,7 @@ function setupEmployeeForm(config) {
         }
 
         const isEditing = editingEmployeeNo !== null;
+        const isAdmin = await verifyEmployeeAdminAccess();
         const payload = {
             employee_name: employeeName,
             designation: read("Designation"),
@@ -3967,6 +3996,14 @@ function setupEmployeeForm(config) {
             bank_name: read("BankName"),
             account_no: read("AccountNo")
         };
+
+        if (isEditing && !isAdmin) {
+            delete payload.personal_no;
+            delete payload.nid;
+            delete payload.tin_no;
+            delete payload.bank_name;
+            delete payload.account_no;
+        }
 
         saveButton.disabled = true;
         saveButton.textContent = isEditing ? "Updating..." : "Saving...";
