@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIVE TEST - Employee App</title>
+<link rel="stylesheet" href="style.css?v=20261122birthdayexport2">
+<link rel="stylesheet" href="salary-layout.css?v=20261112payslipscreenmatch1">
+<link rel="stylesheet" href="theme.css?v=20261108darkcalendar3">
+
+<style id="employeeStandaloneStyles">
+body.employee-standalone #listPage,
+body.employee-standalone #adminPage,
+body.employee-standalone #headOfficeLayoutPage,
+body.employee-standalone #organogramPage,
+body.employee-standalone #holidayCalendarPage,
+body.employee-standalone #allEmployeesPage,
+body.employee-standalone #departmentPage,
+body.employee-standalone #emailSignaturePage,
+body.employee-standalone #favoritePage,
+body.employee-standalone #birthdayPage,
+body.employee-standalone #employeePabxListPage,
+body.employee-standalone #salaryPage,
+body.employee-standalone #paySlipPage {
+    display: none !important;
+}
+body.employee-standalone #loginBackButton,
+body.employee-standalone #createEmployeeMenuBackButton {
+    display: none !important;
+}
+body.employee-standalone #createEmployeeMenuPage .employee-standalone-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin: 0 0 24px;
+}
+body.employee-standalone #createEmployeeMenuPage .employee-standalone-menu-header > h1 {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    text-align: left;
+    font-size: clamp(18px, 3vw, 26px);
+}
+body.employee-standalone .employee-standalone-logout {
+    display: inline-block;
+    position: static;
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 36px;
+    margin: 0;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 10000;
+}
+body[data-employee-standalone-source="headoffice"] #addFactoryEmployeeMenuButton,
+body[data-employee-standalone-source="headoffice"] #addFactoryEmployeePage,
+body[data-employee-standalone-source="factory"] #addHeadOfficeEmployeeMenuButton,
+body[data-employee-standalone-source="factory"] #addHeadOfficeEmployeePage {
+    display: none !important;
+}
+</style>
+
+
+<style id="employeeSquareCropStyles">
+#photoCropEditor {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    background: #f8fafc;
+}
+#photoCropEditor[hidden] { display: none !important; }
+#photoCropEditor h3 { margin: 0 0 12px; color: #1e293b; }
+#photoCropCanvas {
+    display: block;
+    width: min(100%, 320px);
+    aspect-ratio: 1 / 1;
+    height: auto;
+    margin: 0 auto 14px;
+    border: 2px solid #2563eb;
+    border-radius: 8px;
+    background: #e2e8f0;
+    touch-action: none;
+    cursor: grab;
+}
+#photoCropCanvas:active { cursor: grabbing; }
+#photoCropEditor .crop-zoom-label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: 600;
+}
+#photoCropZoom { width: 100%; }
+#photoCropEditor .crop-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+#photoCropEditor .crop-actions button { margin-top: 0; }
+#photoCropCancel { background: #64748b; }
+#photoCropConfirm { background: #15803d; }
+#uploadPhotoButton[hidden] { display: none !important; }
+</style>
+
+</head>
+
+<body data-employee-standalone-source="headoffice">
+
+
+<div id="listPage">
+
+<div id="dashboardTopActions">
+<div class="welcome-badge">Corporate HR Portal</div>
+<button id="adminButton" type="button">Admin Login</button>
+<button id="dekkoThemeToggle" type="button">☾ Dark Mode</button>
+</div>
+
+<div id="appTitle">
+    <div class="welcome-title">Welcome to Dekko Employee Info!</div>
+    <div class="welcome-subtitle">Explore employee records, organizational directory, birthday calendars, and department details quickly and effortlessly.</div>
+</div>
+
+<div id="departmentSection">
+    <div id="departmentHeader">
+<button id="allEmployeesButton"><span class="dashboard-icon"><svg class="employee-group-icon" viewBox="0 0 48 36" aria-label="3 people" role="img">
+<circle cx="24" cy="8" r="5" fill="currentColor"/>
+<circle cx="10" cy="12" r="3.5" fill="currentColor"/>
+<circle cx="38" cy="12" r="3.5" fill="currentColor"/>
+<path d="M14 32v-5c0-5 4-8 10-8s10 3 10 8v5z" fill="currentColor"/>
+<path d="M2 30v-4c0-4 3-7 8-7 2 0 4 1 5 2-2 2-3 4-3 7v2z" fill="currentColor"/>
+<path d="M46 30v-4c0-4-3-7-8-7-2 0-4 1-5 2 2 2 3 4 3 7v2z" fill="currentColor"/>
+</svg></span><span class="dashboard-label"><span class="dashboard-kicker">Staff</span><span class="dashboard-title">All Employees</span><span class="dashboard-subtitle">Head Office Corporate</span></span></button>
+
+        <button id="allDepartmentsButton"><span class="dashboard-icon">🏢</span><span class="dashboard-label"><span class="dashboard-kicker">Depts</span><span class="dashboard-title">All Departments</span><span class="dashboard-subtitle">Head Office Division</span></span></button>
+
+        <button id="favoriteEmployeesButton"><span class="dashboard-icon">❤️</span><span class="dashboard-label"><span class="dashboard-kicker">Saved</span><span class="dashboard-title">Favorite Employees</span><span class="dashboard-subtitle">Quick Access Contacts</span></span></button>
+
+        <button id="employeePabxDashboardButton" type="button">
+            <span class="dashboard-icon">☎️</span>
+            <span class="dashboard-label">
+                <span class="dashboard-kicker">DIRECTORY</span>
+                <span class="dashboard-title">Employee PABX List</span>
+                <span class="dashboard-subtitle">Head Office &amp; Factory Contacts</span>
+            </span>
+        </button>
+
+        <button id="birthdayButton"><span class="dashboard-icon">🎂</span><span class="dashboard-label"><span class="dashboard-kicker">This Week</span><span class="dashboard-title">Birthday Calendar</span><span class="dashboard-subtitle">Upcoming Celebrations</span></span></button>
+
+        <button id="holidayCalendarButton"><span class="dashboard-icon holiday-today-icon"><span id="holidayTodayDate"></span></span><span class="dashboard-label"><span class="dashboard-kicker">2026 CALENDAR</span><span class="dashboard-title">Holiday Calendar</span><span class="dashboard-subtitle">Annual Scheduled Holidays</span></span></button>
+
+        <button id="organogramButton"><span class="dashboard-icon"><svg class="organogram-dashboard-icon" viewBox="0 0 48 40" aria-label="Organization Chart" role="img">
+<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 12v7M11 19h26M11 19v5M24 19v5M37 19v5"/>
+<rect x="17" y="2" width="14" height="10" rx="2" fill="currentColor" stroke="none"/>
+<rect x="3" y="24" width="16" height="12" rx="2" fill="currentColor" stroke="none"/>
+<rect x="16" y="24" width="16" height="12" rx="2" fill="currentColor" stroke="none"/>
+<rect x="29" y="24" width="16" height="12" rx="2" fill="currentColor" stroke="none"/>
+</g>
+</svg></span><span class="dashboard-label"><span class="dashboard-kicker">HEAD OFFICE</span><span class="dashboard-title">Organogram</span><span class="dashboard-subtitle">Company Hierarchy Tree</span></span></button>
+
+        <button id="emailSignatureDashboardButton" type="button">
+            <span class="dashboard-icon">✉️</span>
+            <span class="dashboard-label">
+                <span class="dashboard-kicker">COMMUNICATION</span>
+                <span class="dashboard-title">E-mail Signature</span>
+                <span class="dashboard-subtitle">Head Office &amp; Factory</span>
+            </span>
+        </button>
+
+        <button id="salaryButton"><span class="dashboard-icon">💰</span><span class="dashboard-label"><span class="dashboard-kicker">ADMIN ONLY</span><span class="dashboard-title">Salary Portal</span><span class="dashboard-subtitle">Confidential Payslips & Tax</span></span></button>
+
+        <button id="createNewEmployeeButton" type="button"><span class="dashboard-icon">➕</span><span class="dashboard-label"><span class="dashboard-kicker">ADMIN ONLY</span><span class="dashboard-title">Create New Employee</span><span class="dashboard-subtitle">Add or Update Employee</span></span></button>
+
+        <button id="headOfficeLayoutButton" type="button">
+            <span class="dashboard-icon">🏢</span>
+            <span class="dashboard-label">
+                <span class="dashboard-kicker">HEAD OFFICE</span>
+                <span class="dashboard-title">Head Office Layout</span>
+                <span class="dashboard-subtitle">8th &amp; 6th Floor Seating Plans</span>
+            </span>
+        </button>
+
+        <button id="allFactoryEmployeesButton" type="button"><span class="dashboard-icon"><svg class="employee-group-icon" viewBox="0 0 48 36" aria-label="5 people" role="img">
+<circle cx="24" cy="7" r="5" fill="currentColor"/>
+<circle cx="15" cy="11" r="3.8" fill="currentColor"/>
+<circle cx="33" cy="11" r="3.8" fill="currentColor"/>
+<circle cx="5.5" cy="14" r="3" fill="currentColor"/>
+<circle cx="42.5" cy="14" r="3" fill="currentColor"/>
+<path d="M15 32v-5c0-5 4-8 9-8s9 3 9 8v5z" fill="currentColor"/>
+<path d="M7 32v-4c0-4 3-7 8-7 1 0 2 0 3 1-2 2-3 4-3 7v3z" fill="currentColor"/>
+<path d="M41 32v-4c0-4-3-7-8-7-1 0-2 0-3 1 2 2 3 4 3 7v3z" fill="currentColor"/>
+<path d="M0 30v-3c0-3 2-5 5-5 2 0 3 1 4 2-1 2-2 4-2 6z" fill="currentColor"/>
+<path d="M48 30v-3c0-3-2-5-5-5-2 0-3 1-4 2 1 2 2 4 2 6z" fill="currentColor"/>
+</svg></span><span class="dashboard-label"><span class="dashboard-kicker">Staff</span><span class="dashboard-title">All Employees</span><span class="dashboard-subtitle">Factory & Production Units</span></span></button>
+
+    </div>
+    <section id="homeBirthdaySection" aria-labelledby="homeBirthdayTitle">
+        <h2 id="homeBirthdayTitle">🎂 Birthday Celebrations</h2>
+        <h3 class="home-birthday-subtitle">Upcoming Next 7 Days</h3>
+        <div id="homeBirthdayList" class="home-birthday-list">
+            <p class="home-birthday-empty">Loading birthdays...</p>
+        </div>
+    </section>
+
+</div>
+
+<div id="headOfficeLayoutPage" class="head-office-layout-page" style="display:none;">
+    <header class="head-office-layout-header">
+        <button id="headOfficeLayoutBackButton" type="button">← Back</button>
+        <div>
+            <h1>Head Office Layout</h1>
+            <p>Dekko Accessories Ltd. · Head Office</p>
+        </div>
+    </header>
+
+    <main class="head-office-layout-content">
+        <div id="headOfficeLayoutFloorCards" class="head-office-floor-grid">
+            <button type="button" class="head-office-floor-card" data-floor="8th-floor">
+                <span class="head-office-floor-icon">🏢</span>
+                <span class="head-office-floor-title">8th Floor</span>
+                <span class="head-office-floor-subtitle">View Seating Layouts</span>
+            </button>
+            <button type="button" class="head-office-floor-card" data-floor="6th-floor">
+                <span class="head-office-floor-icon">🏢</span>
+                <span class="head-office-floor-title">6th Floor</span>
+                <span class="head-office-floor-subtitle">View Seating Layouts</span>
+            </button>
+        </div>
+
+        <section id="headOfficeLayoutSlots" class="head-office-layout-slots" style="display:none;">
+            <h2 id="headOfficeLayoutSlotsTitle">Select a Layout</h2>
+            <div id="headOfficeLayoutSlotGrid" class="head-office-layout-slot-grid"></div>
+            <div class="head-office-layout-manage-actions">
+                <button id="headOfficeLayoutAddButton" type="button" style="display:none;">+ Add New Layout</button>
+                <p id="headOfficeLayoutManageStatus" role="status" aria-live="polite"></p>
+            </div>
+            <button id="headOfficeLayoutBackToFloors" type="button">All Floors</button>
+        </section>
+
+        <section id="headOfficeLayoutViewer" class="head-office-layout-viewer" style="display:none;">
+            <h2 id="headOfficeLayoutFloorTitle">Floor Layout</h2>
+            <div id="headOfficeLayoutStatus" role="status" aria-live="polite">Loading layout...</div>
+            <div id="headOfficeLayoutPreview"></div>
+            <div class="head-office-layout-actions">
+                <a id="headOfficeLayoutDownload" href="#" download style="display:none;">Download Layout</a>
+                <button id="headOfficeLayoutBackToSlots" type="button">All Layouts</button>
+            </div>
+            <div id="headOfficeLayoutAdminPanel" style="display:none;">
+                <h3>Admin: Upload / Replace Layout</h3>
+                <input id="headOfficeLayoutFile" type="file" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf">
+                <button id="headOfficeLayoutUploadButton" type="button">Upload / Replace</button>
+                <p id="headOfficeLayoutUploadStatus" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="organogramPage" class="organogram-page" style="display:none;">
+    <header class="organogram-header">
+        <button id="organogramBackButton" class="organogram-back" type="button">
+            <span aria-hidden="true">←</span> Back
+        </button>
+        <div class="organogram-heading">
+            <div class="organogram-icon" aria-hidden="true">
+    <svg class="organogram-page-icon" viewBox="0 0 48 40" aria-label="Organization Chart" role="img">
+        <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 12v7M11 19h26M11 19v5M24 19v5M37 19v5"/>
+            <rect x="17" y="2" width="14" height="10" rx="2" fill="currentColor" stroke="none"/>
+            <rect x="3" y="24" width="16" height="12" rx="2" fill="currentColor" stroke="none"/>
+            <rect x="16" y="24" width="16" height="12" rx="2" fill="currentColor" stroke="none"/>
+            <rect x="29" y="24" width="16" height="12" rx="2" fill="currentColor" stroke="none"/>
+        </g>
+    </svg>
+</div>
+            <div>
+                <h1>Organogram</h1>
+                <p>Dekko Accessories Ltd. · Head Office</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="organogram-content">
+        <section class="organogram-card">
+            <div class="organogram-toolbar">
+                <div>
+                    <h2>Organization Structure</h2>
+                    <p>Chairman → Executive Director → Department Heads → Employees</p>
+                </div>
+                <div class="organogram-toolbar-actions">
+                    <button id="organogramEditButton" type="button"
+                        class="organogram-action" style="display:none;">Edit Organogram</button>
+                    <div id="organogramCreatePanel" class="organogram-create-panel"
+                        style="display:none;" aria-label="Create a new organogram">
+                        <button id="organogramCreateButton" type="button"
+                            class="organogram-action">Create New Organogram</button>
+                        <button id="organogramRenameButton" type="button"
+                            class="organogram-action">Rename Organogram</button>
+                        <span id="organogramCreateStatus" role="status"
+                            aria-live="polite"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="organogram-selector">
+                <label for="organogramSelect">Choose Organogram</label>
+                <select id="organogramSelect" aria-label="Choose Organogram">
+                    <option value="Organogram-Marketing">Organogram-Marketing</option>
+                    <option value="Organogram-Admin">Organogram-Admin</option>
+                    <option value="Organogram-CRD">Organogram-CRD</option>
+                    <option value="Organogram-Commercial">Organogram-Commercial</option>
+                </select>
+            </div>
+            <div id="organogramStatus" class="organogram-status" role="status"
+                aria-live="polite">Loading organization structure...</div>
+            <div id="organogramZoomControls" class="organogram-zoom-controls"
+                aria-label="Organogram zoom controls">
+                <button id="organogramZoomOut" type="button" aria-label="Zoom out">−</button>
+                <button id="organogramZoomReset" type="button">100%</button>
+                <button id="organogramZoomIn" type="button" aria-label="Zoom in">+</button>
+            </div>
+
+            <section id="organogramAdminPanel" class="organogram-admin-panel"
+                style="display:none;" aria-label="Edit organization structure">
+                <h3 id="organogramFormTitle">Manage Organization Structure</h3>
+
+                <form id="organogramForm" class="organogram-form">
+                    <input id="organogramRecordId" type="hidden">
+
+                    <label for="organogramNodeType">Position type</label>
+                    <select id="organogramNodeType" required>
+                        <option value="chairman">Chairman</option>
+                        <option value="executive_director">Executive Director</option>
+                        <option value="chief_marketing_officer">Chief Marketing Officer</option>
+                        <option value="department_head">Department Head</option>
+                    </select>
+
+                    <label for="organogramEmployeeSelect">Select employee (optional for top positions)</label>
+                    <input id="organogramEmployeeSearch" type="text"
+                        list="organogramEmployeeSuggestions" autocomplete="off"
+                        placeholder="Type part of an employee name...">
+                    <datalist id="organogramEmployeeSuggestions"></datalist>
+                    <select id="organogramEmployeeSelect" style="display:none;"
+                        aria-hidden="true" tabindex="-1">
+                        <option value="">Choose an employee</option>
+                    </select>
+
+                    <label for="organogramName">Name</label>
+                    <input id="organogramName" type="text" maxlength="150"
+                        placeholder="Leave blank for Chairman">
+
+                    <label for="organogramDesignation">Designation</label>
+                    <input id="organogramDesignation" type="text" maxlength="150"
+                        placeholder="Enter designation">
+
+                    <div id="organogramDepartmentField">
+                        <label for="organogramDepartment">Department</label>
+                        <input id="organogramDepartment" type="text"
+                            list="organogramDepartmentOptions" maxlength="150"
+                            placeholder="Choose or type department" autocomplete="off">
+                        <datalist id="organogramDepartmentOptions"></datalist>
+                    </div>
+
+                    <label for="organogramParent">Reports to</label>
+                    <select id="organogramParent">
+                        <option value="">Top level</option>
+                    </select>
+
+                    <label for="organogramSortOrder">Display order</label>
+                    <input id="organogramSortOrder" type="number" value="0" min="0" step="1">
+
+                    <div class="organogram-form-actions">
+                        <button id="organogramSaveButton" class="organogram-action"
+                            type="submit">Save Position</button>
+                        <button id="organogramCancelButton" class="organogram-cancel"
+                            type="button">Cancel</button>
+                    </div>
+                    <p id="organogramAdminStatus" role="status" aria-live="polite"></p>
+                </form>
+
+                <h3>Saved Positions</h3>
+                <div id="organogramAdminList"></div>
+            </section>
+
+            <div id="organogramTree" class="organogram-tree"
+                aria-label="Head Office organization chart"></div>
+        </section>
+    </main>
+</div>
+
+<div id="holidayCalendarPage" class="holiday-calendar-page" style="display:none;">
+    <header class="holiday-calendar-header">
+        <button id="holidayCalendarBackButton" class="holiday-calendar-back">
+            <span aria-hidden="true">←</span> Back
+        </button>
+        <div class="holiday-calendar-heading">
+            <div class="holiday-calendar-icon holiday-page-today-icon" aria-label="Today"><span id="holidayPageTodayDay"></span><span id="holidayPageTodayMonth"></span></div>
+            <div>
+                <h1>Holiday Calendar</h1>
+                <p>Government &amp; Office Holidays</p>
+            </div>
+        </div>
+    </header>
+    <main class="holiday-calendar-content">
+        <section class="holiday-calendar-card">
+            <div class="holiday-calendar-controls">
+                <label for="holidayCalendarYear">Calendar year</label>
+                <select id="holidayCalendarYear" aria-label="Calendar year"></select>
+            </div>
+
+            <section class="holiday-calendar-month-box" aria-label="Choose a month">
+  <h2 class="holiday-calendar-box-title">Select Month</h2>
+  <div id="holidayCalendarMonths" class="holiday-calendar-months"
+                 aria-label="Select month"></div>
+</section>
+
+            <section class="holiday-calendar-month-box holiday-calendar-date-box" aria-label="Monthly calendar">
+<div id="holidayCalendarStatus" role="status" aria-live="polite">
+                Loading holiday calendar...
+            </div>
+
+
+            <div class="holiday-calendar-weekdays" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span>
+                <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+
+            <div id="holidayCalendarGrid" class="holiday-calendar-grid"
+                 aria-label="Monthly calendar"></div>
+        </section>
+        <div id="holidayCalendarSummary" class="holiday-calendar-summary"></div>
+        <h2 id="holidayCalendarMonthTitle" class="holiday-calendar-selected-month">November 2026</h2>
+        <div class="holiday-calendar-legend">
+
+    <div class="holiday-detail-box government">
+        <h3><i class="holiday-dot government"></i> Govt. Holiday</h3>
+        <div id="holidayGovernmentList" class="holiday-detail-list"></div>
+    </div>
+
+<div class="holiday-detail-box weekly">
+        <h3><i class="holiday-dot weekly"></i> Weekly Holiday</h3>
+        <div id="holidayWeeklyList" class="holiday-detail-list"></div>
+    </div>
+
+<div class="holiday-detail-box office">
+        <h3><i class="holiday-dot office"></i> Office Holiday</h3>
+        <div id="holidayOfficeList" class="holiday-detail-list"></div>
+    </div>
+
+    <div class="holiday-special-note">
+        <i class="holiday-dot special-working"></i> Special Working Day
+    </div>
+
+</div>
+
+            <section class="holiday-calendar-events">
+                <h2>Special Working Days &amp; Other Entries</h2>
+                <div id="holidayCalendarEventList"></div>
+            </section>
+
+            <section id="holidayCalendarAdmin" class="holiday-calendar-admin"
+                     style="display:none;">
+                <h2 id="holidayCalendarFormTitle">Manage Holiday</h2>
+                <form id="holidayCalendarForm">
+                    <input type="hidden" id="holidayCalendarRecordId">
+
+                    <label for="holidayCalendarEventDate">Date</label>
+                    <input type="date" id="holidayCalendarEventDate" required>
+
+                    <label for="holidayCalendarEventType">Holiday type</label>
+                    <select id="holidayCalendarEventType" required>
+                        <option value="Government">Government Holiday</option>
+                        <option value="Office">Office Holiday</option>
+                        <option value="Weekly">Weekly Holiday</option>
+                        <option value="Special Working Day">Special Working Day</option>
+                    </select>
+
+                    <label for="holidayCalendarEventTitle">Title</label>
+                    <input type="text" id="holidayCalendarEventTitle"
+                           maxlength="150" placeholder="Holiday title" required>
+
+                    <label for="holidayCalendarEventDescription">Description</label>
+                    <textarea id="holidayCalendarEventDescription"
+                              maxlength="1000" rows="3"
+                              placeholder="Optional description"></textarea>
+
+                    <div class="holiday-calendar-admin-actions">
+                        <button type="submit" id="holidayCalendarSaveButton">Save Holiday</button>
+                        <button type="button" id="holidayCalendarCancelEdit"
+                                style="display:none;">Cancel Edit</button>
+                    </div>
+                    <p id="holidayCalendarAdminStatus" role="status"></p>
+                </form>
+            </section>
+        </section>
+    </main>
+</div>
+<img id="homeBottomLogo" src="assets/icons/Dekko%20icon-3.png?v=20261118" alt="Dekko logo">
+</div>
+
+<div id="allEmployeesPage" style="display:none;">
+    <button id="allEmployeesBackButton">← Back</button>
+    <h1>👥 All Employees</h1>
+
+    <div class="searchBox">
+        <input type="text" id="searchInput" placeholder="Search employee...">
+        <button id="clearSearch">Clear</button>
+    </div>
+
+    <div id="designationFilterBox">
+        <select id="designationFilter">
+            <option value="">All Designations</option>
+        </select>
+    </div>
+    <div id="departmentFilterBox">
+        <select id="departmentFilter">
+            <option value="">All Departments</option>
+        </select>
+    </div>
+
+    <div id="bloodGroupFilterBox">
+        <select id="bloodGroupFilter">
+            <option value="">All Blood Groups</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+        </select>
+    </div>
+
+
+    <div id="resultCount">Loading...</div>
+
+    <div id="employeeList"></div>
+</div>
+
+<div id="departmentPage" style="display:none;">
+    <button id="departmentBackButton">← Back</button>
+    <h1 id="departmentPageTitle">🏢 All Departments</h1>
+    <div id="departmentCards"></div>
+    <div id="departmentEmployeeList"></div>
+</div>
+
+<div id="emailSignaturePage" style="display:none;">
+    <button id="emailSignatureBackButton" type="button">← Back to Home</button>
+    <h1>✉️ E-mail Signature</h1>
+    <div id="emailSignatureDivisionChooser" class="email-signature-division-grid">
+        <button id="emailSignatureOldHeadOfficeButton" class="email-signature-division-card" type="button">
+            <span class="email-signature-division-icon">🏢</span>
+            <strong>Old Logo – Head Office</strong>
+            <small>Previous Head Office Signature Editor</small>
+        </button>
+        <button id="emailSignatureOldFactoryButton" class="email-signature-division-card" type="button">
+            <span class="email-signature-division-icon">🏭</span>
+            <strong>Old Logo – Factory</strong>
+            <small>Previous Factory Signature Editor</small>
+        </button>
+        <button id="emailSignatureHeadOfficeButton" class="email-signature-division-card" type="button">
+            <span class="email-signature-division-icon">🏢</span>
+            <strong>New Logo – Head Office</strong>
+            <small>Updated Head Office Signature Editor</small>
+        </button>
+        <button id="emailSignatureFactoryButton" class="email-signature-division-card" type="button">
+            <span class="email-signature-division-icon">🏭</span>
+            <strong>New Logo – Factory</strong>
+            <small>Updated Factory Signature Editor</small>
+        </button>
+    </div>
+    <div id="emailSignatureFrameWrap" style="display:none;">
+
+        <iframe id="emailSignatureFrame" title="Dekko E-mail Signature Editor"></iframe>
+    </div>
+</div>
+
+<div id="favoritePage" style="display:none;">
+    <button id="favoriteBackButton">← Back</button>
+    <h1>❤️ Favorite Employees</h1>
+    <div id="favoriteEmployeeList"></div>
+</div>
+
+<div id="birthdayPage" style="display:none;">
+<button id="birthdayBackButton">← Back</button>
+<h1>🎂 Birthday</h1>
+
+<div id="birthdayMonths">
+    <button data-month="1">January</button>
+    <button data-month="2">February</button>
+    <button data-month="3">March</button>
+    <button data-month="4">April</button>
+    <button data-month="5">May</button>
+    <button data-month="6">June</button>
+    <button data-month="7">July</button>
+    <button data-month="8">August</button>
+    <button data-month="9">September</button>
+    <button data-month="10">October</button>
+    <button data-month="11">November</button>
+    <button data-month="12">December</button>
+</div>
+
+<div id="birthdayExportActions" class="birthday-export-actions" style="display:none;">
+    <button type="button" id="birthdayPrintButton" class="birthday-print-btn">🖨️ Print</button>
+    <button type="button" id="birthdayExcelButton" class="birthday-excel-btn">📊 Download Excel</button>
+    <button type="button" id="birthdayPdfButton" class="birthday-pdf-btn">📄 Download PDF</button>
+</div>
+
+<div id="birthdayEmployeeList"></div>
+</div>
+
+
+<div id="detailsPage" style="display:none;">
+<button id="backButton">← Back</button>
+<h1>Employee Details</h1>
+<div id="employeeDetails"></div>
+</div>
+
+<div id="loginPage" style="display:none;">
+<button id="loginBackButton">← Back</button>
+<h1>Admin Login</h1>
+
+<div class="admin-card">
+
+<label>Email</label>
+<input type="email" id="adminEmail" placeholder="Admin email">
+
+<label>Password</label>
+<input type="password" id="adminPassword" placeholder="Password">
+
+<label style="display:flex;align-items:center;gap:8px;margin:12px 0;">
+    <input type="checkbox" id="rememberLogin" style="width:auto;">
+    Remember Login
+</label>
+
+<button id="loginButton">Login</button>
+<button id="forgotPasswordButton" type="button">Forgot Password?</button>
+
+<div id="loginStatus"></div>
+
+</div>
+</div>
+
+<div id="resetPasswordPage" style="display:none;">
+<button id="resetBackButton">← Back</button>
+<h1>Reset Password</h1>
+
+<div class="admin-card">
+
+<label>New Password</label>
+<input type="password" id="newPassword" placeholder="New password">
+
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword" placeholder="Confirm password">
+
+<button id="updatePasswordButton">Update Password</button>
+
+<div id="resetStatus"></div>
+
+</div>
+</div>
+
+<div id="adminPage" style="display:none;">
+
+<button id="adminBackButton">← Back</button>
+
+<h1>Admin</h1>
+
+
+<button id="logoutButton">Logout</button>
+
+<div class="admin-card">
+
+<h2>Employee Photo Upload</h2>
+
+<label for="employeeSearchInput">Search Employee</label>
+
+<div class="employee-photo-search">
+  <div class="employee-photo-search-row">
+    <input
+      type="search"
+      id="employeeSearchInput"
+      placeholder="Type employee name or ID..."
+      autocomplete="off"
+    >
+    <button type="button" id="employeeSearchButton">Search</button>
+  </div>
+  <div id="employeeSearchSuggestions" class="employee-search-suggestions" hidden></div>
+</div>
+
+<select id="employeeSelect" hidden aria-hidden="true">
+<option value="">Select employee</option>
+</select>
+
+<label>Select Photo</label>
+
+<input type="file" id="photoInput" accept="image/*">
+
+<button id="uploadPhotoButton">Upload Photo</button>
+
+<div id="uploadStatus"></div>
+
+<div id="photoCropEditor" hidden>
+    <h3>Crop &amp; Move Photo</h3>
+    <p>Drag the photo to adjust its position. Use Zoom to resize it.</p>
+    <canvas id="photoCropCanvas" width="320" height="320"></canvas>
+    <label class="crop-zoom-label" for="photoCropZoom">Zoom</label>
+    <input type="range" id="photoCropZoom" min="1" max="3" step="0.01" value="1">
+    <div class="crop-actions">
+        <button type="button" id="photoCropCancel">Cancel</button>
+        <button type="button" id="photoCropConfirm">Confirm &amp; Upload</button>
+    </div>
+</div>
+
+
+</div>
+
+<div class="admin-card" id="editExistingEmployeeCard">
+<h2>Edit Existing Employee</h2>
+
+<label for="editExistingEmployeeSource">Employee Category</label>
+<select id="editExistingEmployeeSource">
+<option value="headoffice">Head Office</option>
+<option value="factory">Factory</option>
+</select>
+
+<label for="editExistingEmployeeInput">Search Employee by Name or ID</label>
+<div class="edit-existing-search">
+  <input
+    type="search"
+    id="editExistingEmployeeInput"
+    placeholder="Type employee name or ID..."
+    autocomplete="off"
+  >
+  <button type="button" id="editExistingEmployeeSearch">Search</button>
+  <div
+    id="editExistingEmployeeSuggestions"
+    class="edit-existing-suggestions"
+    hidden
+  ></div>
+</div>
+
+<button type="button" id="editExistingEmployeeOpen" disabled>
+View Employee Details &amp; Edit
+</button>
+
+<div id="editExistingEmployeeStatus" role="status"
+     aria-live="polite"></div>
+</div>
+
+</div>
+
+<div id="employeeAddAdminOnly" style="display:none;">
+<div class="admin-card">
+
+<h2>Add New Employee (Head Office)</h2>
+
+<button id="showAddEmployeeButton"
+        type="button"
+        style="display:block !important;width:100%;background:#16a34a !important;color:white !important;">
+    + Add New Employee (Head Office)
+</button>
+
+<div id="addEmployeeForm"
+     style="display:none;margin-top:20px;">
+
+<div class="add-employee-row">
+<label>Employee Name</label>
+<input type="text" id="newEmployeeName" placeholder="Md. Habibur Rahman">
+</div>
+
+<div class="add-employee-row">
+<label>Designation</label>
+<input type="text" id="newEmployeeDesignation" placeholder="Asst. Manager">
+</div>
+
+<div class="add-employee-row">
+<label>Company</label>
+<input type="text" id="newEmployeeCompany" placeholder="Dekko Accessories Ltd.">
+</div>
+
+<div class="add-employee-row">
+<label>Employee ID</label>
+<input type="text" id="newEmployeeNo" placeholder="Employee ID">
+</div>
+
+<div class="add-employee-row">
+<label>Department</label>
+<input type="text" id="newEmployeeDepartment" placeholder="Department">
+</div>
+
+<div class="add-employee-row">
+<label>Official No.</label>
+<input type="text" id="newEmployeeOfficialNo" placeholder="Official No.">
+</div>
+
+<div class="add-employee-row">
+<label>Personal No.</label>
+<input type="text" id="newEmployeePersonalNo" placeholder="Personal No.">
+</div>
+
+<div class="add-employee-row">
+<label>Email Address</label>
+<input type="email" id="newEmployeeEmail" placeholder="Email Address">
+</div>
+
+<div class="add-employee-row">
+<label>PABX No.</label>
+<input type="text" id="newEmployeePabx" placeholder="PABX No.">
+</div>
+
+<div class="add-employee-row">
+<label>Blood Group</label>
+<input type="text" id="newEmployeeBloodGroup" placeholder="Blood Group">
+</div>
+
+<div class="add-employee-row">
+<label>Joining Date</label>
+<input type="date" id="newEmployeeJoiningDate">
+</div>
+
+<div class="add-employee-row">
+<label>Date of Birth</label>
+<input type="text" id="newEmployeeBirthday" placeholder="DD-MM">
+</div>
+
+<div class="add-employee-row">
+<label>NID No.</label>
+<input type="text" id="newEmployeeNid" placeholder="NID No.">
+</div>
+
+<div class="add-employee-row">
+<label>TIN No.</label>
+<input type="text" id="newEmployeeTin" placeholder="TIN No.">
+</div>
+
+<div class="add-employee-row">
+<label>Bank Name</label>
+<input type="text" id="newEmployeeBankName" placeholder="Bank Name">
+</div>
+
+<div class="add-employee-row">
+<label>Account No.</label>
+<input type="text" id="newEmployeeAccountNo" placeholder="Account No.">
+</div>
+
+<button id="saveNewEmployeeButton"
+        type="button"
+        style="display:block !important;width:100%;background:#2563eb !important;color:white !important;margin-top:20px;">
+    Save Employee
+</button>
+
+<button id="editLastSavedEmployeeButton" type="button" hidden style="display:none;width:100%;margin-top:12px;">Edit Last Saved Employee</button>
+<div id="addEmployeeStatus"
+     style="margin-top:12px;"></div>
+
+</div>
+
+</div>
+<div class="admin-card">
+
+<h2>Add New Employee (Factory)</h2>
+
+<button id="showAddFactoryEmployeeButton"
+        type="button"
+        style="display:block !important;width:100%;background:#0f766e !important;color:white !important;">
+    + Add New Employee (Factory)
+</button>
+
+<div id="addFactoryEmployeeForm"
+     style="display:none;margin-top:20px;">
+
+<div class="add-employee-row">
+<label>Employee Name</label>
+<input type="text" id="factoryNewEmployeeName" placeholder="Md. Habibur Rahman">
+</div>
+
+<div class="add-employee-row">
+<label>Designation</label>
+<input type="text" id="factoryNewEmployeeDesignation" placeholder="Asst. Manager">
+</div>
+
+<div class="add-employee-row">
+<label>Company</label>
+<input type="text" id="factoryNewEmployeeCompany" placeholder="Dekko Accessories Ltd.">
+</div>
+
+<div class="add-employee-row">
+<label>Employee ID</label>
+<input type="text" id="factoryNewEmployeeNo" placeholder="Employee ID">
+</div>
+
+<div class="add-employee-row">
+<label>Department</label>
+<input type="text" id="factoryNewEmployeeDepartment" placeholder="Department">
+</div>
+
+<div class="add-employee-row">
+<label>Official No.</label>
+<input type="text" id="factoryNewEmployeeOfficialNo" placeholder="Official No.">
+</div>
+
+<div class="add-employee-row">
+<label>Personal No.</label>
+<input type="text" id="factoryNewEmployeePersonalNo" placeholder="Personal No.">
+</div>
+
+<div class="add-employee-row">
+<label>Email Address</label>
+<input type="email" id="factoryNewEmployeeEmail" placeholder="Email Address">
+</div>
+
+<div class="add-employee-row">
+<label>PABX No.</label>
+<input type="text" id="factoryNewEmployeePabx" placeholder="PABX No.">
+</div>
+
+<div class="add-employee-row">
+<label>Blood Group</label>
+<input type="text" id="factoryNewEmployeeBloodGroup" placeholder="Blood Group">
+</div>
+
+<div class="add-employee-row">
+<label>Joining Date</label>
+<input type="date" id="factoryNewEmployeeJoiningDate">
+</div>
+
+<div class="add-employee-row">
+<label>Date of Birth</label>
+<input type="text" id="factoryNewEmployeeBirthday" placeholder="DD-MM">
+</div>
+
+<div class="add-employee-row">
+<label>NID No.</label>
+<input type="text" id="factoryNewEmployeeNid" placeholder="NID No.">
+</div>
+
+<div class="add-employee-row">
+<label>TIN No.</label>
+<input type="text" id="factoryNewEmployeeTin" placeholder="TIN No.">
+</div>
+
+<div class="add-employee-row">
+<label>Bank Name</label>
+<input type="text" id="factoryNewEmployeeBankName" placeholder="Bank Name">
+</div>
+
+<div class="add-employee-row">
+<label>Account No.</label>
+<input type="text" id="factoryNewEmployeeAccountNo" placeholder="Account No.">
+</div>
+
+<button id="saveNewFactoryEmployeeButton"
+        type="button"
+        style="display:block !important;width:100%;background:#2563eb !important;color:white !important;margin-top:20px;">
+    Save Employee
+</button>
+
+<button id="editLastSavedFactoryEmployeeButton" type="button" hidden style="display:none;width:100%;margin-top:12px;">Edit Last Saved Employee</button>
+<div id="addFactoryEmployeeStatus"
+     style="margin-top:12px;"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="createEmployeeMenuPage" style="display:none;">
+    <button type="button" id="createEmployeeMenuBackButton">← Back</button>
+    <div class="employee-standalone-menu-header">
+        <h1>Create New Employee</h1>
+    </div>
+<div id="createEmployeeMenu" class="create-employee-menu">
+    <button type="button" id="addHeadOfficeEmployeeMenuButton">
+        <span class="create-employee-menu-icon">🏢</span>
+        <span>Add New Employee (Head Office)</span>
+    </button>
+    <button type="button" id="addFactoryEmployeeMenuButton">
+        <span class="create-employee-menu-icon">🏭</span>
+        <span>Add New Employee (Factory)</span>
+    </button>
+    <button type="button" id="employeePhotoUploadMenuButton">
+        <span class="create-employee-menu-icon">📷</span>
+        <span>Employee Photo Upload</span>
+    </button>
+    <button type="button" id="editExistingEmployeeMenuButton">
+        <span class="create-employee-menu-icon">✏️</span>
+        <span>Edit Existing Employee</span>
+    </button>
+</div>
+</div>
+
+<div id="addHeadOfficeEmployeePage" class="create-employee-feature-page" style="display:none;">
+    <button type="button" class="create-employee-back-button" data-create-employee-back>← Back</button>
+    <h1>Add New Employee (Head Office)</h1>
+    <div id="addHeadOfficeEmployeeContent"></div>
+</div>
+
+<div id="addFactoryEmployeePage" class="create-employee-feature-page" style="display:none;">
+    <button type="button" class="create-employee-back-button" data-create-employee-back>← Back</button>
+    <h1>Add New Employee (Factory)</h1>
+    <div id="addFactoryEmployeeContent"></div>
+</div>
+
+<div id="employeePhotoUploadPage" class="create-employee-feature-page" style="display:none;">
+    <button type="button" class="create-employee-back-button" data-create-employee-back>← Back</button>
+    <h1>Employee Photo Upload</h1>
+    <div id="employeePhotoUploadContent"></div>
+</div>
+
+<div id="editExistingEmployeePage" class="create-employee-feature-page" style="display:none;">
+    <button type="button" class="create-employee-back-button" data-create-employee-back>← Back</button>
+    <h1>Edit Existing Employee</h1>
+    <div id="editExistingEmployeeContent"></div>
+</div>
+
+<div id="employeePabxListPage" class="create-employee-feature-page" style="display:none;">
+    <button type="button" id="employeePabxListBackButton" class="create-employee-back-button">← Back</button>
+    <h1>Employee PABX List</h1>
+
+    <div class="pabx-source-buttons">
+        <button type="button" id="headOfficePabxButton" class="active">Head Office</button>
+        <button type="button" id="factoryPabxButton">Factory</button>
+    </div>
+
+
+    <div class="pabx-search-wrap">
+        <label for="employeePabxSearch">Search by Employee EPMP / ID or Name</label>
+        <div class="pabx-search-controls">
+            <input type="search" id="employeePabxSearch"
+                placeholder="Enter Employee Name / ID"
+                autocomplete="off" aria-autocomplete="list"
+                aria-controls="employeePabxSuggestions" aria-expanded="false">
+            <button type="button" id="employeePabxSearchClear">Clear</button>
+        </div>
+        <div id="employeePabxSuggestions" class="pabx-suggestions"
+            role="listbox" aria-label="Employee suggestions" hidden></div>
+    </div>
+
+    <p id="employeePabxListStatus" role="status" aria-live="polite"></p>
+    <div id="employeePabxListContent"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script defer src="theme.js?v=20261101theme1"></script>
+<script defer src="app.js?v=20261122birthdayexport2"></script>
+
+
+<div id="salaryPage" style="display:none;">
+    <button id="salaryBackButton" type="button">← Back</button>
+    <h1>💰 Salary Management</h1>
+
+    <div class="admin-card">
+        <h2>Salary Access</h2>
+        <p id="salaryStatus" role="status" aria-live="polite">
+            Checking authorized Admin access...
+        </p>
+        <button id="salaryLoginButton" type="button" style="display:none;">
+            Open Admin Login
+        </button>
+    </div>
+
+    <div id="salaryManagement" style="display:none;">
+        <div class="admin-card">
+            <h2>Manual Salary Entry</h2>
+
+            <form id="salaryEntryForm">
+
+                <div class="salary-entry-details-grid">
+                    <div class="salary-entry-field">
+                        <label for="salaryEmployeeSearch">Employee</label>
+                        <input type="text" id="salaryEmployeeSearch"
+                               placeholder="Type employee ID or name"
+                               autocomplete="off" required>
+                        <div id="salaryEmployeeSuggestions"
+                             class="salary-employee-suggestions"
+                             role="listbox" hidden></div>
+                        <select id="salaryEmployee" hidden
+                                aria-hidden="true" tabindex="-1">
+                            <option value="">Select employee</option>
+                        </select>
+                    </div>
+
+                    <div class="salary-entry-field">
+                        <label for="salaryPresentDays">Present Days</label>
+                        <input type="number" id="salaryPresentDays" min="0" step="1" readonly aria-readonly="true">
+                    </div>
+
+                    <div class="salary-entry-field">
+                        <label for="salaryMonth">Salary Month</label>
+                        <input type="month" id="salaryMonth" required>
+                    </div>
+
+                    <div class="salary-entry-field">
+                        <label for="salaryLeaveDays">Leave Days</label>
+                        <input type="number" id="salaryLeaveDays" min="0" step="1">
+                    </div>
+
+                    <div class="salary-entry-field">
+                        <label for="salaryWorkingDays">Working Days</label>
+                        <input type="number" id="salaryWorkingDays" min="0" step="1">
+                    </div>
+
+                    <div class="salary-entry-field">
+                        <label for="salaryAbsentDays">Absent Days</label>
+                        <input type="number" id="salaryAbsentDays" min="0" step="1">
+                    </div>
+                </div>
+
+
+
+                <div class="salary-components-grid">
+    <section class="salary-component-group salary-earnings">
+        <h3>Earnings</h3>
+
+        <label for="payableSalary">Payable Salary</label>
+        <input type="number" id="payableSalary" min="0" step="0.01" required value="0">
+
+        <label for="basicSalary">Basic Salary (60%)</label>
+        <input type="number" id="basicSalary" min="0" step="0.01" readonly value="0">
+
+        <label for="houseRentAllowance">House Rent Allowance (30%)</label>
+        <input type="number" id="houseRentAllowance" min="0" step="0.01" readonly value="0">
+
+        <label for="medicalAllowance">Medical Allowance (5%)</label>
+        <input type="number" id="medicalAllowance" min="0" step="0.01" readonly value="0">
+
+        <label for="conveyanceAllowance">Conveyance Allowance (5%)</label>
+        <input type="number" id="conveyanceAllowance" min="0" step="0.01" readonly value="0">
+
+        <label for="othersAllowance">Others Allowance</label>
+        <input type="number" id="othersAllowance" min="0" step="0.01" required value="0">
+    </section>
+
+    <section class="salary-component-group salary-deductions">
+        <h3>Deductions</h3>
+
+        <label for="absentAmount">Absent Amount</label>
+        <input type="number" id="absentAmount" min="0" step="0.01" required value="0">
+
+        <label for="incomeTax">Advance Income Tax (AIT)</label>
+        <input type="number" id="incomeTax" min="0" step="0.01" required value="0">
+
+        <label for="lunchBill">Lunch Bill</label>
+        <input type="number" id="lunchBill" min="0" step="0.01" required value="0">
+
+        <label for="excessMobileBill">Excess Mobile Bill</label>
+        <input type="number" id="excessMobileBill" min="0" step="0.01" required value="0">
+
+        <label for="loanRepayment">Loan Repayment</label>
+        <input type="number" id="loanRepayment" min="0" step="0.01" required value="0">
+
+        <label for="otherDeductions">Other Deductions</label>
+        <input type="number" id="otherDeductions" min="0" step="0.01" required value="0">
+    </section>
+</div>
+
+<input type="hidden" id="salaryAllowances" value="0">
+                <input type="hidden" id="salaryDeductions" value="0">
+
+
+                <label for="salaryPublishStatus">Status</label>
+                <select id="salaryPublishStatus">
+                    <option value="BANK" selected>BANK</option>
+                    <option value="CASH">CASH</option>
+                </select>
+
+                <p>Net Pay: <strong id="salaryNetPreview">0.00</strong></p>
+
+                <div class="salary-edit-actions">
+                    <button type="button" id="editSalaryButton">
+                        Edit Salary
+                    </button>
+                    <button type="submit" id="saveSalaryButton">
+                        Save Salary
+                    </button>
+                    <button type="button" id="cancelSalaryEditButton" hidden>
+                        Cancel Edit
+                    </button>
+                </div>
+            </form>
+            <p id="salarySaveStatus" role="status" aria-live="polite"></p>
+        </div>
+
+
+
+        <div class="admin-card">
+            <h2>Monthly Pay Slip</h2>
+            <label for="paySlipEmployeeSearch">Employee</label>
+            <div class="salary-entry-field payslip-employee-field">
+                <input type="text" id="paySlipEmployeeSearch"
+                       placeholder="Type employee ID or name"
+                       autocomplete="off" required>
+                <div id="paySlipEmployeeSuggestions"
+                     class="salary-employee-suggestions"
+                     role="listbox" hidden></div>
+            </div>
+            <select id="paySlipEmployee" style="display:none"
+                    aria-hidden="true">
+                <option value="">Select employee</option>
+            </select>
+
+            <label for="paySlipYear">Year</label>
+            <select id="paySlipYear" aria-label="Pay slip year"></select>
+
+            <label>Salary Month</label>
+            <div id="paySlipMonthGrid" class="payslip-month-grid"
+                 role="group" aria-label="Select salary month"></div>
+            <input type="month" id="paySlipMonth" required
+                   style="display:none;" aria-hidden="true" tabindex="-1">
+
+            <button id="viewPaySlipButton" type="button">View Pay Slip</button>
+            <button id="printPaySlipButton" type="button"
+                    style="display:none;">Print Pay Slip</button>
+            <div id="paySlipResult"></div>
+        </div>
+    </div>
+
+</div>
+
+<div id="paySlipPage" style="display:none;">
+
+    <div class="payslip-page-actions">
+        <button id="paySlipPageBackButton" type="button">← Back</button>
+        <button id="paySlipPagePrintButton" type="button">Print / Save PDF</button>
+    </div>
+
+    <div id="paySlipPageContent"></div>
+</div>
+
+<script id="employeeStandaloneRouting">
+(function () {
+    const source = document.body.dataset.employeeStandaloneSource;
+    if (!["headoffice", "factory"].includes(source)) return;
+
+    document.body.classList.add("employee-standalone");
+
+    const division = source === "factory" ? "Factory" : "Head Office";
+    document.title = "Employee Management - " + division;
+
+    const loginPage = document.getElementById("loginPage");
+    const menuPage = document.getElementById("createEmployeeMenuPage");
+    const menu = document.getElementById("createEmployeeMenu");
+    const originalLogout = document.getElementById("logoutButton");
+
+    const menuTitle = menuPage?.querySelector(".employee-standalone-menu-header h1");
+    if (menuTitle) menuTitle.textContent = division + " Employee Management";
+
+    function openEmployeeMenu() {
+        if (!window.getDekkoSignatureAdminToken?.()) return false;
+        document.getElementById("createNewEmployeeButton")?.click();
+        return true;
+    }
+
+    function showLogin() {
+        [
+            "createEmployeeMenuPage",
+            "addHeadOfficeEmployeePage",
+            "addFactoryEmployeePage",
+            "employeePhotoUploadPage",
+            "editExistingEmployeePage",
+            "detailsPage"
+        ].forEach(function (id) {
+            const page = document.getElementById(id);
+            if (page) page.style.display = "none";
+        });
+        if (loginPage) loginPage.style.display = "block";
+    }
+
+    if (menu && originalLogout && !menu.querySelector(".employee-standalone-logout")) {
+        const logout = document.createElement("button");
+        logout.type = "button";
+        logout.className = "employee-standalone-logout";
+        logout.textContent = "Logout";
+        logout.addEventListener("click", function () {
+            originalLogout.click();
+            showLogin();
+        });
+        document.querySelector("#createEmployeeMenuPage .employee-standalone-menu-header")
+            ?.appendChild(logout);
+    }
+
+    function initializeStandalonePage() {
+        if (!loginPage || !menuPage) return;
+
+        if (!openEmployeeMenu()) {
+            showLogin();
+        }
+
+        const observer = new MutationObserver(function () {
+            if (
+                loginPage.style.display === "none" &&
+                window.getDekkoSignatureAdminToken?.()
+            ) {
+                openEmployeeMenu();
+                observer.disconnect();
+            }
+        });
+
+        observer.observe(loginPage, {
+            attributes: true,
+            attributeFilter: ["style"]
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeStandalonePage, { once: true });
+    } else {
+        initializeStandalonePage();
+    }
+})();
+</script>
+
+</body>
+</html>

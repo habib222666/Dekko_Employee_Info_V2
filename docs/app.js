@@ -1135,12 +1135,19 @@ async function setupDetailsEdit(employee, source, previousPage) {
         editButton.className = "details-edit-button";
         editButton.textContent = "✎ Edit Employee";
 
-        const deleteButton = document.createElement("button");
-        deleteButton.type = "button";
-        deleteButton.className = "details-delete-button";
-        deleteButton.textContent = "Delete Employee";
-        toolbar.append(editButton, deleteButton);
-        if (previousPage === "adminEdit") deleteButton.hidden = true;
+        const standalonePage = Boolean(
+            document.body.dataset.employeeStandaloneSource
+        );
+        let deleteButton = null;
+        toolbar.appendChild(editButton);
+        if (!standalonePage) {
+            deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "details-delete-button";
+            deleteButton.textContent = "Delete Employee";
+            toolbar.appendChild(deleteButton);
+            if (previousPage === "adminEdit") deleteButton.hidden = true;
+        }
 
         const form = document.createElement("form");
         form.className = "details-edit-form";
@@ -1229,7 +1236,7 @@ async function setupDetailsEdit(employee, source, previousPage) {
             status.textContent = "";
         });
 
-        deleteButton.addEventListener("click", async () => {
+        if (deleteButton) deleteButton.addEventListener("click", async () => {
             if (deleteButton.disabled || !isCurrentEmployee()) return;
 
             const employeeName =
@@ -1657,10 +1664,14 @@ async function loadEmployeeSelect() {
     employeeSelect.replaceChildren(new Option("Select employee", ""));
 
     try {
-        const sources = [
+        const allSources = [
             { key: "headoffice", label: "Head Office", view: "employee_directory_public" },
             { key: "factory", label: "Factory", view: "employee_directory_factory_public" }
         ];
+        const standaloneSource = document.body.dataset.employeeStandaloneSource;
+        const sources = standaloneSource
+            ? allSources.filter(source => source.key === standaloneSource)
+            : allSources;
 
         const results = await Promise.all(sources.map(async source => {
             const response = await fetch(
@@ -1727,6 +1738,13 @@ async function loadEmployeeSelect() {
 
 const editExistingEmployeeSource =
     document.getElementById("editExistingEmployeeSource");
+const employeeStandaloneSource =
+    document.body.dataset.employeeStandaloneSource || "";
+
+if (employeeStandaloneSource && editExistingEmployeeSource) {
+    editExistingEmployeeSource.value = employeeStandaloneSource;
+    editExistingEmployeeSource.disabled = true;
+}
 const editExistingEmployeeInput =
     document.getElementById("editExistingEmployeeInput");
 const editExistingEmployeeSearch =
@@ -1800,7 +1818,7 @@ function selectExistingEmployee(employee) {
 
 async function searchExistingEmployee() {
     const requestId = ++editExistingEmployeeRequest;
-    const source = editExistingEmployeeSource.value;
+    const source = employeeStandaloneSource || editExistingEmployeeSource.value;
     const query = editExistingEmployeeInput.value.trim().toLocaleLowerCase();
 
     editExistingEmployeeSelected = null;
@@ -1886,7 +1904,7 @@ editExistingEmployeeOpen?.addEventListener("click", () => {
         return;
     }
 
-    currentEmployeeSource = editExistingEmployeeSource.value;
+    currentEmployeeSource = employeeStandaloneSource || editExistingEmployeeSource.value;
     const editPage = document.getElementById("editExistingEmployeePage");
     if (editPage) editPage.style.display = "none";
     showDetails(employee, "adminEdit");
@@ -2784,40 +2802,238 @@ logoutButton.addEventListener("click", function() {
     uploadStatus.textContent = "";
 });
 
-uploadPhotoButton.addEventListener("click", async function() {
+const photoCropEditor = document.getElementById("photoCropEditor");
+const photoCropCanvas = document.getElementById("photoCropCanvas");
+const photoCropZoom = document.getElementById("photoCropZoom");
+const photoCropCancel = document.getElementById("photoCropCancel");
+const photoCropConfirm = document.getElementById("photoCropConfirm");
+
+let cropImage = null;
+let cropScale = 1;
+let cropBaseScale = 1;
+let cropOffsetX = 0;
+let cropOffsetY = 0;
+let cropPointer = null;
+let cropStartX = 0;
+let cropStartY = 0;
+let cropStartOffsetX = 0;
+let cropStartOffsetY = 0;
+
+const squareCropEnabled = Boolean(
+    photoCropEditor &&
+    photoCropCanvas &&
+    photoCropZoom &&
+    photoCropCancel &&
+    photoCropConfirm
+);
+
+if (squareCropEnabled) {
+    uploadPhotoButton.hidden = true;
+
+    const cropContext = photoCropCanvas.getContext("2d");
+    const cropSize = photoCropCanvas.width;
+
+    function drawPhotoCrop() {
+        if (!cropImage) return;
+
+        const scale = cropBaseScale * cropScale;
+        const width = cropImage.naturalWidth * scale;
+        const height = cropImage.naturalHeight * scale;
+
+        const minX = cropSize - width;
+        const minY = cropSize - height;
+
+        cropOffsetX = Math.min(0, Math.max(minX, cropOffsetX));
+        cropOffsetY = Math.min(0, Math.max(minY, cropOffsetY));
+
+        cropContext.clearRect(0, 0, cropSize, cropSize);
+        cropContext.fillStyle = "#e2e8f0";
+        cropContext.fillRect(0, 0, cropSize, cropSize);
+        cropContext.drawImage(
+            cropImage,
+            cropOffsetX,
+            cropOffsetY,
+            width,
+            height
+        );
+    }
+
+    function openPhotoCrop(file) {
+        const imageUrl = URL.createObjectURL(file);
+        const image = new Image();
+
+        image.onload = function() {
+            if (cropImage?.src?.startsWith("blob:")) {
+                URL.revokeObjectURL(cropImage.src);
+            }
+
+            cropImage = image;
+            cropBaseScale = Math.max(
+                cropSize / image.naturalWidth,
+                cropSize / image.naturalHeight
+            );
+            cropScale = 1;
+            cropOffsetX = (cropSize - image.naturalWidth * cropBaseScale) / 2;
+            cropOffsetY = (cropSize - image.naturalHeight * cropBaseScale) / 2;
+            photoCropZoom.value = "1";
+            photoCropEditor.hidden = false;
+            drawPhotoCrop();
+            uploadStatus.textContent = "Adjust the photo, then confirm to upload.";
+        };
+
+        image.onerror = function() {
+            URL.revokeObjectURL(imageUrl);
+            uploadStatus.textContent = "Could not open this image. Please choose another photo.";
+            photoInput.value = "";
+        };
+
+        image.src = imageUrl;
+    }
+
+    photoCropCanvas.addEventListener("pointerdown", function(event) {
+        if (!cropImage) return;
+
+        cropPointer = event.pointerId;
+        cropStartX = event.clientX;
+        cropStartY = event.clientY;
+        cropStartOffsetX = cropOffsetX;
+        cropStartOffsetY = cropOffsetY;
+        photoCropCanvas.setPointerCapture(event.pointerId);
+    });
+
+    photoCropCanvas.addEventListener("pointermove", function(event) {
+        if (cropPointer !== event.pointerId || !cropImage) return;
+
+        const rect = photoCropCanvas.getBoundingClientRect();
+        const scaleX = cropSize / rect.width;
+        const scaleY = cropSize / rect.height;
+
+        cropOffsetX = cropStartOffsetX + (event.clientX - cropStartX) * scaleX;
+        cropOffsetY = cropStartOffsetY + (event.clientY - cropStartY) * scaleY;
+        drawPhotoCrop();
+    });
+
+    function stopCropDrag(event) {
+        if (cropPointer === event.pointerId) cropPointer = null;
+    }
+
+    photoCropCanvas.addEventListener("pointerup", stopCropDrag);
+    photoCropCanvas.addEventListener("pointercancel", stopCropDrag);
+    photoCropCanvas.addEventListener("lostpointercapture", stopCropDrag);
+
+    photoCropZoom.addEventListener("input", function() {
+        if (!cropImage) return;
+
+        const oldScale = cropBaseScale * cropScale;
+        const centerX = cropSize / 2;
+        const centerY = cropSize / 2;
+        const imageX = (centerX - cropOffsetX) / oldScale;
+        const imageY = (centerY - cropOffsetY) / oldScale;
+
+        cropScale = Number(photoCropZoom.value);
+        const newScale = cropBaseScale * cropScale;
+
+        cropOffsetX = centerX - imageX * newScale;
+        cropOffsetY = centerY - imageY * newScale;
+        drawPhotoCrop();
+    });
+
+    photoCropCancel.addEventListener("click", function() {
+        if (cropImage?.src?.startsWith("blob:")) {
+            URL.revokeObjectURL(cropImage.src);
+        }
+        cropImage = null;
+        cropPointer = null;
+        photoCropEditor.hidden = true;
+        photoInput.value = "";
+        uploadStatus.textContent = "Photo selection cancelled. No upload was made.";
+    });
+
+    photoCropConfirm.addEventListener("click", async function() {
+        if (!cropImage) {
+            uploadStatus.textContent = "Please select a photo first.";
+            return;
+        }
+
+        photoCropConfirm.disabled = true;
+        uploadStatus.textContent = "Preparing cropped photo...";
+
+        try {
+            const blob = await new Promise((resolve, reject) => {
+                photoCropCanvas.toBlob(
+                    result => result ? resolve(result) : reject(new Error("Could not create cropped photo.")),
+                    "image/jpeg",
+                    0.92
+                );
+            });
+
+            const selected = employeeSelect.selectedOptions[0];
+            const source = selected?.dataset.source;
+            const employeeNo = selected?.dataset.employeeNo;
+
+            if (!source || !employeeNo) {
+                throw new Error("Please select an employee before uploading.");
+            }
+
+            const standaloneSource = document.body.dataset.employeeStandaloneSource;
+            if (standaloneSource && source !== standaloneSource) {
+                throw new Error("This page can only upload photos for its own employee category.");
+            }
+
+            if (!accessToken) {
+                throw new Error("Please log in first.");
+            }
+
+            const croppedFile = new File(
+                [blob],
+                `${employeeNo}_cropped.jpg`,
+                { type: "image/jpeg" }
+            );
+
+            await uploadEmployeePhoto(croppedFile, source, employeeNo);
+            if (uploadStatus.textContent.startsWith("Photo uploaded successfully")) {
+                photoCropEditor.hidden = true;
+                if (cropImage?.src?.startsWith("blob:")) {
+                    URL.revokeObjectURL(cropImage.src);
+                }
+                cropImage = null;
+            }
+        } catch (error) {
+            console.error("Photo crop/upload error:", error);
+            uploadStatus.textContent = "Upload failed: " + (error?.message || "Unexpected error.");
+        } finally {
+            photoCropConfirm.disabled = false;
+        }
+    });
+
+    photoInput.addEventListener("change", function() {
+        const file = photoInput.files?.[0];
+        if (!file) return;
+
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+            uploadStatus.textContent = "Please choose a JPG, PNG, or WebP image.";
+            photoInput.value = "";
+            return;
+        }
+
+        if (file.size < 1 || file.size > 10 * 1024 * 1024) {
+            uploadStatus.textContent = "Photo size must be 10 MB or less.";
+            photoInput.value = "";
+            return;
+        }
+
+        openPhotoCrop(file);
+    });
+}
+
+async function uploadEmployeePhoto(file, source, employeeNo) {
     if (!accessToken) {
-        uploadStatus.textContent = "Please login first.";
-        return;
-    }
-
-    const selected = employeeSelect.selectedOptions[0];
-    const source = selected?.dataset.source;
-    const employeeNo = selected?.dataset.employeeNo;
-    const file = photoInput.files?.[0];
-
-    if (!source || !employeeNo) {
-        uploadStatus.textContent = "Please select an employee.";
-        return;
-    }
-
-    if (!file) {
-        uploadStatus.textContent = "Please choose a photo file first.";
-        photoInput.focus();
-        return;
-    }
-
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-        uploadStatus.textContent = "Please choose a JPG, PNG, or WebP image.";
-        return;
-    }
-
-    if (file.size < 1 || file.size > 10 * 1024 * 1024) {
-        uploadStatus.textContent = "Photo size must be 10 MB or less.";
-        return;
+        throw new Error("Please log in first.");
     }
 
     uploadPhotoButton.disabled = true;
-    uploadStatus.textContent = "Uploading photo...";
+    if (photoCropConfirm) photoCropConfirm.disabled = true;
+    uploadStatus.textContent = "Uploading cropped photo...";
 
     try {
         const form = new FormData();
@@ -2857,18 +3073,54 @@ uploadPhotoButton.addEventListener("click", async function() {
         await loadEmployees(source);
         await loadEmployeeSelect();
         employeeSelect.value = `${source}::${employeeNo}`;
-    } catch (error) {
-        console.error("Photo upload error:", error);
-        uploadStatus.textContent =
-            "Upload failed: " + (error?.message || "Unexpected error.");
     } finally {
         uploadPhotoButton.disabled = false;
+        if (photoCropConfirm) photoCropConfirm.disabled = false;
     }
-});
-photoInput.addEventListener("change", function() {
-    const file = photoInput.files?.[0];
-    if (file) uploadStatus.textContent = "Selected file: " + file.name;
-});
+}
+
+if (!squareCropEnabled) {
+    uploadPhotoButton.addEventListener("click", async function() {
+        const selected = employeeSelect.selectedOptions[0];
+        const source = selected?.dataset.source;
+        const employeeNo = selected?.dataset.employeeNo;
+        const file = photoInput.files?.[0];
+
+        if (!source || !employeeNo) {
+            uploadStatus.textContent = "Please select an employee.";
+            return;
+        }
+
+        if (!file) {
+            uploadStatus.textContent = "Please choose a photo file first.";
+            photoInput.focus();
+            return;
+        }
+
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+            uploadStatus.textContent = "Please choose a JPG, PNG, or WebP image.";
+            return;
+        }
+
+        if (file.size < 1 || file.size > 10 * 1024 * 1024) {
+            uploadStatus.textContent = "Photo size must be 10 MB or less.";
+            return;
+        }
+
+        try {
+            await uploadEmployeePhoto(file, source, employeeNo);
+        } catch (error) {
+            console.error("Photo upload error:", error);
+            uploadStatus.textContent =
+                "Upload failed: " + (error?.message || "Unexpected error.");
+        }
+    });
+
+    photoInput.addEventListener("change", function() {
+        const file = photoInput.files?.[0];
+        if (file) uploadStatus.textContent = "Selected file: " + file.name;
+    });
+}
 
 /* =========================
    BACK BUTTON

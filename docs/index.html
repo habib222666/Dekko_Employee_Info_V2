@@ -7,6 +7,48 @@
 <link rel="stylesheet" href="style.css?v=20261122birthdayexport2">
 <link rel="stylesheet" href="salary-layout.css?v=20261112payslipscreenmatch1">
 <link rel="stylesheet" href="theme.css?v=20261108darkcalendar3">
+
+<style id="employeeSquareCropStyles">
+#photoCropEditor {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    background: #f8fafc;
+}
+#photoCropEditor[hidden] { display: none !important; }
+#photoCropEditor h3 { margin: 0 0 12px; color: #1e293b; }
+#photoCropCanvas {
+    display: block;
+    width: min(100%, 320px);
+    aspect-ratio: 1 / 1;
+    height: auto;
+    margin: 0 auto 14px;
+    border: 2px solid #2563eb;
+    border-radius: 8px;
+    background: #e2e8f0;
+    touch-action: none;
+    cursor: grab;
+}
+#photoCropCanvas:active { cursor: grabbing; }
+#photoCropEditor .crop-zoom-label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: 600;
+}
+#photoCropZoom { width: 100%; }
+#photoCropEditor .crop-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+#photoCropEditor .crop-actions button { margin-top: 0; }
+#photoCropCancel { background: #64748b; }
+#photoCropConfirm { background: #15803d; }
+#uploadPhotoButton[hidden] { display: none !important; }
+</style>
+
 </head>
 
 <body>
@@ -604,6 +646,18 @@
 <button id="uploadPhotoButton">Upload Photo</button>
 
 <div id="uploadStatus"></div>
+
+<div id="photoCropEditor" hidden>
+    <h3>Crop &amp; Move Photo</h3>
+    <p>Drag the photo to adjust its position. Use Zoom to resize it.</p>
+    <canvas id="photoCropCanvas" width="320" height="320"></canvas>
+    <label class="crop-zoom-label" for="photoCropZoom">Zoom</label>
+    <input type="range" id="photoCropZoom" min="1" max="3" step="0.01" value="1">
+    <div class="crop-actions">
+        <button type="button" id="photoCropCancel">Cancel</button>
+        <button type="button" id="photoCropConfirm">Confirm &amp; Upload</button>
+    </div>
+</div>
 
 </div>
 
