@@ -1663,3 +1663,62 @@
         min-height: 80px !important;
     }
 }
+
+
+/* ANDROID PAYSLIP LOGO ABOVE COMPANY NAME - LEFT ALIGNED */
+.professional-payslip .payslip-company {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 2px 0 7px !important;
+    gap: 2px !important;
+}
+
+.professional-payslip .payslip-company-logo {
+    position: static !important;
+    transform: none !important;
+    display: block !important;
+    width: 130px !important;
+    height: auto !important;
+    max-height: 46px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+    margin: 0 0 2px !important;
+}
+
+.professional-payslip .payslip-company-text {
+    width: 100% !important;
+    padding: 0 !important;
+    text-align: left !important;
+}
+
+.professional-payslip .payslip-company-text h2,
+.professional-payslip .payslip-company-text p {
+    text-align: left !important;
+}
+
+@media (max-width: 600px) {
+    .professional-payslip .payslip-company-logo {
+        width: 115px !important;
+        max-height: 40px !important;
+    }
+}
+
+@media print {
+    .professional-payslip .payslip-company {
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 2px 0 7px !important;
+    }
+
+    .professional-payslip .payslip-company-logo {
+        position: static !important;
+        transform: none !important;
+        width: 130px !important;
+        height: auto !important;
+        max-height: 46px !important;
+    }
+}
