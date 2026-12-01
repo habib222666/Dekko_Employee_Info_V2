@@ -5939,7 +5939,7 @@ if (slipEmployee) {
                     slipResult.innerHTML = `
                         <article class="professional-payslip">
                             <header class="payslip-company">
-    <img src="assets/logo/Dekko%20logo.jpg" alt="Dekko Logo" class="payslip-company-logo">
+    <img src="assets/logo/Dekko%20New%20Logo.png" alt="Dekko Logo" class="payslip-company-logo">
     <div class="payslip-company-text">
         <h2>Dekko Accessories Ltd.</h2>
         <p class="payslip-address">Head Office: Shimanto Shambhar (8th Floor), Road No. 2, Dhanmondi, Dhaka-1205</p>
