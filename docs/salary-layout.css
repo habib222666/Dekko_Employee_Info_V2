@@ -1664,3 +1664,50 @@
         min-height: 80px !important;
     }
 }
+
+/* ANDROID APP ONLY - PAYSLIP LOGO ABOVE COMPANY NAME */
+html.dekko-android-app .professional-payslip .payslip-company {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 3px 0 7px !important;
+    gap: 3px !important;
+}
+
+html.dekko-android-app .professional-payslip .payslip-company-logo {
+    position: static !important;
+    transform: none !important;
+    display: block !important;
+    width: 130px !important;
+    height: auto !important;
+    max-height: 46px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+    margin: 0 0 2px !important;
+}
+
+html.dekko-android-app .professional-payslip .payslip-company-text {
+    width: 100% !important;
+    padding: 0 !important;
+    text-align: left !important;
+}
+
+html.dekko-android-app .professional-payslip .payslip-company-text h2,
+html.dekko-android-app .professional-payslip .payslip-company-text p {
+    text-align: left !important;
+}
+
+@media print {
+    html.dekko-android-app .professional-payslip .payslip-company {
+        min-height: 0 !important;
+        height: auto !important;
+    }
+
+    html.dekko-android-app .professional-payslip .payslip-company-logo {
+        position: static !important;
+        transform: none !important;
+    }
+}

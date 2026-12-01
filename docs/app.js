@@ -1,4 +1,9 @@
 const SUPABASE_URL = 'https://' + 'jnkpswbieqoprvvkhxvu' + '.supabase.co';
+
+/* ANDROID APP DETECTION */
+if (navigator.userAgent.includes("DekkoEmployeeInfoAndroid")) {
+    document.documentElement.classList.add("dekko-android-app");
+}
 const SUPABASE_KEY = "sb_publishable_q0cxNXSQ7iFRmCOqonhWOw_Xnt0FEnP";
 
 const rememberLogin =
