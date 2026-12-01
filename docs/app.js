@@ -1100,7 +1100,8 @@ async function setupDetailsEdit(employee, source, previousPage) {
     }
 
     try {
-        if (!(await verifyAdmin()) || !isCurrentEmployee()) return;
+        if (!(await verifyEmployeeManagementAccess()) || !isCurrentEmployee()) return;
+        const isAdmin = await verifyEmployeeAdminAccess();
 
         const params = new URLSearchParams({
             select: "employee_no,employee_name,designation,company,department,phone_official,personal_no,email_official,pabx_number,blood_group,joining_date,birthday_text,date_of_birth,nid,tin_no,bank_name,account_no",
@@ -1140,7 +1141,7 @@ async function setupDetailsEdit(employee, source, previousPage) {
         );
         let deleteButton = null;
         toolbar.appendChild(editButton);
-        if (!standalonePage) {
+        if (!standalonePage && isAdmin) {
             deleteButton = document.createElement("button");
             deleteButton.type = "button";
             deleteButton.className = "details-delete-button";
@@ -1314,11 +1315,11 @@ async function setupDetailsEdit(employee, source, previousPage) {
 
             saveButton.disabled = true;
             saveButton.textContent = "Updating...";
-            status.textContent = "Verifying administrator access...";
+            status.textContent = "Verifying employee management access...";
 
             try {
-                if (!(await verifyAdmin())) {
-                    throw new Error("Administrator login is required.");
+                if (!(await verifyEmployeeManagementAccess())) {
+                    throw new Error("Authorized Employee Management account required.");
                 }
                 if (!isCurrentEmployee()) return;
 
@@ -2083,10 +2084,11 @@ forgotPasswordButton.addEventListener(
 
 
 const EMPLOYEE_ADMIN_UID = "f0fcbd2e-003e-4fc2-bc2e-51b13c5f0814";
+const EMPLOYEE_EDITOR_UID = "0e6a7207-5ccd-4e3b-9531-59639d765b0a";
+let employeeAccessRole = null;
 
-async function verifyEmployeeAdminAccess() {
-    if (!accessToken) return false;
-
+async function getEmployeeAccessRole() {
+    if (!accessToken) return null;
     try {
         const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
             headers: {
@@ -2094,25 +2096,36 @@ async function verifyEmployeeAdminAccess() {
                 Authorization: "Bearer " + accessToken
             }
         });
-
-        if (!response.ok) return false;
-
+        if (!response.ok) return null;
         const user = await response.json();
-        return user.id === EMPLOYEE_ADMIN_UID;
+        if (user.id === EMPLOYEE_ADMIN_UID) return "admin";
+        if (user.id === EMPLOYEE_EDITOR_UID) return "editor";
+        return null;
     } catch (error) {
-        console.error("Admin verification failed:", error);
-        return false;
+        console.error("Employee access verification failed:", error);
+        return null;
     }
+}
+
+async function verifyEmployeeAdminAccess() {
+    return (await getEmployeeAccessRole()) === "admin";
+}
+
+async function verifyEmployeeManagementAccess() {
+    return Boolean(await getEmployeeAccessRole());
 }
 
 function setEmployeeAdminPanelVisible(allowed) {
     const panel = document.getElementById("employeeAddAdminOnly");
-
-    // The Add Employee cards are moved into separate feature pages.
-    // Keep the old wrapper hidden; Admin UID verification remains unchanged.
     if (panel) panel.style.display = "none";
 
-    if (!allowed) {
+    const isAdmin = Boolean(allowed && employeeAccessRole === "admin");
+    const isEditor = Boolean(allowed && employeeAccessRole === "editor");
+
+    const editMenuButton = document.getElementById("editExistingEmployeeMenuButton");
+    if (editMenuButton) editMenuButton.hidden = !isAdmin;
+
+    if (!allowed || (!isAdmin && !isEditor)) {
         [
             "addHeadOfficeEmployeePage",
             "addFactoryEmployeePage",
@@ -2122,6 +2135,9 @@ function setEmployeeAdminPanelVisible(allowed) {
             const page = document.getElementById(id);
             if (page) page.style.display = "none";
         });
+    } else if (isEditor) {
+        const page = document.getElementById("editExistingEmployeePage");
+        if (page) page.style.display = "none";
     }
 }
 
@@ -2144,6 +2160,7 @@ async function restoreSavedAdminSession() {
             JSON.parse(savedSession);
 
         if (!session.access_token) {
+            employeeAccessRole = null;
             localStorage.removeItem(
                 "dekko_admin_session"
             );
@@ -2164,6 +2181,7 @@ async function restoreSavedAdminSession() {
             );
 
         if (!response.ok) {
+            employeeAccessRole = null;
             localStorage.removeItem(
                 "dekko_admin_session"
             );
@@ -2172,7 +2190,8 @@ async function restoreSavedAdminSession() {
 
         const sessionUser = await response.json();
 
-        if (sessionUser.id !== EMPLOYEE_ADMIN_UID) {
+        if (![EMPLOYEE_ADMIN_UID, EMPLOYEE_EDITOR_UID].includes(sessionUser.id)) {
+            employeeAccessRole = null;
             localStorage.removeItem("dekko_admin_session");
             accessToken = null;
             setEmployeeAdminPanelVisible(false);
@@ -2180,6 +2199,7 @@ async function restoreSavedAdminSession() {
         }
 
         accessToken = session.access_token;
+        employeeAccessRole = sessionUser.id === EMPLOYEE_ADMIN_UID ? "admin" : "editor";
         setEmployeeAdminPanelVisible(true);
 
         loginPage.style.display =
@@ -2197,6 +2217,7 @@ async function restoreSavedAdminSession() {
         );
 
     } catch (error) {
+            employeeAccessRole = null;
 
         console.error(
             "Session restore failed:",
@@ -2231,7 +2252,17 @@ async function restoreSavedAdminSession() {
     }
 
     function openFeaturePage(id) {
-        if (!accessToken) return;
+        if (!accessToken || !employeeAccessRole) return;
+
+        const editorAllowedPages = [
+            "addHeadOfficeEmployeePage",
+            "addFactoryEmployeePage",
+            "employeePhotoUploadPage"
+        ];
+
+        if (employeeAccessRole === "editor" && !editorAllowedPages.includes(id)) return;
+        if (employeeAccessRole !== "admin" && employeeAccessRole !== "editor") return;
+
         hideFeaturePages();
         adminPage.style.display = "none";
         document.getElementById("createEmployeeMenuPage").style.display = "none";
@@ -2260,6 +2291,7 @@ async function restoreSavedAdminSession() {
     });
 
     document.getElementById("emailSignatureDashboardButton")?.addEventListener("click", () => {
+        if (employeeAccessRole !== "admin") return;
         hideFeaturePages();
         adminPage.style.display = "none";
         document.getElementById("createEmployeeMenuPage").style.display = "none";
@@ -2327,7 +2359,7 @@ async function restoreSavedAdminSession() {
     if (oldWrapper) oldWrapper.style.display = "none";
 
     document.getElementById("createNewEmployeeButton")?.addEventListener("click", () => {
-        if (!accessToken) {
+        if (!accessToken || !employeeAccessRole) {
             updateDashboardAdminState();
             return;
         }
@@ -2685,11 +2717,13 @@ loginButton.addEventListener(
 
             accessToken = data.access_token;
 
-            if (!(await verifyEmployeeAdminAccess())) {
+            employeeAccessRole = await getEmployeeAccessRole();
+            if (!employeeAccessRole) {
                 accessToken = null;
+                employeeAccessRole = null;
                 localStorage.removeItem("dekko_admin_session");
                 setEmployeeAdminPanelVisible(false);
-                throw new Error("This account is not authorized. Only the designated Admin can access this panel.");
+                throw new Error("This account is not authorized to access the Employee Management panel.");
             }
 
             setEmployeeAdminPanelVisible(true);
@@ -2781,6 +2815,7 @@ adminBackButton.addEventListener("click", function() {
 
 logoutButton.addEventListener("click", function() {
     accessToken = null;
+    employeeAccessRole = null;
     localStorage.removeItem("dekko_admin_session");
 
     [
@@ -3829,9 +3864,9 @@ function setupEmployeeForm(config) {
     let lastSavedEmployee = null;
 
     button.addEventListener("click", async function() {
-        if (!(await verifyEmployeeAdminAccess())) {
+        if (!(await verifyEmployeeManagementAccess())) {
             setEmployeeAdminPanelVisible(false);
-            alert("Only the designated Admin can add or edit employees.");
+            alert("Authorized Employee Management account required.");
             return;
         }
 
@@ -3842,9 +3877,9 @@ function setupEmployeeForm(config) {
     });
 
     editButton.addEventListener("click", async function() {
-        if (!(await verifyEmployeeAdminAccess())) {
+        if (!(await verifyEmployeeManagementAccess())) {
             setEmployeeAdminPanelVisible(false);
-            alert("Only the designated Admin can add or edit employees.");
+            alert("Authorized Employee Management account required.");
             return;
         }
         if (!lastSavedEmployee) return;
@@ -3883,9 +3918,9 @@ function setupEmployeeForm(config) {
     });
 
     saveButton.addEventListener("click", async function() {
-        if (!(await verifyEmployeeAdminAccess())) {
+        if (!(await verifyEmployeeManagementAccess())) {
             setEmployeeAdminPanelVisible(false);
-            alert("Only the designated Admin can add or edit employees.");
+            alert("Authorized Employee Management account required.");
             return;
         }
 

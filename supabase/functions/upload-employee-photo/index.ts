@@ -60,8 +60,13 @@ Deno.serve(async (req) => {
     }
 
     const user = await userResponse.json();
-    if (user.id !== "f0fcbd2e-003e-4fc2-bc2e-51b13c5f0814") {
-      return json({ error: "Admin access required." }, 403);
+    const allowedUserIds = [
+      "f0fcbd2e-003e-4fc2-bc2e-51b13c5f0814",
+      "0e6a7207-5ccd-4e3b-9531-59639d765b0a",
+    ];
+
+    if (!allowedUserIds.includes(user.id)) {
+      return json({ error: "Employee management access required." }, 403);
     }
 
     const form = await req.formData();
