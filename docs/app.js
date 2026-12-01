@@ -1896,12 +1896,12 @@ editExistingEmployeeInput?.addEventListener("keydown", event => {
     }
 });
 
-editExistingEmployeeOpen?.addEventListener("click", () => {
+editExistingEmployeeOpen?.addEventListener("click", async () => {
     const employee = editExistingEmployeeSelected;
 
-    if (!employee || !accessToken) {
+    if (!employee || !(await verifyEmployeeManagementAccess())) {
         editExistingEmployeeStatus.textContent =
-            "Administrator login is required.";
+            "Authorized Employee Management account required.";
         return;
     }
 
@@ -2123,7 +2123,7 @@ function setEmployeeAdminPanelVisible(allowed) {
     const isEditor = Boolean(allowed && employeeAccessRole === "editor");
 
     const editMenuButton = document.getElementById("editExistingEmployeeMenuButton");
-    if (editMenuButton) editMenuButton.hidden = !isAdmin;
+    if (editMenuButton) editMenuButton.hidden = !allowed || (!isAdmin && !isEditor);
 
     if (!allowed || (!isAdmin && !isEditor)) {
         [
@@ -2135,10 +2135,7 @@ function setEmployeeAdminPanelVisible(allowed) {
             const page = document.getElementById(id);
             if (page) page.style.display = "none";
         });
-    } else if (isEditor) {
-        const page = document.getElementById("editExistingEmployeePage");
-        if (page) page.style.display = "none";
-    }
+}
 }
 
 /* =========================
@@ -2257,7 +2254,8 @@ async function restoreSavedAdminSession() {
         const editorAllowedPages = [
             "addHeadOfficeEmployeePage",
             "addFactoryEmployeePage",
-            "employeePhotoUploadPage"
+            "employeePhotoUploadPage",
+            "editExistingEmployeePage"
         ];
 
         if (employeeAccessRole === "editor" && !editorAllowedPages.includes(id)) return;
