@@ -1791,3 +1791,20 @@ html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip
         text-align: center !important;
     }
 }
+
+
+/* PAYSLIP: CONSISTENT 5PX LEFT/RIGHT TEXT SPACING */
+.professional-payslip table th,
+.professional-payslip table td {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+}
+
+.professional-payslip .payslip-detail,
+.professional-payslip .payslip-net,
+.professional-payslip .payslip-section h4,
+.professional-payslip .payslip-words h4,
+.professional-payslip .payslip-status {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+}

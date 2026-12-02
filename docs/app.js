@@ -5839,6 +5839,12 @@ if (slipEmployee) {
                             minimumFractionDigits: 2,
                             maximumFractionDigits: 2
                         });
+                    const formatPayslipValue = value => {
+                        const text = String(value ?? "—").trim();
+                        return /^[1-9]$/.test(text)
+                            ? text.padStart(2, "0")
+                            : value;
+                    };
 
                     const getEmployeeValue = (...keys) => {
                         for (const key of keys) {
@@ -5993,7 +5999,7 @@ if (slipEmployee) {
                         if (!showEmpty && (value === undefined || value === null || value === "" || value === "—")) return "";
                         return `<div class="payslip-detail">
                             <span>${safe(label)}</span>
-                            <strong>${safe(value)}</strong>
+                            <strong>${safe(formatPayslipValue(value))}</strong>
                         </div>`;
                     };
 
@@ -6004,7 +6010,7 @@ if (slipEmployee) {
                                     if (!showEmpty && (value === undefined || value === null || value === "" || value === "—")) return "";
                                     return `<tr>
                                         <th>${safe(label)}</th>
-                                        <td>${safe(value)}</td>
+                                        <td>${safe(formatPayslipValue(value))}</td>
                                     </tr>`;
                                 }).join("")}
                             </tbody>
