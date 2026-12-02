@@ -6121,6 +6121,16 @@ if (slipEmployee) {
                         throw new Error("Pay Slip page could not be opened.");
                     }
 
+                    if (document.documentElement.classList.contains("dekko-android-app")) {
+                        const viewportMeta = document.querySelector("meta[name=\"viewport\"]");
+                        if (viewportMeta) {
+                            document.documentElement.dataset.androidPayslipOriginalViewport = viewportMeta.content;
+                            const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
+                            const scale = Math.min(1, viewportWidth / 780);
+                            document.documentElement.dataset.androidPayslipScaledViewport = `width=780, initial-scale=${scale}`;
+                            viewportMeta.setAttribute("content", document.documentElement.dataset.androidPayslipScaledViewport);
+                        }
+                    }
                     pageContent.innerHTML = slipResult.innerHTML;
                     page.style.display = "block";
                     salaryPage.style.display = "none";
@@ -6148,6 +6158,12 @@ if (slipEmployee) {
                 const salaryPage = $("salaryPage");
                 if (page) page.style.display = "none";
                 if (salaryPage) salaryPage.style.display = "block";
+                const originalViewport = document.documentElement.dataset.androidPayslipOriginalViewport;
+                if (originalViewport) {
+                    const viewportMeta = document.querySelector("meta[name=\"viewport\"]");
+                    if (viewportMeta) viewportMeta.setAttribute("content", originalViewport);
+                    delete document.documentElement.dataset.androidPayslipOriginalViewport;
+                }
                 window.scrollTo({ top: 0, behavior: "smooth" });
             });
         }
@@ -6155,15 +6171,18 @@ if (slipEmployee) {
         const paySlipPagePrintButton = $("paySlipPagePrintButton");
         if (paySlipPagePrintButton) {
             paySlipPagePrintButton.addEventListener("click", function () {
-
                 const actions = $("paySlipPage")?.querySelector(".payslip-page-actions");
                 const previousDisplay = actions ? actions.style.display : "";
+                const root = document.documentElement;
+                const viewportMeta = document.querySelector("meta[name=\"viewport\"]");
+                const originalViewport = root.dataset.androidPayslipOriginalViewport;
+                const scaledViewport = root.dataset.androidPayslipScaledViewport;
+                if (originalViewport && viewportMeta) viewportMeta.setAttribute("content", originalViewport);
                 if (actions) actions.style.display = "none";
-
-                const restoreActions = function () {
+                window.addEventListener("afterprint", function () {
+                    if (scaledViewport && viewportMeta) viewportMeta.setAttribute("content", scaledViewport);
                     if (actions) actions.style.display = previousDisplay;
-                };
-                window.addEventListener("afterprint", restoreActions, { once: true });
+                }, { once: true });
                 window.print();
             });
         }

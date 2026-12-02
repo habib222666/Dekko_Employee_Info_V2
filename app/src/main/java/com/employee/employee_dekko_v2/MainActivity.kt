@@ -117,6 +117,7 @@ class MainActivity : AppCompatActivity() {
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
+            useWideViewPort = true
             databaseEnabled = true
             setSupportZoom(true)
             builtInZoomControls = true
