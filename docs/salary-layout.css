@@ -1711,3 +1711,83 @@ html.dekko-android-app .professional-payslip .payslip-company-text p {
         transform: none !important;
     }
 }
+
+
+/* ANDROID PAYSLIP: SCALE THE ORIGINAL DESKTOP LAYOUT AS ONE UNIT */
+html.dekko-android-app #paySlipPage.android-payslip-scaled {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+}
+html.dekko-android-app #paySlipPage.android-payslip-scaled #paySlipPageContent {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+}
+html.dekko-android-app #paySlipPage.android-payslip-scaled .android-payslip-scale-frame {
+    width: 780px !important;
+    max-width: none !important;
+    transform-origin: top left;
+}
+html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip {
+    width: 780px !important;
+    max-width: 780px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Native Android printing uses the full-size Web Payslip design */
+@media print {
+    html.dekko-android-app #paySlipPage.android-payslip-scaled {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+    html.dekko-android-app #paySlipPage.android-payslip-scaled #paySlipPageContent {
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+    html.dekko-android-app #paySlipPage.android-payslip-scaled .android-payslip-scale-frame {
+        width: 780px !important;
+        transform: none !important;
+        transform-origin: top left !important;
+    }
+    html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip {
+        width: 780px !important;
+        max-width: 780px !important;
+        margin: 0 auto !important;
+    }
+    html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip .payslip-company {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 80px !important;
+        height: auto !important;
+        padding: 2px 0 3px !important;
+        gap: 0 !important;
+    }
+    html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip .payslip-company-logo {
+        position: absolute !important;
+        left: 0 !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        width: 100px !important;
+        height: 100px !important;
+        max-height: none !important;
+        margin: 0 !important;
+    }
+    html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip .payslip-company-text {
+        width: 100% !important;
+        padding: 0 4px !important;
+        text-align: center !important;
+    }
+    html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip .payslip-company-text h2,
+    html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip .payslip-company-text p {
+        text-align: center !important;
+    }
+}
