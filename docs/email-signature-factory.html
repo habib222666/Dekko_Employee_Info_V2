@@ -38,6 +38,38 @@ body:not(.admin-mode) .actions button:first-child {
 .actions button { transition:filter .15s ease, transform .15s ease; }
 .actions button:hover { filter:brightness(.93); }
 
+
+/* Match the parent Dashboard / E-mail Signature screen width */
+html, body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+.wrap {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+}
+.panel, .dashboard {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.editor, .preview-area {
+    min-width: 0;
+    box-sizing: border-box;
+}
+@media (max-width: 850px) {
+    .dashboard {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
 </style></head><body><div class="wrap"><div class="panel">
 <div class="topbar"><div><h2>Email Signature Editor</h2><div class="hint">Create and update your professional email signature from one dashboard.</div></div></div>
 <div class="dashboard">
