@@ -1,26 +1,15 @@
 
-/* DEKKO GLOBAL DARK MODE */
+/* DEKKO DARK MODE BASE - WHITE OUTER BACKGROUND */
 html[data-theme="dark"] {
     color-scheme: dark !important;
-    background: #000 !important;
-    color: #fff !important;
-}
-
-html[data-theme="dark"] body,
-html[data-theme="dark"] body * {
-    background-color: #000 !important;
-    color: #fff !important;
-    border-color: #444 !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
+    background: #ffffff !important;
+    color: #1f2937 !important;
 }
 
 html[data-theme="dark"] body {
-    background: #000 !important;
-}
-
-html[data-theme="dark"] body * {
-    background-image: none !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
 }
 
 html[data-theme="dark"] input,
@@ -204,27 +193,9 @@ html[data-theme="dark"] body #holidayCalendarGrid .day-label {
     -webkit-text-fill-color: #ffffff !important;
 }
 
-/* ===== FINAL DARK MODE TEXT VISIBILITY FIX ===== */
-
-html[data-theme="dark"] body *:not(#dekkoThemeToggle) {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-}
-
-html[data-theme="dark"] body :is(
-    h1, h2, h3, h4, h5, h6,
-    p, span, small, strong, b,
-    label, a, li, td, th,
-    legend, summary
-) {
-    opacity: 1 !important;
-}
-
-html[data-theme="dark"] input::placeholder,
-html[data-theme="dark"] textarea::placeholder {
-    color: #cccccc !important;
-    -webkit-text-fill-color: #cccccc !important;
-    opacity: 1 !important;
+/* Dark Mode text defaults outside content cards */
+html[data-theme="dark"] body {
+    color: #1f2937 !important;
 }
 
 /* ===== DARK MODE: HOLIDAY CALENDAR VISIBILITY FIX ===== */
@@ -1556,4 +1527,206 @@ html[data-theme="dark"] body #loginPage #forgotPasswordButton {
         padding: 24px 18px !important;
         margin: 18px auto !important;
     }
+}
+
+/* DARK MODE CONTENT SURFACES - HOLIDAY CALENDAR EXCLUDED */
+
+html[data-theme="dark"] body :is(
+    #welcomeContainer,
+    #departmentSection,
+    #allEmployeesPage,
+    #departmentPage,
+    #favoritePage,
+    #birthdayPage,
+    #detailsPage,
+    #adminPage,
+    #loginPage,
+    #resetPasswordPage,
+    #organogramPage,
+    #headOfficeLayoutPage,
+    #emailSignaturePage,
+    .employee-card,
+    .admin-card,
+    .department-card,
+    .organogram-card,
+    .email-signature-division-card,
+    #homeBirthdaySection
+):not(#holidayCalendarPage):not(#holidayCalendarPage *) {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body :is(
+    #welcomeContainer,
+    #departmentSection,
+    #allEmployeesPage,
+    #departmentPage,
+    #favoritePage,
+    #birthdayPage,
+    #detailsPage,
+    #adminPage,
+    #loginPage,
+    #resetPasswordPage,
+    #organogramPage,
+    #headOfficeLayoutPage,
+    #emailSignaturePage,
+    .employee-card,
+    .admin-card,
+    .department-card,
+    .organogram-card,
+    .email-signature-division-card,
+    #homeBirthdaySection
+):not(#holidayCalendarPage):not(#holidayCalendarPage *) :is(
+    h1, h2, h3, h4, h5, h6, p, span, label,
+    strong, small, b, em, li, td, th
+) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="dark"] body button:not(#dekkoThemeToggle):not(#holidayCalendarPage *),
+html[data-theme="dark"] body input[type="button"]:not(#holidayCalendarPage *),
+html[data-theme="dark"] body input[type="submit"]:not(#holidayCalendarPage *) {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #888888 !important;
+}
+
+html[data-theme="dark"] body input:not(#holidayCalendarPage *),
+html[data-theme="dark"] body textarea:not(#holidayCalendarPage *),
+html[data-theme="dark"] body select:not(#holidayCalendarPage *),
+html[data-theme="dark"] body option:not(#holidayCalendarPage *) {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #666666 !important;
+}
+
+html[data-theme="dark"] body input::placeholder,
+html[data-theme="dark"] body textarea::placeholder {
+    color: #cccccc !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="dark"] body img {
+    background-color: transparent !important;
+}
+
+/* DARK MODE: WHITE WELCOME AND BIRTHDAY EMPLOYEE TEXT */
+html[data-theme="dark"] body #appTitle .welcome-title,
+html[data-theme="dark"] body #appTitle .welcome-subtitle,
+html[data-theme="dark"] body #homeBirthdaySection .home-birthday-name {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* DARK MODE: WELCOME HEADING AND DESCRIPTION WHITE */
+html[data-theme="dark"] body #appTitle .welcome-title,
+html[data-theme="dark"] body #appTitle .welcome-subtitle {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* DARK MODE: FORCE WELCOME TEXT WHITE - HIGH SPECIFICITY */
+html[data-theme="dark"] body #welcomeContainer #appTitle .welcome-title,
+html[data-theme="dark"] body #welcomeContainer #appTitle .welcome-subtitle {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* DARK MODE: EMPLOYEE DETAILS TEXT READABILITY */
+html[data-theme="dark"] body #detailsPage {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #detailsPage .profile-card,
+html[data-theme="dark"] body #detailsPage .details-card,
+html[data-theme="dark"] body #detailsPage .detail-row {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #detailsPage .profile-card h2,
+html[data-theme="dark"] body #detailsPage .profile-designation,
+html[data-theme="dark"] body #detailsPage .profile-company,
+html[data-theme="dark"] body #detailsPage .detail-row span,
+html[data-theme="dark"] body #detailsPage .detail-row strong,
+html[data-theme="dark"] body #detailsPage .detail-row strong span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #detailsPage .details-card,
+html[data-theme="dark"] body #detailsPage .detail-row {
+    border-color: #555555 !important;
+}
+
+
+/* DARK MODE: HOLIDAY LEGEND TEXT AND MONTH SELECTION READABILITY */
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-heading h1,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-heading p,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-box-title,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-controls label,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-legend .holiday-detail-box h3,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-legend .holiday-detail-list,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-legend .holiday-detail-list *,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-legend .holiday-special-note,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-legend .holiday-special-note * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-month-box .holiday-calendar-months .holiday-calendar-month {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid #666666 !important;
+}
+
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-month-box .holiday-calendar-months .holiday-calendar-month.active {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 3px solid #dc2626 !important;
+}
+
+html[data-theme="dark"] body #holidayCalendarPage #holidayCalendarYear {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-color: #666666 !important;
+}
+
+html[data-theme="dark"] body #holidayCalendarPage #holidayCalendarYear option {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+
+/* DARK MODE: HOLIDAY CALENDAR CONTAINERS BLACK */
+html[data-theme="dark"] body #holidayCalendarPage,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-content,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-card,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-month-box,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-date-box,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-events,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-admin,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-summary .holiday-summary-item {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+}
+
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-selected-month,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-events h2,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-admin h2,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-summary .holiday-summary-item * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
 }
