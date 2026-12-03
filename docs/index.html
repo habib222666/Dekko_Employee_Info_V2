@@ -495,26 +495,36 @@
     <button id="emailSignatureBackButton" type="button">← Back to Home</button>
     <h1>✉️ E-mail Signature</h1>
     <div id="emailSignatureDivisionChooser" class="email-signature-division-grid">
-        <button id="emailSignatureOldHeadOfficeButton" class="email-signature-division-card" type="button">
-            <span class="email-signature-division-icon">🏢</span>
-            <strong>Old Logo – Head Office</strong>
-            <small>Previous Head Office Signature Editor</small>
-        </button>
-        <button id="emailSignatureOldFactoryButton" class="email-signature-division-card" type="button">
-            <span class="email-signature-division-icon">🏭</span>
-            <strong>Old Logo – Factory</strong>
-            <small>Previous Factory Signature Editor</small>
-        </button>
-        <button id="emailSignatureHeadOfficeButton" class="email-signature-division-card" type="button">
-            <span class="email-signature-division-icon">🏢</span>
-            <strong>New Logo – Head Office</strong>
-            <small>Updated Head Office Signature Editor</small>
-        </button>
-        <button id="emailSignatureFactoryButton" class="email-signature-division-card" type="button">
-            <span class="email-signature-division-icon">🏭</span>
-            <strong>New Logo – Factory</strong>
-            <small>Updated Factory Signature Editor</small>
-        </button>
+        <section class="email-signature-group">
+            <h2>Old Logo</h2>
+            <div class="email-signature-group-cards">
+                <button id="emailSignatureOldHeadOfficeButton" class="email-signature-division-card" type="button">
+                    <span class="email-signature-division-icon">🏢</span>
+                    <strong>Head Office</strong>
+                    <small>Previous Head Office Signature Editor</small>
+                </button>
+                <button id="emailSignatureOldFactoryButton" class="email-signature-division-card" type="button">
+                    <span class="email-signature-division-icon">🏭</span>
+                    <strong>Factory</strong>
+                    <small>Previous Factory Signature Editor</small>
+                </button>
+            </div>
+        </section>
+        <section class="email-signature-group">
+            <h2>New Logo</h2>
+            <div class="email-signature-group-cards">
+                <button id="emailSignatureHeadOfficeButton" class="email-signature-division-card" type="button">
+                    <span class="email-signature-division-icon">🏢</span>
+                    <strong>Head Office</strong>
+                    <small>Updated Head Office Signature Editor</small>
+                </button>
+                <button id="emailSignatureFactoryButton" class="email-signature-division-card" type="button">
+                    <span class="email-signature-division-icon">🏭</span>
+                    <strong>Factory</strong>
+                    <small>Updated Factory Signature Editor</small>
+                </button>
+            </div>
+        </section>
     </div>
     <div id="emailSignatureFrameWrap" style="display:none;">
 
