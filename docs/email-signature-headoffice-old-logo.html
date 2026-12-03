@@ -417,7 +417,15 @@ async function loadEmployeeById() {
     $('email').value = employee.email_official || '';
     $('phone').value = formatBangladeshMobile(employee.personal_no || employee.phone_official || '');
     $('pabx').value = employee.pabx_number || '';
-    // The shared office telephone and both company addresses remain editable defaults.
+    // Keep the shared office telephone editable; set the company name from the employee record.
+    const employeeCompany = String(employee.company || '').trim();
+    if (/^(?:Dekko|Agami) Accessories Ltd\.?$/i.test(employeeCompany)) {
+      const companyLabel = employeeCompany.replace(/\.$/, '') + '.';
+      ['address1', 'address2'].forEach(id => {
+        const address = $(id).value;
+        $(id).value = address.replace(/^(?:Dekko|Agami) Accessories Ltd\./i, companyLabel);
+      });
+    }
 
     $('photoFile').value = '';
     cropImage = null;

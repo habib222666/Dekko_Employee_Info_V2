@@ -1722,3 +1722,34 @@
         max-height: 46px !important;
     }
 }
+
+/* PAYSLIP: ANDROID 7PX SPACING AND CENTERED HEADER */
+.professional-payslip table th,
+.professional-payslip table td,
+.professional-payslip .payslip-detail,
+.professional-payslip .payslip-net,
+.professional-payslip .payslip-section h4,
+.professional-payslip .payslip-words h4,
+.professional-payslip .payslip-status {
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+}
+
+.professional-payslip .payslip-company {
+    align-items: center !important;
+}
+
+.professional-payslip .payslip-company-logo {
+    object-position: center center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.professional-payslip .payslip-company-text {
+    text-align: center !important;
+}
+
+.professional-payslip .payslip-company-text h2,
+.professional-payslip .payslip-company-text p {
+    text-align: center !important;
+}

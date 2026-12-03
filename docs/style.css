@@ -9005,3 +9005,752 @@ html[data-theme="dark"] #birthdayPage .birthday-table thead th {
 #employeePabxListPage .employee-pabx-table th:last-child {
     border-top-right-radius: 9px !important;
 }
+
+
+/* ==================================================
+   DEKKO DASHBOARD + FEATURE CONTAINER DESIGN
+   Reference: Employee PABX List white container
+   PABX page itself is intentionally excluded.
+================================================== */
+
+/* Dashboard main white container */
+#departmentSection {
+    width: 100% !important;
+    max-width: 1100px !important;
+    box-sizing: border-box !important;
+    margin: 20px auto !important;
+    padding: 20px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Dashboard cards: consistent white cards without colored side stripe */
+#departmentHeader > button {
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    color: #26364a !important;
+    border: 1px solid #e2e8f0 !important;
+    border-top: 1px solid #e2e8f0 !important;
+    border-left: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05) !important;
+    transition: box-shadow 0.2s ease, transform 0.2s ease !important;
+}
+
+#departmentHeader > button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.09) !important;
+}
+
+/* Feature pages use the PABX white-container dimensions and finish.
+   Keep Employee PABX List untouched. */
+.create-employee-feature-page:not(#employeePabxListPage) {
+    width: 100% !important;
+    max-width: 1100px !important;
+    box-sizing: border-box !important;
+    margin: 20px auto !important;
+    padding: 20px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Consistent left alignment for feature-page back buttons and headings */
+.create-employee-feature-page:not(#employeePabxListPage) > .create-employee-back-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 0 15px 0 !important;
+}
+
+.create-employee-feature-page:not(#employeePabxListPage) > h1 {
+    width: 100% !important;
+    margin: 0 0 22px 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+    #departmentSection {
+        width: calc(100% - 20px) !important;
+        margin: 12px auto !important;
+        padding: 14px !important;
+        border-radius: 13px !important;
+    }
+
+    #departmentHeader > button {
+        border-radius: 11px !important;
+    }
+
+    .create-employee-feature-page:not(#employeePabxListPage) {
+        width: calc(100% - 20px) !important;
+        margin: 12px auto !important;
+        padding: 14px !important;
+        border-radius: 13px !important;
+    }
+
+    .create-employee-feature-page:not(#employeePabxListPage) > h1 {
+        font-size: 19px !important;
+    }
+}
+
+
+
+/* DEKKO ALL PAGES WHITE CONTAINER UPDATE V1 */
+
+/* Standard feature pages */
+#detailsPage,
+#allEmployeesPage,
+#departmentPage,
+#favoritePage,
+#birthdayPage,
+#emailSignaturePage,
+#salaryPage,
+#headOfficeLayoutPage,
+#organogramPage,
+#holidayCalendarPage {
+    display: block;
+    width: calc(100% - 40px) !important;
+    max-width: 1100px !important;
+    margin: 20px auto !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Keep specialized page headers aligned */
+#headOfficeLayoutPage .head-office-layout-header,
+#organogramPage .organogram-header,
+#holidayCalendarPage .holiday-calendar-header {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+}
+
+#headOfficeLayoutPage .head-office-layout-content,
+#holidayCalendarPage .holiday-calendar-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Standard back buttons */
+#detailsPage > #backButton,
+#allEmployeesPage > #allEmployeesBackButton,
+#departmentPage > #departmentBackButton,
+#favoritePage > #favoriteBackButton,
+#birthdayPage > #birthdayBackButton,
+#emailSignaturePage > #emailSignatureBackButton,
+#salaryPage > #salaryBackButton {
+    margin-left: 0 !important;
+}
+
+/* Standard page headings */
+#detailsPage > h1,
+#allEmployeesPage > h1,
+#departmentPage > h1,
+#favoritePage > h1,
+#birthdayPage > h1,
+#emailSignaturePage > h1,
+#salaryPage > h1 {
+    text-align: left !important;
+    margin-left: 0 !important;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    #detailsPage,
+    #allEmployeesPage,
+    #departmentPage,
+    #favoritePage,
+    #birthdayPage,
+    #emailSignaturePage,
+    #salaryPage,
+    #headOfficeLayoutPage,
+    #organogramPage,
+    #holidayCalendarPage {
+        width: calc(100% - 20px) !important;
+        margin: 12px auto !important;
+        padding: 14px !important;
+        border-radius: 13px !important;
+    }
+}
+
+
+
+/* DEKKO WELCOME WHITE CONTAINER AND HIDE WATERMARK V2 */
+
+#listPage::before {
+    display: none !important;
+    content: none !important;
+    background-image: none !important;
+}
+
+#welcomeContainer {
+    width: calc(100% - 40px) !important;
+    max-width: 1100px !important;
+    margin: 20px auto 18px !important;
+    padding: 16px 20px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06) !important;
+}
+
+#welcomeContainer > #dashboardTopActions {
+    width: 100% !important;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#welcomeContainer > #dashboardTopActions > .welcome-badge {
+    background: #f1f5f9 !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #334155 !important;
+}
+
+#welcomeContainer > #adminButton {
+    margin-bottom: 12px;
+}
+
+#welcomeContainer > #appTitle {
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 600px) {
+    #welcomeContainer {
+        width: calc(100% - 20px) !important;
+        margin: 12px auto 14px !important;
+        padding: 12px !important;
+        border-radius: 13px !important;
+    }
+
+    #welcomeContainer > #dashboardTopActions {
+        gap: 7px !important;
+        margin-bottom: 8px !important;
+    }
+
+    #welcomeContainer > #appTitle {
+        padding: 8px 4px !important;
+    }
+}
+
+
+
+/* DEKKO WELCOME TEXT VISIBILITY FIX V1 */
+
+#welcomeContainer #appTitle .welcome-title {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+}
+
+#welcomeContainer #appTitle .welcome-subtitle {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-weight: 400 !important;
+    text-shadow: none !important;
+}
+
+
+
+/* DEKKO WELCOME BUTTON SIZE AND SHAPE MATCH V1 */
+
+/* Corporate HR Portal, Admin Login and Dark Mode */
+#welcomeContainer #dashboardTopActions > .welcome-badge,
+#welcomeContainer #dashboardTopActions > #adminButton,
+#welcomeContainer #dashboardTopActions > #dekkoThemeToggle,
+#welcomeContainer > #adminButton,
+body button#dekkoThemeToggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    padding: 0 12px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    border-radius: 8px !important;
+    white-space: nowrap !important;
+    letter-spacing: 0 !important;
+}
+
+
+/* RESTORE DASHBOARD CARD LEFT ACCENT SHADE V1 */
+#departmentHeader > button {
+    border-left: 4px solid var(--module-color, #2563eb) !important;
+}
+
+
+/* ALIGN OTHER WHITE CONTAINERS WITH EMPLOYEE PABX LIST V1 */
+#detailsPage,
+#allEmployeesPage,
+#departmentPage,
+#favoritePage,
+#birthdayPage,
+#emailSignaturePage,
+#salaryPage,
+#headOfficeLayoutPage,
+#organogramPage,
+#holidayCalendarPage {
+    width: 100% !important;
+    max-width: 1100px !important;
+    margin: 20px auto !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+    #detailsPage,
+    #allEmployeesPage,
+    #departmentPage,
+    #favoritePage,
+    #birthdayPage,
+    #emailSignaturePage,
+    #salaryPage,
+    #headOfficeLayoutPage,
+    #organogramPage,
+    #holidayCalendarPage {
+        width: 100% !important;
+        margin: 20px auto !important;
+    }
+}
+
+
+/* DEKKO HOME CONTAINER TOP ALIGNMENT WITH PABX V1 */
+#welcomeContainer {
+    margin-top: 0 !important;
+}
+
+@media (max-width: 600px) {
+    #welcomeContainer {
+        margin-top: 0 !important;
+    }
+}
+
+
+/* MATCH OTHER CONTAINER OUTER WIDTH WITH EMPLOYEE PABX LIST V1 */
+#detailsPage,
+#allEmployeesPage,
+#departmentPage,
+#favoritePage,
+#birthdayPage,
+#emailSignaturePage,
+#salaryPage,
+#headOfficeLayoutPage,
+#organogramPage,
+#holidayCalendarPage,
+#welcomeContainer {
+    box-sizing: content-box !important;
+    width: 100% !important;
+    max-width: 1100px !important;
+}
+
+@media (max-width: 600px) {
+    #detailsPage,
+    #allEmployeesPage,
+    #departmentPage,
+    #favoritePage,
+    #birthdayPage,
+    #emailSignaturePage,
+    #salaryPage,
+    #headOfficeLayoutPage,
+    #organogramPage,
+    #holidayCalendarPage {
+        box-sizing: content-box !important;
+        width: 100% !important;
+    }
+
+    #welcomeContainer {
+        box-sizing: content-box !important;
+        width: 100% !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+}
+
+
+/* FINAL MATCH ALL WHITE CONTAINER EDGES WITH PABX V3 */
+#detailsPage,
+#allEmployeesPage,
+#departmentPage,
+#favoritePage,
+#birthdayPage,
+#emailSignaturePage,
+#salaryPage,
+#headOfficeLayoutPage,
+#organogramPage,
+#holidayCalendarPage,
+#welcomeContainer {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 1100px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+}
+
+@media (max-width: 600px) {
+    #detailsPage,
+    #allEmployeesPage,
+    #departmentPage,
+    #favoritePage,
+    #birthdayPage,
+    #emailSignaturePage,
+    #salaryPage,
+    #headOfficeLayoutPage,
+    #organogramPage,
+    #holidayCalendarPage,
+    #welcomeContainer {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+}
+
+/* DEKKO CONSISTENT BUTTON AND CARD DESIGN V1
+   Back buttons and Employee PABX List are intentionally excluded.
+*/
+
+/* Consistent card geometry */
+html body .employee-card,
+html body .admin-card,
+html body #departmentCards .department-card,
+html body .organogram-card,
+html body .holiday-calendar-card,
+html body .email-signature-division-card {
+    box-sizing: border-box !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07) !important;
+}
+
+/* Employee and admin cards */
+html body .employee-card,
+html body .admin-card {
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid #e2e8f0;
+}
+
+/* Department cards: preserve their individual pastel colors */
+html body #departmentCards .department-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    font-family: inherit;
+}
+
+html body #departmentCards .department-card .department-name {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+}
+
+html body #departmentCards .department-card .department-count {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+}
+
+/* Dashboard cards: retain existing grid, accent colors and content layout */
+html body #departmentHeader > button {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    border-radius: 12px !important;
+    font-family: inherit !important;
+}
+
+html body #departmentHeader > button .dashboard-title {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+}
+
+html body #departmentHeader > button .dashboard-subtitle {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+
+/* Consistent standard action-button dimensions.
+   Explicit Back Button IDs and PABX controls are not included. */
+html body .organogram-action,
+html body .organogram-cancel,
+html body .organogram-delete,
+html body .holiday-calendar-event-actions button,
+html body .holiday-calendar-admin-actions button,
+html body .birthday-export-actions button,
+html body .head-office-layout-actions button,
+html body .head-office-layout-manage-actions button {
+    box-sizing: border-box !important;
+    min-height: 40px !important;
+    padding: 9px 14px !important;
+    border-radius: 9px !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+}
+
+/* Keep each action button's existing purpose-specific colors */
+html body .organogram-action,
+html body .organogram-cancel,
+html body .organogram-delete,
+html body .holiday-calendar-event-actions button,
+html body .holiday-calendar-admin-actions button,
+html body .birthday-export-actions button,
+html body .head-office-layout-actions button,
+html body .head-office-layout-manage-actions button {
+    cursor: pointer;
+}
+
+/* Signature chooser cards */
+html body .email-signature-division-card {
+    box-sizing: border-box !important;
+    width: 100%;
+    font-family: inherit !important;
+}
+
+html body .email-signature-division-card strong {
+    font-size: 17px !important;
+    font-weight: 700 !important;
+}
+
+html body .email-signature-division-card small {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+}
+
+/* Mobile consistency */
+@media (max-width: 600px) {
+    html body .employee-card,
+    html body .admin-card,
+    html body .organogram-card,
+    html body .holiday-calendar-card,
+    html body .email-signature-division-card {
+        border-radius: 11px !important;
+    }
+
+    html body .organogram-action,
+    html body .organogram-cancel,
+    html body .organogram-delete,
+    html body .holiday-calendar-event-actions button,
+    html body .holiday-calendar-admin-actions button,
+    html body .birthday-export-actions button,
+    html body .head-office-layout-actions button,
+    html body .head-office-layout-manage-actions button {
+        min-height: 40px !important;
+        padding: 8px 12px !important;
+        font-size: 13px !important;
+    }
+}
+
+
+/* DEKKO FINAL CONTAINER SPACING */
+#detailsPage, #allEmployeesPage, #departmentPage, #favoritePage,
+#birthdayPage, #emailSignaturePage, #salaryPage, #headOfficeLayoutPage,
+#organogramPage, #holidayCalendarPage, #employeePabxListPage {
+    box-sizing: border-box !important;
+    width: calc(100% - 50px) !important;
+    max-width: 1100px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+#headOfficeLayoutPage .head-office-layout-header,
+#headOfficeLayoutPage .head-office-layout-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+#headOfficeLayoutPage .head-office-layout-header,
+#organogramPage .organogram-header,
+#holidayCalendarPage .holiday-calendar-header {
+    margin-bottom: 25px !important;
+}
+#detailsPage > #backButton,
+#allEmployeesPage > #allEmployeesBackButton,
+#departmentPage > #departmentBackButton,
+#favoritePage > #favoriteBackButton,
+#birthdayPage > #birthdayBackButton,
+#emailSignaturePage > #emailSignatureBackButton,
+#salaryPage > #salaryBackButton,
+#employeePabxListPage > #employeePabxListBackButton {
+    margin-bottom: 25px !important;
+}
+@media (max-width: 600px) {
+    #detailsPage, #allEmployeesPage, #departmentPage, #favoritePage,
+    #birthdayPage, #emailSignaturePage, #salaryPage, #headOfficeLayoutPage,
+    #organogramPage, #holidayCalendarPage, #employeePabxListPage {
+        width: calc(100% - 50px) !important;
+    }
+}
+
+/* DEKKO THREE FEATURE PAGES - FINAL UNIFIED LAYOUT */
+
+/* One outer container per page */
+html body #headOfficeLayoutPage,
+html body #organogramPage,
+html body #emailSignaturePage {
+    box-sizing: border-box !important;
+    width: calc(100% - 50px) !important;
+    max-width: 1100px !important;
+    margin: 20px auto !important;
+    padding: 20px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    background: #fff !important;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, .05) !important;
+}
+
+/* Unified Back Button position and size */
+html body #headOfficeLayoutBackButton,
+html body #organogramBackButton,
+html body #emailSignatureBackButton {
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 150px !important;
+    min-width: 150px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    margin: 0 0 25px 0 !important;
+    padding: 0 12px !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: #17365D !important;
+    color: #fff !important;
+    font: 700 13px Arial, sans-serif !important;
+    box-shadow: 0 2px 7px rgba(15, 23, 42, .16) !important;
+    cursor: pointer !important;
+}
+
+/* Keep page headings below the Back Button */
+html body #headOfficeLayoutPage .head-office-layout-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 25px !important;
+}
+html body #organogramPage .organogram-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 25px !important;
+}
+html body #organogramPage .organogram-heading {
+    margin: 0 !important;
+}
+html body #emailSignaturePage > h1 {
+    text-align: left !important;
+    margin: 0 0 20px !important;
+}
+
+/* Organogram: remove nested card appearance */
+html body #organogramPage .organogram-content,
+html body #organogramPage .organogram-card {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 600px) {
+    html body #headOfficeLayoutPage,
+    html body #organogramPage,
+    html body #emailSignaturePage {
+        width: calc(100% - 50px) !important;
+        margin: 12px auto !important;
+        padding: 14px !important;
+    }
+}
+
+/* Hide global controls only while one of these pages is open */
+body:has(#headOfficeLayoutPage[style*="display: block"]) #dekkoThemeToggle,
+body:has(#organogramPage[style*="display: block"]) #dekkoThemeToggle,
+body:has(#emailSignaturePage[style*="display: block"]) #dekkoThemeToggle,
+body:has(#headOfficeLayoutPage[style*="display: block"]) .welcome-badge,
+body:has(#organogramPage[style*="display: block"]) .welcome-badge,
+body:has(#emailSignaturePage[style*="display: block"]) .welcome-badge {
+    display: none !important;
+}
+
+/* E-mail Signature: fixed 1100px desktop container */
+html body #emailSignaturePage {
+    width: 1100px !important;
+    max-width: calc(100% - 50px) !important;
+}
+
+@media (max-width: 600px) {
+    html body #emailSignaturePage {
+        width: calc(100% - 28px) !important;
+        max-width: calc(100% - 28px) !important;
+    }
+}
+
+
+
+/* EMPLOYEE DETAILS BACK BUTTON - FIXED STICKY POSITION */
+#detailsPage > #backButton {
+    position: sticky !important;
+    top: 12px !important;
+    z-index: 50 !important;
+    display: block !important;
+    width: fit-content !important;
+    margin-top: 0 !important;
+    margin-bottom: 20px !important;
+}
+
+
+
+/* EMPLOYEE DETAILS BACK BUTTON - MATCH ORGANOGRAM COLOR */
+html body #detailsPage > #backButton {
+    background: #17365D !important;
+    color: #fff !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    box-shadow: 0 2px 7px rgba(15, 23, 42, .16) !important;
+    font: 700 13px Arial, sans-serif !important;
+}

@@ -982,3 +982,578 @@ html[data-theme="dark"] .employee-pabx-table th:first-child,
 html[data-theme="dark"] .employee-pabx-table td:first-child {
     border-left-color: #555 !important;
 }
+
+
+/* MATCH REMAINING WHITE CONTAINERS TO PABX WIDTH V1 */
+html body #allEmployeesPage,
+html body #departmentPage,
+html body #favoritePage,
+html body #birthdayPage,
+html body #detailsPage,
+html body #salaryPage,
+html body #organogramPage,
+html body #holidayCalendarPage {
+    width: 100% !important;
+    max-width: 1100px !important;
+    box-sizing: border-box !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+}
+
+@media (max-width: 600px) {
+    html body #allEmployeesPage,
+    html body #departmentPage,
+    html body #favoritePage,
+    html body #birthdayPage,
+    html body #detailsPage,
+    html body #salaryPage,
+    html body #organogramPage,
+    html body #holidayCalendarPage {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+}
+
+/* DEKKO GLOBAL BACK BUTTON UNIFICATION V2 */
+/* Employee PABX List is intentionally excluded. */
+
+html body #headOfficeLayoutBackButton,
+html body #organogramBackButton,
+html body #holidayCalendarBackButton,
+html body #allEmployeesBackButton,
+html body #departmentBackButton,
+html body #emailSignatureBackButton,
+html body #favoriteBackButton,
+html body #birthdayBackButton,
+html body #backButton,
+html body #loginBackButton,
+html body #resetBackButton,
+html body #adminBackButton,
+html body #salaryBackButton,
+html body #paySlipPageBackButton,
+html body #createEmployeeMenuBackButton,
+html body #employeePabxListPage > #employeePabxListBackButton,
+html body .create-employee-feature-page:not(#employeePabxListPage) > .create-employee-back-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 150px !important;
+    box-sizing: border-box !important;
+    width: 150px !important;
+    min-width: 150px !important;
+    max-width: 150px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    padding: 0 10px !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: #17365D !important;
+    color: #ffffff !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    box-shadow: 0 3px 9px rgba(23, 54, 93, 0.18) !important;
+    transition: background 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* Same hover and active colors */
+html body #headOfficeLayoutBackButton:hover,
+html body #organogramBackButton:hover,
+html body #holidayCalendarBackButton:hover,
+html body #allEmployeesBackButton:hover,
+html body #departmentBackButton:hover,
+html body #emailSignatureBackButton:hover,
+html body #favoriteBackButton:hover,
+html body #birthdayBackButton:hover,
+html body #backButton:hover,
+html body #loginBackButton:hover,
+html body #resetBackButton:hover,
+html body #adminBackButton:hover,
+html body #salaryBackButton:hover,
+html body #paySlipPageBackButton:hover,
+html body #createEmployeeMenuBackButton:hover,
+html body .create-employee-feature-page:not(#employeePabxListPage) > .create-employee-back-button:hover {
+    background: #102847 !important;
+    color: #ffffff !important;
+}
+
+html body #headOfficeLayoutBackButton:active,
+html body #organogramBackButton:active,
+html body #holidayCalendarBackButton:active,
+html body #allEmployeesBackButton:active,
+html body #departmentBackButton:active,
+html body #emailSignatureBackButton:active,
+html body #favoriteBackButton:active,
+html body #birthdayBackButton:active,
+html body #backButton:active,
+html body #loginBackButton:active,
+html body #resetBackButton:active,
+html body #adminBackButton:active,
+html body #salaryBackButton:active,
+html body #paySlipPageBackButton:active,
+html body #createEmployeeMenuBackButton:active,
+html body .create-employee-feature-page:not(#employeePabxListPage) > .create-employee-back-button:active {
+    background: #0b1f38 !important;
+}
+
+/* Header pages: Back button stays above the heading */
+html body #headOfficeLayoutPage .head-office-layout-header,
+html body #organogramPage .organogram-header,
+html body #holidayCalendarPage .holiday-calendar-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+}
+
+html body #headOfficeLayoutBackButton,
+html body #organogramBackButton,
+html body #holidayCalendarBackButton {
+    margin: 0 0 2px 0 !important;
+}
+
+/* Keep the payslip Back button in its existing action row */
+html body #paySlipPageBackButton {
+    margin: 0 !important;
+}
+
+@media (max-width: 600px) {
+    html body #headOfficeLayoutBackButton,
+    html body #organogramBackButton,
+    html body #holidayCalendarBackButton,
+    html body #allEmployeesBackButton,
+    html body #departmentBackButton,
+    html body #emailSignatureBackButton,
+    html body #favoriteBackButton,
+    html body #birthdayBackButton,
+    html body #backButton,
+    html body #loginBackButton,
+    html body #resetBackButton,
+    html body #adminBackButton,
+    html body #salaryBackButton,
+    html body #paySlipPageBackButton,
+    html body #createEmployeeMenuBackButton,
+    html body .create-employee-feature-page:not(#employeePabxListPage) > .create-employee-back-button {
+        width: 150px !important;
+        min-width: 150px !important;
+        max-width: 150px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+        font-size: 13px !important;
+    }
+}
+
+
+/* DEKKO GLOBAL BACK BUTTON POSITION AND BLUE COLOR V3 */
+/* Employee PABX List is intentionally excluded. */
+
+html body #headOfficeLayoutPage,
+html body #organogramPage,
+html body #holidayCalendarPage,
+html body #allEmployeesPage,
+html body #departmentPage,
+html body #emailSignaturePage,
+html body #favoritePage,
+html body #birthdayPage,
+html body #loginPage,
+html body #resetPasswordPage,
+html body #adminPage,
+html body #createEmployeeMenuPage,
+html body #addHeadOfficeEmployeePage,
+html body #addFactoryEmployeePage,
+html body #employeePhotoUploadPage,
+html body #editExistingEmployeePage,
+html body #salaryPage,
+html body #paySlipPage {
+    position: relative !important;
+}
+
+/* Remove intermediate positioned parents so coordinates use the page container */
+html body #headOfficeLayoutPage .head-office-layout-header,
+html body #organogramPage .organogram-header,
+html body #holidayCalendarPage .holiday-calendar-header,
+html body #paySlipPage .payslip-page-actions {
+    position: static !important;
+}
+
+html body #headOfficeLayoutBackButton,
+html body #organogramBackButton,
+html body #holidayCalendarBackButton,
+html body #allEmployeesBackButton,
+html body #departmentBackButton,
+html body #emailSignatureBackButton,
+html body #favoriteBackButton,
+html body #birthdayBackButton,
+html body #backButton,
+html body #loginBackButton,
+html body #resetBackButton,
+html body #adminBackButton,
+html body #salaryBackButton,
+html body #paySlipPageBackButton,
+html body #createEmployeeMenuBackButton,
+html body .create-employee-feature-page:not(#employeePabxListPage) > .create-employee-back-button {
+    position: absolute !important;
+    top: 25px !important;
+    left: 25px !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: 20 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 150px !important;
+    min-width: 150px !important;
+    max-width: 150px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+
+    background: #0D6EFD !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+}
+
+html body #headOfficeLayoutBackButton:hover,
+html body #organogramBackButton:hover,
+html body #holidayCalendarBackButton:hover,
+html body #allEmployeesBackButton:hover,
+html body #departmentBackButton:hover,
+html body #emailSignatureBackButton:hover,
+html body #favoriteBackButton:hover,
+html body #birthdayBackButton:hover,
+html body #backButton:hover,
+html body #loginBackButton:hover,
+html body #resetBackButton:hover,
+html body #adminBackButton:hover,
+html body #salaryBackButton:hover,
+html body #paySlipPageBackButton:hover,
+html body #createEmployeeMenuBackButton:hover,
+html body .create-employee-feature-page:not(#employeePabxListPage) > .create-employee-back-button:hover {
+    background: #0B5ED7 !important;
+    color: #ffffff !important;
+}
+
+
+/* HIDE GLOBAL MODE BUTTON ONLY ON HEAD OFFICE LAYOUT */
+body:has(#headOfficeLayoutPage[style*="display: block"]) #dekkoThemeToggle {
+    display: none !important;
+}
+
+/* FINAL OVERRIDE - THREE FEATURE PAGES */
+
+/* Unified outer containers; do not force page visibility */
+html body #headOfficeLayoutPage,
+html body #organogramPage,
+html body #emailSignaturePage {
+    box-sizing: border-box !important;
+    width: calc(100% - 50px) !important;
+    max-width: 1100px !important;
+    margin: 20px auto !important;
+    padding: 20px !important;
+}
+
+/* Override V3 absolute positioning from this later-loaded stylesheet */
+html body #headOfficeLayoutBackButton,
+html body #organogramBackButton,
+html body #emailSignatureBackButton {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: inline-flex !important;
+    width: 150px !important;
+    min-width: 150px !important;
+    max-width: 150px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    margin: 0 0 25px !important;
+    transform: none !important;
+    background: #17365D !important;
+    color: #fff !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    font: 700 13px Arial, sans-serif !important;
+}
+
+/* Put page headings below Back Buttons */
+html body #headOfficeLayoutPage .head-office-layout-header,
+html body #organogramPage .organogram-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0 !important;
+    margin: 0 0 25px !important;
+}
+html body #organogramPage .organogram-heading {
+    margin: 0 !important;
+}
+html body #emailSignaturePage > h1 {
+    text-align: left !important;
+    margin: 0 0 20px !important;
+}
+
+/* Remove only the Organogram's nested outer-card appearance */
+html body #organogramPage .organogram-content,
+html body #organogramPage .organogram-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Hide Mode and Corporate HR Portal only on these three pages */
+body:has(#headOfficeLayoutPage[style*="display: block"]) #dekkoThemeToggle,
+body:has(#organogramPage[style*="display: block"]) #dekkoThemeToggle,
+body:has(#emailSignaturePage[style*="display: block"]) #dekkoThemeToggle,
+body:has(#headOfficeLayoutPage[style*="display: block"]) #dashboardTopActions > .welcome-badge,
+body:has(#organogramPage[style*="display: block"]) #dashboardTopActions > .welcome-badge,
+body:has(#emailSignaturePage[style*="display: block"]) #dashboardTopActions > .welcome-badge {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    html body #headOfficeLayoutPage,
+    html body #organogramPage,
+    html body #emailSignaturePage {
+        width: calc(100% - 50px) !important;
+        margin: 12px auto !important;
+        padding: 14px !important;
+    }
+}
+
+/* HEAD OFFICE LAYOUT - SINGLE OUTER CONTAINER */
+html body #headOfficeLayoutPage {
+    box-sizing: border-box !important;
+    width: calc(100% - 50px) !important;
+    max-width: 1100px !important;
+    min-height: 0 !important;
+    margin: 20px auto !important;
+    padding: 24px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    background: #fff !important;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, .06) !important;
+}
+html body #headOfficeLayoutPage .head-office-layout-header,
+html body #headOfficeLayoutPage .head-office-layout-content {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+html body #headOfficeLayoutPage .head-office-layout-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0 !important;
+    margin-bottom: 25px !important;
+}
+html body #headOfficeLayoutPage #headOfficeLayoutBackButton {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: 150px !important;
+    min-width: 150px !important;
+    max-width: 150px !important;
+    height: 40px !important;
+    margin: 0 0 25px !important;
+    padding: 0 12px !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: #17365D !important;
+    color: #fff !important;
+    font: 700 13px Arial, sans-serif !important;
+}
+@media (max-width: 600px) {
+    html body #headOfficeLayoutPage {
+        width: calc(100% - 50px) !important;
+        margin: 12px auto !important;
+        padding: 14px !important;
+    }
+}
+
+
+
+/* FINAL FIX: Employee Details Back Button - one consistent blue */
+html body #detailsPage > #backButton,
+html body #detailsPage > #backButton:hover,
+html body #detailsPage > #backButton:active,
+html body #detailsPage > #backButton:focus,
+html body #detailsPage > #backButton:focus-visible {
+    background: #17365D !important;
+    background-color: #17365D !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border-color: #17365D !important;
+}
+
+/* FINAL UNIFIED NAVY BLUE - ALL BACK / RETURN NAVIGATION BUTTONS */
+
+html body :is(
+  #headOfficeLayoutBackButton,
+  #headOfficeLayoutBackToFloors,
+  #headOfficeLayoutBackToSlots,
+  #organogramBackButton,
+  #holidayCalendarBackButton,
+  #allEmployeesBackButton,
+  #departmentBackButton,
+  #emailSignatureBackButton,
+  #favoriteBackButton,
+  #birthdayBackButton,
+  #backButton,
+  #loginBackButton,
+  #resetBackButton,
+  #adminBackButton,
+  #createEmployeeMenuBackButton,
+  .create-employee-back-button,
+  #employeePabxListBackButton,
+  #salaryBackButton,
+  #paySlipPageBackButton
+),
+html body :is(
+  #headOfficeLayoutBackButton,
+  #headOfficeLayoutBackToFloors,
+  #headOfficeLayoutBackToSlots,
+  #organogramBackButton,
+  #holidayCalendarBackButton,
+  #allEmployeesBackButton,
+  #departmentBackButton,
+  #emailSignatureBackButton,
+  #favoriteBackButton,
+  #birthdayBackButton,
+  #backButton,
+  #loginBackButton,
+  #resetBackButton,
+  #adminBackButton,
+  #createEmployeeMenuBackButton,
+  .create-employee-back-button,
+  #employeePabxListBackButton,
+  #salaryBackButton,
+  #paySlipPageBackButton
+):is(:hover, :active, :focus, :focus-visible) {
+    background: #17365D !important;
+    background-color: #17365D !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border-color: #17365D !important;
+}
+
+
+/* ADMIN LOGIN - DEDICATED CENTERED CONTAINER */
+html body #loginPage .admin-card {
+    width: 100% !important;
+    max-width: 440px !important;
+    margin: 24px auto !important;
+    padding: 30px 28px !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    border: 1px solid #dbe3ed !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, .12) !important;
+}
+
+html body #loginPage h1 {
+    text-align: center !important;
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    margin: 18px auto !important;
+    color: #17365D !important;
+}
+
+html body #loginPage .admin-card label {
+    display: block;
+    font-weight: 600 !important;
+    margin: 12px 0 7px !important;
+}
+
+html body #loginPage .admin-card input:not([type="checkbox"]) {
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
+}
+
+html body #loginPage #loginButton {
+    width: 100% !important;
+    min-height: 46px !important;
+    margin-top: 18px !important;
+    background: #17365D !important;
+    color: #ffffff !important;
+    border: 1px solid #17365D !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+}
+
+html body #loginPage #forgotPasswordButton {
+    display: block;
+    margin: 12px auto 0 !important;
+    background: transparent !important;
+    color: #17365D !important;
+    border: 0 !important;
+    text-decoration: underline;
+}
+
+html[data-theme="dark"] body #loginPage .admin-card {
+    background: #171717 !important;
+    color: #ffffff !important;
+    border: 1px solid #555555 !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .45) !important;
+}
+
+html[data-theme="dark"] body #loginPage h1 {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #loginPage .admin-card input:not([type="checkbox"]) {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #666666 !important;
+}
+
+html[data-theme="dark"] body #loginPage #loginButton {
+    background: #17365D !important;
+    color: #ffffff !important;
+    border-color: #17365D !important;
+}
+
+html[data-theme="dark"] body #loginPage #forgotPasswordButton {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+@media (max-width: 600px) {
+    html body #loginPage .admin-card {
+        padding: 24px 18px !important;
+        margin: 18px auto !important;
+    }
+}

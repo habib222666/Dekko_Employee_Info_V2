@@ -417,7 +417,15 @@ async function loadEmployeeById() {
     $('email').value = employee.email_official || '';
     $('phone').value = formatBangladeshMobile(employee.personal_no || employee.phone_official || '');
     $('pabx').value = employee.pabx_number || '';
-    // The shared office telephone and both company addresses remain editable defaults.
+    // Keep the shared office telephone editable; set the company name from the employee record.
+    const employeeCompany = String(employee.company || '').trim();
+    if (/^(?:Dekko|Agami) Accessories Ltd\.?$/i.test(employeeCompany)) {
+      const companyLabel = employeeCompany.replace(/\.$/, '') + '.';
+      ['address1', 'address2'].forEach(id => {
+        const address = $(id).value;
+        $(id).value = address.replace(/^(?:Dekko|Agami) Accessories Ltd\./i, companyLabel);
+      });
+    }
 
     $('photoFile').value = '';
     cropImage = null;
@@ -539,8 +547,13 @@ sctx.drawImage(base,0,0);
  write(value('name'),518,195,530,35,'#292779','700');
  const dept=value('department').trim();
  const isManagement=/^manag(?:e)?ment$/i.test(dept);
- const role=[value('designation'),isManagement?'':dept].filter(Boolean).join(', ');
- write(role,518,242,530,30,'#302d83');
+ const role=[value('designation').trim(),isManagement?'':dept].filter(Boolean).join(', ');
+ sctx.save();
+ sctx.font='400 30px "Trebuchet MS"';
+ sctx.fillStyle='#302d83';
+ sctx.textBaseline='alphabetic';
+ sctx.fillText(role,518,242);
+ sctx.restore();
 
  // Colored circular contact icons: Email / Mobile / Phone / Location.
  drawIcon(475,286,'email');

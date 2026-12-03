@@ -40,6 +40,98 @@ class MainActivity : AppCompatActivity() {
     }
 
 
+    private class BirthdayExportBridge(
+        private val activity: MainActivity,
+        private val webView: WebView
+    ) {
+        @JavascriptInterface
+        fun printBirthdayList() {
+            activity.runOnUiThread {
+                try {
+                    val printManager =
+                        activity.getSystemService(Context.PRINT_SERVICE) as PrintManager
+                    val adapter = webView.createPrintDocumentAdapter("Birthday List")
+                    printManager.print(
+                        "Birthday List",
+                        adapter,
+                        PrintAttributes.Builder().build()
+                    )
+                } catch (error: Exception) {
+                    Toast.makeText(
+                        activity,
+                        "Birthday print failed: ${error.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun saveBirthdayExcel(base64Html: String, requestedFileName: String): Boolean {
+            var savedUri: android.net.Uri? = null
+            return try {
+                val bytes = Base64.decode(base64Html, Base64.DEFAULT)
+                if (bytes.isEmpty()) throw IllegalArgumentException("Empty Excel data")
+
+                val safeFileName = requestedFileName
+                    .replace(Regex("[^A-Za-z0-9._-]"), "_")
+                    .let { if (it.endsWith(".xls")) it else "$it.xls" }
+
+                val values = ContentValues().apply {
+                    put(MediaStore.MediaColumns.DISPLAY_NAME, safeFileName)
+                    put(
+                        MediaStore.MediaColumns.MIME_TYPE,
+                        "application/vnd.ms-excel"
+                    )
+                    put(
+                        MediaStore.MediaColumns.RELATIVE_PATH,
+                        Environment.DIRECTORY_DOWNLOADS
+                    )
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        put(MediaStore.MediaColumns.IS_PENDING, 1)
+                    }
+                }
+
+                savedUri = activity.contentResolver.insert(
+                    MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                    values
+                ) ?: throw IllegalStateException("Could not create Excel file")
+
+                activity.contentResolver.openOutputStream(savedUri!!).use { stream ->
+                    if (stream == null) throw IllegalStateException("Could not open Excel file")
+                    stream.write(bytes)
+                    stream.flush()
+                }
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    val completed = ContentValues().apply {
+                        put(MediaStore.MediaColumns.IS_PENDING, 0)
+                    }
+                    activity.contentResolver.update(savedUri!!, completed, null, null)
+                }
+
+                activity.runOnUiThread {
+                    Toast.makeText(
+                        activity,
+                        "Excel saved in Downloads/$safeFileName",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+                true
+            } catch (error: Exception) {
+                savedUri?.let { activity.contentResolver.delete(it, null, null) }
+                activity.runOnUiThread {
+                    Toast.makeText(
+                        activity,
+                        "Excel save failed: ${error.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+                false
+            }
+        }
+    }
+
     private class SignaturePngBridge(
         private val activity: MainActivity
     ) {
@@ -167,6 +259,7 @@ class MainActivity : AppCompatActivity() {
         webView.webChromeClient = WebChromeClient()
         webView.addJavascriptInterface(PaySlipPdfBridge(this, webView), "AndroidPaySlipPdf")
         webView.addJavascriptInterface(SignaturePngBridge(this), "AndroidSignaturePng")
+        webView.addJavascriptInterface(BirthdayExportBridge(this, webView), "AndroidBirthdayExport")
         WebView.setWebContentsDebuggingEnabled(true)
 
         webView.settings.userAgentString =

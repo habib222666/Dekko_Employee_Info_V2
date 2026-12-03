@@ -6,7 +6,7 @@
 <title>LIVE TEST - Employee App</title>
 <link rel="stylesheet" href="style.css?v=20261122birthdayexport2">
 <link rel="stylesheet" href="salary-layout.css?v=20261202androidpayslipfix2">
-<link rel="stylesheet" href="theme.css?v=20261108darkcalendar3">
+<link rel="stylesheet" href="theme.css?v=20261203adminlogincontainer">
 
 <style id="employeeSquareCropStyles">
 #photoCropEditor {
@@ -56,6 +56,7 @@
 
 <div id="listPage">
 
+<div id="welcomeContainer">
 <div id="dashboardTopActions">
 <div class="welcome-badge">Corporate HR Portal</div>
 <button id="adminButton" type="button">Admin Login</button>
@@ -65,6 +66,7 @@
 <div id="appTitle">
     <div class="welcome-title">Welcome to Dekko Employee Info!</div>
     <div class="welcome-subtitle">Explore employee records, organizational directory, birthday calendars, and department details quickly and effortlessly.</div>
+</div>
 </div>
 
 <div id="departmentSection">
@@ -204,9 +206,7 @@
 
 <div id="organogramPage" class="organogram-page" style="display:none;">
     <header class="organogram-header">
-        <button id="organogramBackButton" class="organogram-back" type="button">
-            <span aria-hidden="true">←</span> Back
-        </button>
+        <button id="organogramBackButton" class="organogram-back" type="button">← Back</button>
         <div class="organogram-heading">
             <div class="organogram-icon" aria-hidden="true">
     <svg class="organogram-page-icon" viewBox="0 0 48 40" aria-label="Organization Chart" role="img">
@@ -336,9 +336,7 @@
 
 <div id="holidayCalendarPage" class="holiday-calendar-page" style="display:none;">
     <header class="holiday-calendar-header">
-        <button id="holidayCalendarBackButton" class="holiday-calendar-back">
-            <span aria-hidden="true">←</span> Back
-        </button>
+        <button id="holidayCalendarBackButton" class="holiday-calendar-back">← Back</button>
         <div class="holiday-calendar-heading">
             <div class="holiday-calendar-icon holiday-page-today-icon" aria-label="Today"><span id="holidayPageTodayDay"></span><span id="holidayPageTodayMonth"></span></div>
             <div>
@@ -492,7 +490,7 @@
 </div>
 
 <div id="emailSignaturePage" style="display:none;">
-    <button id="emailSignatureBackButton" type="button">← Back to Home</button>
+    <button id="emailSignatureBackButton" type="button">← Back</button>
     <h1>✉️ E-mail Signature</h1>
     <div id="emailSignatureDivisionChooser" class="email-signature-division-grid">
         <section class="email-signature-group">

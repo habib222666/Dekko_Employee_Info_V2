@@ -2304,7 +2304,6 @@ async function restoreSavedAdminSession() {
     });
 
     document.getElementById("emailSignatureDashboardButton")?.addEventListener("click", () => {
-        if (employeeAccessRole !== "admin") return;
         hideFeaturePages();
         adminPage.style.display = "none";
         document.getElementById("createEmployeeMenuPage").style.display = "none";
@@ -2312,7 +2311,7 @@ async function restoreSavedAdminSession() {
         signatureChooser.style.display = "grid";
         signatureFrameWrap.style.display = "none";
         signatureFrame.src = "about:blank";
-        signatureBackButton.textContent = "← Back to Home";
+        signatureBackButton.textContent = "← Back";
         signaturePage.style.display = "block";
         window.scrollTo(0, 0);
     });
@@ -2347,7 +2346,7 @@ async function restoreSavedAdminSession() {
         if (signatureFrameWrap.style.display !== "none") {
             signatureFrameWrap.style.display = "none";
             signatureChooser.style.display = "grid";
-            signatureBackButton.textContent = "← Back to Home";
+            signatureBackButton.textContent = "← Back";
         } else {
             signaturePage.style.display = "none";
             listPage.style.display = "block";
@@ -2472,7 +2471,7 @@ async function restoreSavedAdminSession() {
         const thead = document.createElement("thead");
         const headerRow = document.createElement("tr");
 
-        ["Sl.", "Department", "Name", "Designation", "PABX No."].forEach(label => {
+        ["Sl.", "Department", "Name", "Designation", "PABX"].forEach(label => {
             const th = document.createElement("th");
             th.textContent = label;
             headerRow.appendChild(th);
@@ -4241,6 +4240,10 @@ setupEmployeeForm({
 
         const corporateBadge = document.querySelector("#dashboardTopActions .welcome-badge");
         if (corporateBadge) corporateBadge.style.removeProperty("display");
+        const modeButton = document.getElementById("dekkoThemeToggle");
+        if (modeButton) modeButton.style.removeProperty("display");
+        const welcomeContainer = document.getElementById("welcomeContainer");
+        if (welcomeContainer) welcomeContainer.style.removeProperty("display");
 
         page.style.display = "none";
         if (dashboard) dashboard.style.display = "";
@@ -4257,6 +4260,10 @@ setupEmployeeForm({
 
         const corporateBadge = document.querySelector("#dashboardTopActions .welcome-badge");
         if (corporateBadge) corporateBadge.style.setProperty("display", "none", "important");
+        const modeButton = document.getElementById("dekkoThemeToggle");
+        if (modeButton) modeButton.style.setProperty("display", "none", "important");
+        const welcomeContainer = document.getElementById("welcomeContainer");
+        if (welcomeContainer) welcomeContainer.style.setProperty("display", "none", "important");
 
         if (dashboard) dashboard.style.display = "none";
         if (appTitle) appTitle.style.setProperty("display", "none", "important");
@@ -4950,6 +4957,12 @@ setupEmployeeForm({
     if (!button || !page || !backButton) return;
 
     button.addEventListener("click", function () {
+        const welcomeContainer = document.getElementById("welcomeContainer");
+        if (welcomeContainer) welcomeContainer.style.setProperty("display", "none", "important");
+
+        const modeButton = document.getElementById("dekkoThemeToggle");
+        if (modeButton) modeButton.style.setProperty("display", "none", "important");
+
         if (dashboard) dashboard.style.display = "none";
         if (appTitle) appTitle.style.setProperty("display", "none", "important");
         if (bottomLogo) bottomLogo.style.display = "none";
@@ -4961,6 +4974,12 @@ setupEmployeeForm({
     });
 
     backButton.addEventListener("click", function () {
+        const welcomeContainer = document.getElementById("welcomeContainer");
+        if (welcomeContainer) welcomeContainer.style.removeProperty("display");
+
+        const modeButton = document.getElementById("dekkoThemeToggle");
+        if (modeButton) modeButton.style.removeProperty("display");
+
         page.style.display = "none";
         if (dashboard) dashboard.style.display = "";
         if (appTitle) appTitle.style.removeProperty("display");
@@ -4986,6 +5005,9 @@ setupEmployeeForm({
     if (!button || !page || !backButton) return;
 
     button.addEventListener("click", function () {
+        const welcomeContainer = document.getElementById("welcomeContainer");
+        if (welcomeContainer) welcomeContainer.style.setProperty("display", "none", "important");
+
         if (dashboard) dashboard.style.display = "none";
         if (appTitle) appTitle.style.setProperty("display", "none", "important");
         if (bottomLogo) bottomLogo.style.display = "none";
@@ -4997,6 +5019,9 @@ setupEmployeeForm({
     });
 
     backButton.addEventListener("click", function () {
+        const welcomeContainer = document.getElementById("welcomeContainer");
+        if (welcomeContainer) welcomeContainer.style.removeProperty("display");
+
         page.style.display = "none";
         if (dashboard) dashboard.style.display = "";
         if (appTitle) appTitle.style.removeProperty("display");
