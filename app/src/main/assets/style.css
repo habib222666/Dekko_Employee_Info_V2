@@ -8669,3 +8669,76 @@ html[data-theme="dark"] #birthdayPage .birthday-table thead th {
 #birthdayPage .birthday-table tbody td {
     border: 1px solid #1976d2 !important;
 }
+
+
+/* PABX BUTTON SIZE ALIGNMENT FIX */
+
+#employeePabxListPage .pabx-source-buttons {
+    gap: 30px !important;
+}
+
+#employeePabxListPage .pabx-source-buttons button {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    box-sizing: border-box !important;
+}
+
+#employeePabxListPage .pabx-search-controls {
+    display: flex !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+}
+
+#employeePabxListPage .pabx-search-controls input#employeePabxSearch,
+#employeePabxListPage .pabx-search-controls button#employeePabxSearchClear {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 9px !important;
+    margin: 0 !important;
+    line-height: 20px !important;
+}
+
+#employeePabxListPage .pabx-search-controls input#employeePabxSearch {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding: 0 12px !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+}
+
+#employeePabxListPage .pabx-search-controls button#employeePabxSearchClear {
+    flex: 0 0 84px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 10px !important;
+}
+
+
+/* PABX TABLE HEADING COLOR FIX */
+
+#employeePabxListPage .employee-pabx-table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 9px !important;
+    overflow: hidden !important;
+}
+
+#employeePabxListPage .employee-pabx-table th {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+#employeePabxListPage .employee-pabx-table th:first-child {
+    border-top-left-radius: 9px !important;
+}
+
+#employeePabxListPage .employee-pabx-table th:last-child {
+    border-top-right-radius: 9px !important;
+}

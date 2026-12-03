@@ -7627,7 +7627,7 @@ html body button#adminButton {
     text-align: center;
     vertical-align: middle;
     font-weight: 700;
-    border-right: 2px solid #cbd5e1;
+    border-right: 1px solid #cbd5e1;
 }
 
 /* DEPARTMENT CARDS: NARROWER WIDTH + MORE GAP */
@@ -7649,18 +7649,31 @@ html body button#adminButton {
     margin: 20px auto;
 }
 
-/* EMPLOYEE PABX TABLE: BLUE BORDERS */
+/* EMPLOYEE PABX TABLE: BLUE BORDERS WITHOUT ROWSPAN CROSS-LINES */
 .employee-pabx-table {
     border: 1px solid #2563EB;
+    border-collapse: separate;
+    border-spacing: 0;
 }
 
 .employee-pabx-table th,
 .employee-pabx-table td {
-    border: 1px solid #2563EB;
+    border: 0;
+    border-right: 1px solid #2563EB;
+    border-bottom: 1px solid #2563EB;
+}
+
+.employee-pabx-table th:first-child,
+.employee-pabx-table td:first-child {
+    border-left: 1px solid #2563EB;
+}
+
+.employee-pabx-table thead th {
+    border-top: 1px solid #2563EB;
 }
 
 .employee-pabx-table .pabx-department-cell {
-    border-right: 2px solid #2563EB;
+    border-right: 1px solid #2563EB;
 }
 
 
@@ -7774,6 +7787,10 @@ html body button#adminButton {
     align-items: center !important;
     margin-right: auto !important;
     padding: 5px 12px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    box-sizing: border-box !important;
     border: 1px solid rgba(255,255,255,.35) !important;
     border-radius: 20px !important;
     background: rgba(255,255,255,.14) !important;
@@ -8680,4 +8697,311 @@ html[data-theme="dark"] #birthdayPage .birthday-table thead th {
     #createNewEmployeeButton .dashboard-title {
         font-size: 13px !important;
     }
+}
+
+
+/* SIGNATURE CHOOSER: TWO SEPARATE GROUPS, DASHBOARD-SIZED CARDS */
+#emailSignatureDivisionChooser.email-signature-division-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    width: 100%;
+    max-width: 100%;
+}
+
+.email-signature-group {
+    width: 100%;
+    min-width: 0;
+}
+
+.email-signature-group > h2 {
+    margin: 0 0 12px;
+    text-align: left;
+    font-size: 18px;
+}
+
+.email-signature-group-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.email-signature-group-cards > .email-signature-division-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 125px;
+    height: 100%;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 16px;
+}
+
+@media (max-width: 600px) {
+    .email-signature-group-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .email-signature-group-cards > .email-signature-division-card {
+        min-height: 115px;
+        padding: 13px 7px;
+        gap: 9px;
+        border-radius: 13px;
+        font-size: 13px;
+    }
+
+    .email-signature-group-cards .email-signature-division-icon {
+        font-size: 28px;
+    }
+
+    .email-signature-group-cards .email-signature-division-card strong {
+        font-size: 14px;
+    }
+
+    .email-signature-group-cards .email-signature-division-card small {
+        font-size: 11px;
+    }
+}
+
+
+/* FINAL WIDTH AND BIRTHDAY MONTH SIZE ADJUSTMENTS */
+
+/* E-mail Signature: use the full available screen width */
+#emailSignaturePage {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+#emailSignatureDivisionChooser,
+.email-signature-group,
+.email-signature-group-cards {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.email-signature-group-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+}
+
+.email-signature-group-cards > .email-signature-division-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Birthday Calendar: taller month cards and wider spacing */
+#birthdayMonths {
+    gap: 12px !important;
+}
+
+#birthdayMonths button {
+    min-height: 54px !important;
+    padding: 14px 8px !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+    #birthdayMonths {
+        gap: 10px !important;
+    }
+
+    #birthdayMonths button {
+        min-height: 54px !important;
+        padding: 14px 4px !important;
+    }
+}
+
+
+/* FINAL: Match E-mail Signature cards with dashboard card sizing */
+#emailSignaturePage {
+    width: 100% !important;
+    max-width: 600px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    box-sizing: border-box !important;
+}
+
+#emailSignatureDivisionChooser,
+.email-signature-group,
+.email-signature-group-cards {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.email-signature-group-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+}
+
+.email-signature-group-cards > .email-signature-division-card {
+    width: 78% !important;
+    min-width: 0 !important;
+    justify-self: center !important;
+    box-sizing: border-box !important;
+}
+
+/* FINAL: Equal outer spacing and inner gaps for Birthday months */
+#birthdayMonths {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    padding: 10px !important;
+    margin: 10px 0 15px !important;
+    box-sizing: border-box !important;
+}
+
+#birthdayMonths button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 54px !important;
+    padding: 14px 4px !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+    #emailSignaturePage {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .email-signature-group-cards > .email-signature-division-card {
+        width: 78% !important;
+    }
+
+    #birthdayMonths {
+        gap: 10px !important;
+        padding: 10px !important;
+    }
+}
+
+
+/* E-mail Signature: consistent Dashboard width */
+#emailSignaturePage {
+    width: 100% !important;
+    max-width: 600px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+}
+#emailSignatureDivisionChooser,
+#emailSignatureFrameWrap,
+#emailSignatureFrame {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+.email-signature-group-cards {
+    width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+}
+.email-signature-group-cards > .email-signature-division-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    justify-self: stretch !important;
+    box-sizing: border-box !important;
+}
+#emailSignatureFrame {
+    display: block !important;
+}
+
+/* PABX: 2px heading borders and bold values */
+.employee-pabx-table thead th {
+    border-top: 2px solid #2563EB !important;
+    border-right: 2px solid #2563EB !important;
+    border-bottom: 2px solid #2563EB !important;
+}
+
+.employee-pabx-table thead th:first-child {
+    border-left: 2px solid #2563EB !important;
+}
+
+.employee-pabx-table tbody td {
+    font-weight: 700 !important;
+}
+
+
+/* PABX BUTTON SIZE ALIGNMENT FIX */
+
+#employeePabxListPage .pabx-source-buttons {
+    gap: 30px !important;
+}
+
+#employeePabxListPage .pabx-source-buttons button {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    box-sizing: border-box !important;
+}
+
+#employeePabxListPage .pabx-search-controls {
+    display: flex !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+}
+
+#employeePabxListPage .pabx-search-controls input#employeePabxSearch,
+#employeePabxListPage .pabx-search-controls button#employeePabxSearchClear {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 9px !important;
+    margin: 0 !important;
+    line-height: 20px !important;
+}
+
+#employeePabxListPage .pabx-search-controls input#employeePabxSearch {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding: 0 12px !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+}
+
+#employeePabxListPage .pabx-search-controls button#employeePabxSearchClear {
+    flex: 0 0 84px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 10px !important;
+}
+
+
+/* PABX TABLE HEADING COLOR FIX */
+
+#employeePabxListPage .employee-pabx-table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 9px !important;
+    overflow: hidden !important;
+}
+
+#employeePabxListPage .employee-pabx-table th {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+#employeePabxListPage .employee-pabx-table th:first-child {
+    border-top-left-radius: 9px !important;
+}
+
+#employeePabxListPage .employee-pabx-table th:last-child {
+    border-top-right-radius: 9px !important;
 }
