@@ -982,3 +982,9 @@ html:not([data-theme="dark"]) body #dashboardTopActions > .welcome-badge {
     color: #ffffff !important;
     border: 1px solid #17609a !important;
 }
+
+/* DARK MODE: PABX SL LEFT BORDER FIX */
+html[data-theme="dark"] .employee-pabx-table th:first-child,
+html[data-theme="dark"] .employee-pabx-table td:first-child {
+    border-left-color: #555 !important;
+}

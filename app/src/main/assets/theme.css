@@ -975,3 +975,10 @@ html body #paySlipPage #paySlipPagePrintButton {
         margin-top: 0 !important;
     }
 }
+
+
+/* DARK MODE: PABX SL LEFT BORDER FIX */
+html[data-theme="dark"] .employee-pabx-table th:first-child,
+html[data-theme="dark"] .employee-pabx-table td:first-child {
+    border-left-color: #555 !important;
+}
