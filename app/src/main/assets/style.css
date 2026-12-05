@@ -9478,3 +9478,50 @@ html body #detailsPage > #backButton {
     box-shadow: 0 2px 7px rgba(15, 23, 42, .16) !important;
     font: 700 13px Arial, sans-serif !important;
 }
+
+
+/* WELCOME TITLE AND SUBTITLE - REDUCED FONT SIZE */
+#welcomeContainer #appTitle .welcome-title {
+    font-size: clamp(20px, 2.8vw, 26px) !important;
+}
+
+#welcomeContainer #appTitle .welcome-subtitle {
+    font-size: 15px !important;
+}
+
+@media (max-width: 600px) {
+    #welcomeContainer #appTitle .welcome-title {
+        font-size: 21px !important;
+    }
+
+    #welcomeContainer #appTitle .welcome-subtitle {
+        font-size: 14px !important;
+    }
+}
+
+/* ANDROID: HIDE ALL VISIBLE BACK BUTTONS */
+html body button[id*="BackButton"],
+html body button#backButton,
+html body .create-employee-back-button {
+    display: none !important;
+}
+
+/* Android: Match homepage outer spacing with website */
+html body #welcomeContainer {
+    box-sizing: border-box !important;
+    width: calc(100% - 16px) !important;
+    max-width: 1400px !important;
+    margin: 8px auto 10px !important;
+}
+
+@media (max-width: 600px) {
+    html body #welcomeContainer {
+        width: calc(100% - 10px) !important;
+        margin: 6px auto 8px !important;
+    }
+}
+
+/* Android: Hide only PABX page Back button */
+html body #employeePabxListPage #employeePabxListBackButton {
+    display: none !important;
+}
