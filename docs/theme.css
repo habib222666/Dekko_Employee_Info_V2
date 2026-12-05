@@ -1744,3 +1744,17 @@ html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-summary .hol
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* E-mail Signature container height: 1000px */
+html body #emailSignaturePage {
+    height: 1000px !important;
+}
+
+
+/* E-mail Signature iframe height: 1000px */
+html body #emailSignatureFrame {
+    height: 1000px !important;
+    min-height: 1000px !important;
+    max-height: none !important;
+}

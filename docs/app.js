@@ -2319,7 +2319,7 @@ async function restoreSavedAdminSession() {
     function openEmailSignatureDivision(file) {
         signatureChooser.style.display = "none";
         signatureFrameWrap.style.display = "block";
-        signatureBackButton.textContent = "← Back to Divisions";
+        signatureBackButton.textContent = "← Back";
         signatureFrame.src = file;
         window.scrollTo(0, 0);
     }
