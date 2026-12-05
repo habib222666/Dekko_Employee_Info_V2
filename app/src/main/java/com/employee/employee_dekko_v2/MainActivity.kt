@@ -249,6 +249,61 @@ class MainActivity : AppCompatActivity() {
                                 padding-top: 0 !important;
                                 margin-top: 0 !important;
                             }
+
+                            /* Android-only internal Back buttons */
+                            html body #headOfficeLayoutBackButton,
+                            html body #organogramBackButton,
+                            html body #holidayCalendarBackButton,
+                            html body #allEmployeesBackButton,
+                            html body #departmentBackButton,
+                            html body #emailSignatureBackButton,
+                            html body #favoriteBackButton,
+                            html body #birthdayBackButton,
+                            html body #backButton,
+                            html body #loginBackButton,
+                            html body #resetBackButton,
+                            html body #adminBackButton,
+                            html body #createEmployeeMenuBackButton,
+                            html body [data-create-employee-back],
+                            html body #employeePabxListPage > #employeePabxListBackButton,
+                            html body #employeePabxListBackButton,
+                            html body #salaryBackButton,
+                            html body #paySlipPageBackButton,
+                            html body #attendanceBackButton {
+                                display: none !important;
+                            }
+
+                            /* ANDROID ONLY: HOMEPAGE CONTAINER */
+                            html.dekko-android-app body #listPage,
+                            html.dekko-android-app body #departmentSection,
+                            html.dekko-android-app body #welcomeContainer {
+                                box-sizing: border-box !important;
+                                width: 100% !important;
+                                max-width: 600px !important;
+                                margin-left: auto !important;
+                                margin-right: auto !important;
+                            }
+
+
+                            /* ANDROID ONLY: MOVE WELCOME CONTAINER UP 5PX */
+                            html.dekko-android-app body #welcomeContainer {
+                                margin-top: -5px !important;
+                            }
+
+                            /* ANDROID ONLY: MATCH HOMEPAGE CARDS TO EMPLOYEE CARDS */
+                            html.dekko-android-app body #welcomeContainer,
+                            html.dekko-android-app body #departmentSection {
+                                box-sizing: border-box !important;
+                                width: calc(100vw - 12px) !important;
+                                max-width: none !important;
+                                margin-left: calc((100% - 100vw) / 2 + 6px) !important;
+                                margin-right: calc((100% - 100vw) / 2 + 6px) !important;
+                                background: #ffffff !important;
+                                border: 1px solid #e2e8f0 !important;
+                                border-radius: 11px !important;
+                                padding: 18px !important;
+                                box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07) !important;
+                            }
                         `;
                     })();
                     """.trimIndent(),
@@ -270,6 +325,28 @@ class MainActivity : AppCompatActivity() {
                 webView.evaluateJavascript(
                     """
                     (function() {
+                        const resetPage = document.getElementById('resetPasswordPage');
+                        if (resetPage && resetPage.style.display !== 'none') {
+                            resetPage.style.display = 'none';
+                            const login = document.getElementById('loginPage');
+                            if (login) login.style.display = 'block';
+                            return true;
+                        }
+
+                        const loginPage = document.getElementById('loginPage');
+                        if (loginPage && loginPage.style.display !== 'none') {
+                            const back = document.getElementById('loginBackButton');
+                            if (back) back.click();
+                            return true;
+                        }
+
+                        const adminPage = document.getElementById('adminPage');
+                        if (adminPage && adminPage.style.display !== 'none') {
+                            const back = document.getElementById('adminBackButton');
+                            if (back) back.click();
+                            return true;
+                        }
+
                         const createEmployeeMenuPage = document.getElementById('createEmployeeMenuPage');
                         if (createEmployeeMenuPage && createEmployeeMenuPage.style.display !== 'none') {
                             const back = document.getElementById('createEmployeeMenuBackButton');
