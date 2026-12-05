@@ -153,6 +153,57 @@ function updateDashboardAdminState() {
 }
 
 
+/* Dashboard card text auto-fit */
+(function setupDashboardCardAutoFit() {
+    const header = document.getElementById("departmentHeader");
+    if (!header) return;
+
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+
+    function fitText(el, base, minimum) {
+        if (!el || !context || !el.clientWidth) return;
+        const css = getComputedStyle(el);
+        const text = el.textContent || "";
+        context.font = `${css.fontWeight} ${base}px ${css.fontFamily}`;
+        const measured = context.measureText(text).width;
+        const size = measured > el.clientWidth && measured > 0
+            ? Math.max(minimum, base * el.clientWidth / measured)
+            : base;
+        el.style.setProperty("font-size", `${size}px`, "important");
+    }
+
+    function fitAll() {
+        header.querySelectorAll(":scope > button .dashboard-title")
+            .forEach(el => fitText(el, 15, 10));
+        header.querySelectorAll(":scope > button .dashboard-subtitle")
+            .forEach(el => fitText(el, 12, 9));
+    }
+
+    let pending = false;
+    function schedule() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(() => {
+            pending = false;
+            fitAll();
+        });
+    }
+
+    fitAll();
+    window.addEventListener("resize", schedule, { passive: true });
+    if (window.ResizeObserver) {
+        const ro = new ResizeObserver(schedule);
+        ro.observe(header);
+        header.querySelectorAll(":scope > button").forEach(card => ro.observe(card));
+    }
+    new MutationObserver(schedule).observe(header, {
+        childList: true, subtree: true, characterData: true
+    });
+    if (document.fonts?.ready) document.fonts.ready.then(schedule);
+})();
+
+
 const loginPage = document.getElementById("loginPage");
 const loginBackButton = document.getElementById("loginBackButton");
 const adminEmail = document.getElementById("adminEmail");
@@ -2338,6 +2389,10 @@ async function restoreSavedAdminSession() {
 
     document.getElementById("emailSignatureFactoryButton")?.addEventListener("click", () => {
         openEmailSignatureDivision("email-signature-factory.html");
+    });
+
+    document.getElementById("emailSignatureNiraanButton")?.addEventListener("click", () => {
+        openEmailSignatureDivision("email-signature-niraan.html");
     });
 
     signatureBackButton?.addEventListener("click", () => {

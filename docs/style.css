@@ -7717,7 +7717,8 @@ html body button#adminButton {
 #emailSignatureFrame {
     display: block;
     width: 100%;
-    min-height: 1050px;
+    height: 500px;
+    min-height: 500px;
     border: 0;
     border-radius: 12px;
     background: #f5f7fb;
@@ -7727,6 +7728,7 @@ html body button#adminButton {
         grid-template-columns: 1fr;
     }
     #emailSignatureFrame {
+        height: 1450px;
         min-height: 1450px;
     }
 }
@@ -9753,4 +9755,88 @@ html body #detailsPage > #backButton {
     border-radius: 9px !important;
     box-shadow: 0 2px 7px rgba(15, 23, 42, .16) !important;
     font: 700 13px Arial, sans-serif !important;
+}
+
+
+/* WELCOME TITLE AND SUBTITLE - REDUCED FONT SIZE */
+#welcomeContainer #appTitle .welcome-title {
+    font-size: clamp(20px, 2.8vw, 26px) !important;
+}
+
+#welcomeContainer #appTitle .welcome-subtitle {
+    font-size: 15px !important;
+}
+
+@media (max-width: 600px) {
+    #welcomeContainer #appTitle .welcome-title {
+        font-size: 21px !important;
+    }
+
+    #welcomeContainer #appTitle .welcome-subtitle {
+        font-size: 14px !important;
+    }
+}
+
+/* Center Niraan below the two New Logo signature cards */
+.email-signature-group-cards > #emailSignatureNiraanButton {
+    grid-column: 1 / -1 !important;
+    width: calc((100% - 16px) / 2) !important;
+    justify-self: center !important;
+}
+
+/* Place Niraan centered below Head Office and Factory */
+.email-signature-group-cards > #emailSignatureNiraanButton {
+    grid-column: 1 / -1 !important;
+    width: calc((100% - 16px) / 2) !important;
+    justify-self: center !important;
+}
+
+/* Fix New Logo card positions */
+.email-signature-group-cards > #emailSignatureHeadOfficeButton {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+}
+
+.email-signature-group-cards > #emailSignatureFactoryButton {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+}
+
+.email-signature-group-cards > #emailSignatureNiraanButton {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: calc((100% - 16px) / 2) !important;
+    justify-self: center !important;
+}
+
+/* Hide only Employee Details and PABX Back Buttons on mobile */
+@media (max-width: 600px) {
+    html body #detailsPage > #backButton,
+    html body #employeePabxListPage > #employeePabxListBackButton {
+        display: none !important;
+    }
+}
+
+/* MOBILE: MAXIMUM WIDTH FOR ALL PAGE CONTAINERS */
+@media (max-width: 600px) {
+    html body #welcomeContainer,
+    html body #detailsPage,
+    html body #allEmployeesPage,
+    html body #departmentPage,
+    html body #favoritePage,
+    html body #birthdayPage,
+    html body #emailSignaturePage,
+    html body #salaryPage,
+    html body #headOfficeLayoutPage,
+    html body #organogramPage,
+    html body #holidayCalendarPage,
+    html body #employeePabxListPage,
+    html body .create-employee-feature-page,
+    html body #departmentSection {
+        box-sizing: border-box !important;
+        width: calc(100% - 6px) !important;
+        max-width: calc(100% - 6px) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
 }
