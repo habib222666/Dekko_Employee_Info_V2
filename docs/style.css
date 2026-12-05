@@ -9840,3 +9840,16 @@ html body #detailsPage > #backButton {
         margin-right: auto !important;
     }
 }
+
+/* HOME PAGE: REMOVE EXCESS OUTER SPACE ON MOBILE */
+@media (max-width: 600px) {
+    html body #listPage {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+}
