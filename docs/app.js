@@ -825,8 +825,8 @@ async function showFavoriteEmployees() {
     favoriteEmployeeList.innerHTML = "<p>Loading favorite employees...</p>";
 
     const sources = [
-        { key: "headoffice", title: "Employees (Head Office)", view: "employee_directory_public" },
-        { key: "factory", title: "Employees (Factory)", view: "employee_directory_factory_public" }
+        { key: "headoffice", title: "❤️ Favorite Employees (Head Office)", view: "employee_directory_public" },
+        { key: "factory", title: "❤️ Favorite Employees (Factory)", view: "employee_directory_factory_public" }
     ];
 
     favoriteEmployeeList.innerHTML = "";
