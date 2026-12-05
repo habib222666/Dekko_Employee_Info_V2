@@ -439,6 +439,24 @@ async function loadEmployeeById() {
       return;
     }
 
+    const employeeCompany = String(employee.company || '').trim();
+    if (/niraan/i.test(employeeCompany)) {
+      ['name', 'designation', 'department', 'email', 'phone', 'pabx'].forEach(id => {
+        $(id).value = '';
+      });
+      $('photoFile').value = '';
+      photoCrop = null;
+      cropImage = null;
+      $('cropbox').style.display = 'none';
+      await Promise.all(Object.values(ICON_READY));
+      draw();
+      setEmployeeLookupStatus(
+        `Access denied: This signature is only for Dekko/Agami Head Office employees. This ID belongs to ${employeeCompany}.`,
+        'error'
+      );
+      return;
+    }
+
     $('name').value = employee.employee_name || '';
     $('designation').value = employee.designation || '';
     $('department').value = employee.department || '';
@@ -446,7 +464,6 @@ async function loadEmployeeById() {
     $('phone').value = formatBangladeshMobile(employee.personal_no || employee.phone_official || '');
     $('pabx').value = employee.pabx_number || '';
     // Keep the shared office telephone editable; set the company name from the employee record.
-    const employeeCompany = String(employee.company || '').trim();
     if (/^(?:Dekko|Agami) Accessories Ltd\.?$/i.test(employeeCompany)) {
       const companyLabel = employeeCompany.replace(/\.$/, '') + '.';
       ['address1', 'address2'].forEach(id => {
@@ -732,10 +749,6 @@ $('download').onclick=async()=>{
    octx.imageSmoothingEnabled=true;
    octx.imageSmoothingQuality='high';
    octx.drawImage(sig,0,0,outW,outH);
-   // Add an exact 1px border to the downloaded PNG.
-   octx.strokeStyle='#9ca3af';
-   octx.lineWidth=1;
-   octx.strokeRect(0.5,0.5,outW-1,outH-1);
    const png=addPngDpi(out.toDataURL('image/png'),32000);
 
    // Use native Android storage when running inside the Dekko Android app.

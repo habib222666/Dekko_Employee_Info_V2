@@ -732,10 +732,6 @@ $('download').onclick=async()=>{
    octx.imageSmoothingEnabled=true;
    octx.imageSmoothingQuality='high';
    octx.drawImage(sig,0,0,outW,outH);
-   // Add an exact 1px border to the downloaded PNG.
-   octx.strokeStyle='#9ca3af';
-   octx.lineWidth=1;
-   octx.strokeRect(0.5,0.5,outW-1,outH-1);
    const png=addPngDpi(out.toDataURL('image/png'),32000);
 
    // Use native Android storage when running inside the Dekko Android app.

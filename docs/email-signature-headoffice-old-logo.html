@@ -439,6 +439,24 @@ async function loadEmployeeById() {
       return;
     }
 
+    const employeeCompany = String(employee.company || '').trim();
+    if (/niraan/i.test(employeeCompany)) {
+      ['name', 'designation', 'department', 'email', 'phone', 'pabx'].forEach(id => {
+        $(id).value = '';
+      });
+      $('photoFile').value = '';
+      photoCrop = null;
+      cropImage = null;
+      $('cropbox').style.display = 'none';
+      await Promise.all(Object.values(ICON_READY));
+      draw();
+      setEmployeeLookupStatus(
+        `Access denied: This signature is only for Dekko/Agami Head Office employees. This ID belongs to ${employeeCompany}.`,
+        'error'
+      );
+      return;
+    }
+
     $('name').value = employee.employee_name || '';
     $('designation').value = employee.designation || '';
     $('department').value = employee.department || '';
@@ -446,7 +464,6 @@ async function loadEmployeeById() {
     $('phone').value = formatBangladeshMobile(employee.personal_no || employee.phone_official || '');
     $('pabx').value = employee.pabx_number || '';
     // Keep the shared office telephone editable; set the company name from the employee record.
-    const employeeCompany = String(employee.company || '').trim();
     if (/^(?:Dekko|Agami) Accessories Ltd\.?$/i.test(employeeCompany)) {
       const companyLabel = employeeCompany.replace(/\.$/, '') + '.';
       ['address1', 'address2'].forEach(id => {
