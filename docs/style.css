@@ -9923,3 +9923,13 @@ html[data-theme="dark"] #allEmployeesButton .dashboard-icon {
 html[data-theme="dark"] #allFactoryEmployeesButton .dashboard-icon {
     color: #1e293b !important;
 }
+
+/* Admin dashboard lock icons */
+#salaryButton .dashboard-lock-icon,
+#createNewEmployeeButton .dashboard-lock-icon {
+    display: inline-block;
+    margin-left: 5px;
+    font-size: 0.68em;
+    vertical-align: top;
+    line-height: 1;
+}
