@@ -9921,7 +9921,7 @@ html[data-theme="dark"] #allEmployeesButton .dashboard-icon {
 }
 
 html[data-theme="dark"] #allFactoryEmployeesButton .dashboard-icon {
-    color: #1e293b !important;
+    color: #ffffff !important;
 }
 
 /* Admin dashboard lock icons */
@@ -10035,4 +10035,121 @@ html body #salaryPage > #salaryBackButton {
     #dashboardAdminName {
         max-width: 105px;
     }
+}
+
+
+/* HIDE ORGANOGRAM PAGE TITLE AND ICON */
+#organogramPage .organogram-heading {
+    display: none !important;
+}
+
+
+/* ORGANOGRAM: COMPACT SELECTOR AND INLINE ZOOM CONTROLS */
+#organogramPage .organogram-card {
+    row-gap: 6px !important;
+}
+
+#organogramPage .organogram-selector {
+    margin: 0 !important;
+    gap: 8px !important;
+    align-items: center !important;
+}
+
+#organogramPage #organogramSelect {
+    min-height: 36px !important;
+}
+
+#organogramPage #organogramZoomControls {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#organogramPage .organogram-zoom-controls button {
+    min-width: 36px !important;
+    min-height: 34px !important;
+    padding: 4px 9px !important;
+}
+
+#organogramPage #organogramStatus {
+    margin: 2px 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+@media (min-width: 900px) {
+    html[data-theme="dark"] #organogramPage .organogram-card,
+    html[data-theme="light"] #organogramPage .organogram-card {
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        grid-template-areas:
+            "toolbar toolbar"
+            "selector zoom"
+            "status status"
+            "tree admin" !important;
+        column-gap: 16px !important;
+        row-gap: 6px !important;
+    }
+
+    #organogramPage .organogram-selector {
+        grid-area: selector !important;
+        justify-self: start !important;
+    }
+
+    #organogramPage #organogramZoomControls {
+        grid-area: zoom !important;
+        justify-self: end !important;
+    }
+
+    #organogramPage #organogramStatus {
+        grid-area: status !important;
+    }
+}
+
+/* ORGANOGRAM: SLIGHTLY LARGER EMPLOYEE PHOTOS */
+#organogramPage #organogramTree .organogram-photo,
+#organogramPage #organogramTree .organogram-photo-placeholder {
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    height: 48px !important;
+}
+
+
+/* CREATE NEW EMPLOYEE: FOUR BUTTONS INSIDE ONE CONTAINER */
+#createEmployeeMenu {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1050px;
+    margin: 24px auto;
+    padding: 22px;
+    border: 1px solid #dbe5ef;
+    border-radius: 18px;
+    background: #f8fafc;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.07);
+}
+
+@media (max-width: 600px) {
+    #createEmployeeMenu {
+        padding: 12px;
+        gap: 12px;
+    }
+}
+
+/* DARK MODE */
+html[data-theme="dark"] #createEmployeeMenu {
+    background: #111111 !important;
+    border-color: #444444 !important;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* CREATE NEW EMPLOYEE: CLEAR SPACE BELOW BACK BUTTON */
+#createEmployeeMenuPage #createEmployeeMenu {
+    margin-top: 85px !important;
 }

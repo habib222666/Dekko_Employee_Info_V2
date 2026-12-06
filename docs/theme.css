@@ -1881,3 +1881,207 @@ html[data-theme="dark"] body #holidayCalendarPage .holiday-detail-list .holiday-
     background-color: rgba(255, 255, 255, 0.08) !important;
     border-color: #666666 !important;
 }
+
+/* EMPLOYEE PABX LIST - DARK MODE BLACK CONTAINER */
+html[data-theme="dark"] body #employeePabxListPage {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table {
+    background: #000000 !important;
+    border-color: #333333 !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table tbody td {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table tbody tr:nth-child(even) {
+    background: #000000 !important;
+}
+
+/* EMPLOYEE PABX LIST - DARK MODE SEARCH TEXT */
+html[data-theme="dark"] #employeePabxListPage .pabx-search-wrap label {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] #employeePabxListPage #employeePabxSearch {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="dark"] #employeePabxListPage #employeePabxSearch::placeholder {
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+/* DARK MODE: HOME PAGE FOUR DASHBOARD ICONS */
+html[data-theme="dark"] #allEmployeesButton .dashboard-icon,
+html[data-theme="dark"] #allFactoryEmployeesButton .dashboard-icon,
+html[data-theme="dark"] #organogramButton .dashboard-icon,
+html[data-theme="dark"] #holidayCalendarButton .holiday-today-icon {
+    background: #263238 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid #64748b !important;
+}
+
+html[data-theme="dark"] #allEmployeesButton .employee-group-icon,
+html[data-theme="dark"] #allFactoryEmployeesButton .employee-group-icon,
+html[data-theme="dark"] #organogramButton .organogram-dashboard-icon {
+    color: #ffffff !important;
+    fill: currentColor !important;
+    stroke: currentColor !important;
+}
+
+html[data-theme="dark"] #holidayCalendarButton .holiday-today-icon #holidayTodayDate,
+html[data-theme="dark"] #holidayCalendarButton .holiday-today-icon #holidayTodayDate * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}\n\n/* DARK MODE: ORGANOGRAM BLACK CONTAINER AND CLEAR EMPLOYEE DATA */
+html[data-theme="dark"] #organogramPage,
+html[data-theme="dark"] #organogramPage .organogram-content,
+html[data-theme="dark"] #organogramPage .organogram-card,
+html[data-theme="dark"] #organogramPage #organogramTree {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+}
+
+html[data-theme="dark"] #organogramPage .organogram-toolbar h2,
+html[data-theme="dark"] #organogramPage .organogram-toolbar p,
+html[data-theme="dark"] #organogramPage .organogram-selector label,
+html[data-theme="dark"] #organogramPage .organogram-status {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] #organogramPage #organogramSelect {
+    background: #1a1a1a !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+}
+
+html[data-theme="dark"] #organogramTree .organogram-person {
+    background: #1a1a1a !important;
+    color: #ffffff !important;
+    border: 1px solid #555555 !important;
+    box-shadow: 0 4px 14px rgba(255,255,255,0.08) !important;
+}
+
+html[data-theme="dark"] #organogramTree .organogram-person strong {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] #organogramTree .organogram-person > span {
+    color: #7dd3fc !important;
+}
+
+html[data-theme="dark"] #organogramTree .organogram-person small {
+    color: #d1d5db !important;
+}
+
+/* ORGANOGRAM: LOGIN-AWARE STRUCTURE AND ADMIN LAYOUT */
+
+/* Dark Mode: entire Organogram page outside the tree stays black */
+html[data-theme="dark"] body #organogramPage {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+/* Desktop: no empty admin column when not editing */
+@media (min-width: 900px) {
+    #organogramPage .organogram-card {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas:
+            "toolbar"
+            "selector"
+            "status"
+            "zoom"
+            "tree"
+            "admin" !important;
+        align-items: start !important;
+        column-gap: 20px !important;
+    }
+
+    /* When the admin panel is open, place it on the right */
+    #organogramPage .organogram-card:has(#organogramAdminPanel[style*="display: block"]) {
+        grid-template-columns: minmax(0, 1fr) 320px !important;
+        grid-template-areas:
+            "toolbar toolbar"
+            "selector selector"
+            "status status"
+            "zoom zoom"
+            "tree admin" !important;
+    }
+
+    #organogramPage #organogramTree {
+        grid-area: tree !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+
+    #organogramPage #organogramAdminPanel {
+        grid-area: admin !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+}
+
+/* DARK MODE: ORGANOGRAM TEAM HEADING AND EMPLOYEE COUNT */
+html[data-theme="dark"] #organogramPage #organogramTree .organogram-staff h4 {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* DARK MODE: ORGANOGRAM STAFF CONTAINER AND TEAM HEADING FIX */
+html[data-theme="dark"] #organogramPage #organogramTree .organogram-staff {
+    background: #1a1a1a !important;
+    border: 1px solid #444444 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] #organogramPage #organogramTree .organogram-staff h4 {
+    display: block !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    margin: 0 0 14px !important;
+}
+
+/* DARK MODE: EDIT EMPLOYEE FORM TEXT VISIBILITY */
+html[data-theme="dark"] .details-edit-form {
+    background: #1a1a1a !important;
+    border-color: #444444 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .details-edit-form h3,
+html[data-theme="dark"] .details-edit-field {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="dark"] .details-edit-field input {
+    background: #262626 !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
