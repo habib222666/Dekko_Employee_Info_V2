@@ -1896,7 +1896,8 @@ html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table {
 html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th {
     background: #000000 !important;
     color: #ffffff !important;
-    border-color: #333333 !important;
+    border: 1px solid #ffffff !important;
+    border-bottom: 0 !important;
 }
 
 html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table tbody td {
@@ -1907,6 +1908,14 @@ html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table tbody td
 
 html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table tbody tr:nth-child(even) {
     background: #000000 !important;
+}
+
+/* PABX DARK MODE: 1px white header cell stroke */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #ffffff !important;
+    border-bottom: 0 !important;
 }
 
 /* EMPLOYEE PABX LIST - DARK MODE SEARCH TEXT */
@@ -2084,4 +2093,176 @@ html[data-theme="dark"] .details-edit-field input {
     color: #ffffff !important;
     border-color: #555555 !important;
     -webkit-text-fill-color: #ffffff !important;
+}
+
+/* PABX FINAL: Dark Mode white grid and text */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table th,
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table td {
+    border: 1px solid #ffffff !important;
+    color: #ffffff !important;
+}
+
+
+/* PABX: Force visible white horizontal row lines in Dark Mode */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table tbody tr > td {
+    border-top: 1px solid #ffffff !important;
+    border-bottom: 1px solid #ffffff !important;
+}
+
+/* PABX: Force vertical white column lines in Dark Mode */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table th,
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table td {
+    border-left: 1px solid #ffffff !important;
+    border-right: 1px solid #ffffff !important;
+}
+
+/* PABX FINAL TABLE GRID - DARK MODE */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table {
+    border: 1px solid #ffffff !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table th,
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table td {
+    border: 1px solid #ffffff !important;
+}
+
+/* PABX FINAL OVERRIDE: ALL DARK MODE CELL BORDERS WHITE 1PX */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th,
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table tbody td {
+    border: 1px solid #ffffff !important;
+}
+
+/* PABX: Visible 1px outer frame - Dark Mode */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table {
+    outline: 1px solid #ffffff !important;
+    outline-offset: -1px !important;
+}
+
+/* PABX: Dark Mode - White 1px borders */
+html[data-theme="dark"] body #employeePabxListPage #headOfficePabxButton,
+html[data-theme="dark"] body #employeePabxListPage #factoryPabxButton,
+html[data-theme="dark"] body #employeePabxListPage #employeePabxSearch,
+html[data-theme="dark"] body #employeePabxListPage #employeePabxSearchClear {
+    border: 1px solid #ffffff !important;
+}
+
+/* PABX DARK MODE: HIGH-CONTRAST 1PX WHITE BORDER */
+html[data-theme="dark"] body #employeePabxListPage #headOfficePabxButton,
+html[data-theme="dark"] body #employeePabxListPage #factoryPabxButton,
+html[data-theme="dark"] body #employeePabxListPage #employeePabxSearch,
+html[data-theme="dark"] body #employeePabxListPage #employeePabxSearchClear {
+    border: 1px solid #FFFFFF !important;
+    outline: 1px solid #FFFFFF !important;
+    outline-offset: -1px !important;
+}
+
+/* PABX: Match Back Button Deep Navy Blue */
+html body #employeePabxListPage #headOfficePabxButton,
+html body #employeePabxListPage #factoryPabxButton,
+html body #employeePabxListPage #employeePabxSearchClear {
+    background: #17365D !important;
+    background-color: #17365D !important;
+    background-image: none !important;
+    color: #ffffff !important;
+}
+
+html body #employeePabxListPage #headOfficePabxButton:hover,
+html body #employeePabxListPage #factoryPabxButton:hover,
+html body #employeePabxListPage #employeePabxSearchClear:hover {
+    background: #102847 !important;
+    color: #ffffff !important;
+}
+
+/* PABX Buttons - Deep Navy Blue */
+html body #employeePabxListPage #headOfficePabxButton,
+html body #employeePabxListPage #factoryPabxButton,
+html body #employeePabxListPage #employeePabxSearchClear {
+    background: #17365D !important;
+    background-color: #17365D !important;
+    background-image: none !important;
+    color: #ffffff !important;
+}
+
+html body #employeePabxListPage #headOfficePabxButton:hover,
+html body #employeePabxListPage #factoryPabxButton:hover,
+html body #employeePabxListPage #employeePabxSearchClear:hover {
+    background: #102847 !important;
+    color: #ffffff !important;
+}
+
+/* PABX HEADER - DARK MODE */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th {
+    background: #ffffff !important;
+    color: #17365D !important;
+}
+
+/* Keep outer border unchanged - Dark Mode */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th:first-child {
+    border-left-color: #ffffff !important;
+}
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th:last-child {
+    border-right-color: #ffffff !important;
+}
+
+/* PABX FINAL HEADER DIVIDERS AND OUTER BORDER */
+
+html:not([data-theme="dark"]) body #employeePabxListPage .employee-pabx-table {
+    border: 1px solid #000000 !important;
+    outline: 1px solid #000000 !important;
+}
+
+html:not([data-theme="dark"]) body #employeePabxListPage .employee-pabx-table thead th {
+    background: #17365D !important;
+    color: #ffffff !important;
+    border: 1px solid #ffffff !important;
+}
+
+html:not([data-theme="dark"]) body #employeePabxListPage .employee-pabx-table thead th:first-child {
+    border-left: 1px solid #000000 !important;
+}
+
+html:not([data-theme="dark"]) body #employeePabxListPage .employee-pabx-table thead th:last-child {
+    border-right: 1px solid #000000 !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table {
+    border: 1px solid #ffffff !important;
+    outline: 1px solid #ffffff !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th {
+    background: #ffffff !important;
+    color: #17365D !important;
+    border: 1px solid #17365D !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th:first-child {
+    border-left: 1px solid #ffffff !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th:last-child {
+    border-right: 1px solid #ffffff !important;
+}
+
+/* PABX: Only the selected source button is blue */
+html body #employeePabxListPage #headOfficePabxButton:not(.active),
+html body #employeePabxListPage #factoryPabxButton:not(.active) {
+    background: #f8fafc !important;
+    background-color: #f8fafc !important;
+    color: #334155 !important;
+}
+
+html body #employeePabxListPage #headOfficePabxButton.active,
+html body #employeePabxListPage #factoryPabxButton.active {
+    background: #17365D !important;
+    background-color: #17365D !important;
+    color: #ffffff !important;
+}
+
+html body #employeePabxListPage #headOfficePabxButton:not(.active):hover,
+html body #employeePabxListPage #factoryPabxButton:not(.active):hover {
+    background: #e2e8f0 !important;
+    color: #17365D !important;
 }
