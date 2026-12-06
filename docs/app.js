@@ -2208,6 +2208,82 @@ function setEmployeeAdminPanelVisible(allowed) {
    RESTORE SAVED ADMIN SESSION
 ========================= */
 
+
+function resetDashboardIdentity() {
+    const portal = document.getElementById("corporatePortalLabel");
+    const profile = document.getElementById("dashboardAdminProfile");
+    const photo = document.getElementById("dashboardAdminPhoto");
+    const name = document.getElementById("dashboardAdminName");
+
+    if (portal) portal.style.display = "";
+    if (profile) profile.style.display = "none";
+    if (photo) photo.innerHTML = "";
+    if (name) name.textContent = "";
+}
+
+async function loadDashboardAdminProfile() {
+    resetDashboardIdentity();
+    if (!accessToken) return;
+
+    try {
+        const authResponse = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+            headers: {
+                "apikey": SUPABASE_KEY,
+                "Authorization": "Bearer " + accessToken
+            }
+        });
+
+        if (!authResponse.ok) return;
+
+        const authUser = await authResponse.json();
+        const email = String(authUser.email || "").trim();
+        if (!email) return;
+
+        for (const view of [
+            "employee_directory_public",
+            "employee_directory_factory_public"
+        ]) {
+            const params = new URLSearchParams({
+                select: "employee_no,employee_name,email_official,photo_path",
+                email_official: `ilike.${email}`,
+                limit: "1"
+            });
+
+            const response = await fetch(
+                `${SUPABASE_URL}/rest/v1/${view}?${params.toString()}`,
+                {
+                    headers: {
+                        "apikey": SUPABASE_KEY,
+                        "Authorization": "Bearer " + SUPABASE_KEY
+                    }
+                }
+            );
+
+            if (!response.ok) continue;
+
+            const rows = await response.json();
+            if (!Array.isArray(rows) || !rows.length) continue;
+
+            const employee = rows[0];
+            if (!employee.employee_name) return;
+
+            const photo = document.getElementById("dashboardAdminPhoto");
+            const name = document.getElementById("dashboardAdminName");
+            const portal = document.getElementById("corporatePortalLabel");
+            const profile = document.getElementById("dashboardAdminProfile");
+
+            if (photo) photo.innerHTML = getPhoto(employee);
+            if (name) name.textContent = employee.employee_name;
+            if (portal) portal.style.display = "none";
+            if (profile) profile.style.display = "inline-flex";
+            return;
+        }
+    } catch (error) {
+        console.error("Dashboard profile load failed:", error);
+        resetDashboardIdentity();
+    }
+}
+
 async function restoreSavedAdminSession() {
 
     const savedSession =
@@ -2271,6 +2347,7 @@ async function restoreSavedAdminSession() {
         adminPage.style.display = "none";
         listPage.style.display = "block";
         updateDashboardAdminState();
+        await loadDashboardAdminProfile();
 
         uploadStatus.textContent = "";
         loadEmployeeSelect();
@@ -2827,6 +2904,7 @@ loginButton.addEventListener(
             document.getElementById("createEmployeeMenuPage").style.display = "none";
             listPage.style.display = "block";
             setEmployeeAdminPanelVisible(true);
+            await loadDashboardAdminProfile();
             updateDashboardAdminState();
 
             uploadStatus.textContent = "";
@@ -2883,6 +2961,7 @@ adminBackButton.addEventListener("click", function() {
 logoutButton.addEventListener("click", function() {
     accessToken = null;
     employeeAccessRole = null;
+    resetDashboardIdentity();
     localStorage.removeItem("dekko_admin_session");
 
     [

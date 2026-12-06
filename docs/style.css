@@ -9990,3 +9990,49 @@ html body #emailSignaturePage > #emailSignatureBackButton,
 html body #salaryPage > #salaryBackButton {
     margin-bottom: 5px !important;
 }
+
+
+/* Dashboard logged-in employee identity */
+#dashboardTopActions > #dashboardIdentityBadge {
+    gap: 7px !important;
+    max-width: min(62%, 360px) !important;
+}
+#dashboardAdminProfile {
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+#dashboardAdminPhoto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    overflow: hidden;
+    border-radius: 50%;
+}
+#dashboardAdminPhoto .employee-photo,
+#dashboardAdminPhoto .employee-photo-placeholder {
+    width: 27px !important;
+    height: 27px !important;
+    min-width: 27px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    font-size: 10px !important;
+}
+#dashboardAdminName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 230px;
+}
+@media (max-width: 600px) {
+    #dashboardTopActions > #dashboardIdentityBadge {
+        max-width: 55% !important;
+        padding: 0 8px !important;
+    }
+    #dashboardAdminName {
+        max-width: 105px;
+    }
+}
