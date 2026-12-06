@@ -10217,3 +10217,391 @@ html:not([data-theme="dark"]) body #employeePabxListPage .employee-pabx-table th
 html:not([data-theme="dark"]) body #employeePabxListPage .employee-pabx-table thead th:last-child {
     border-right-color: #000000 !important;
 }
+
+
+/* BIRTHDAY TABLE: MATCH PABX DESIGN - DEC 2026 */
+
+/* Common table structure */
+html body #birthdayPage .birthday-table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    outline: 1px solid #000000 !important;
+    outline-offset: -1px !important;
+}
+
+/* Light Mode */
+html:not([data-theme="dark"]) body #birthdayPage .birthday-table th,
+html:not([data-theme="dark"]) body #birthdayPage .birthday-table td {
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+}
+
+html:not([data-theme="dark"]) body #birthdayPage .birthday-table thead th {
+    background: #17365D !important;
+    color: #ffffff !important;
+    border: 1px solid #ffffff !important;
+}
+
+html:not([data-theme="dark"]) body #birthdayPage .birthday-table thead th:first-child {
+    border-left: 1px solid #000000 !important;
+}
+
+html:not([data-theme="dark"]) body #birthdayPage .birthday-table thead th:last-child {
+    border-right: 1px solid #000000 !important;
+}
+
+/* Dark Mode */
+html[data-theme="dark"] body #birthdayPage .birthday-table {
+    outline-color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #birthdayPage .birthday-table th,
+html[data-theme="dark"] body #birthdayPage .birthday-table td {
+    border: 1px solid #ffffff !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #birthdayPage .birthday-table thead th {
+    background: #ffffff !important;
+    color: #17365D !important;
+    border: 1px solid #17365D !important;
+}
+
+html[data-theme="dark"] body #birthdayPage .birthday-table thead th:first-child {
+    border-left: 1px solid #ffffff !important;
+}
+
+html[data-theme="dark"] body #birthdayPage .birthday-table thead th:last-child {
+    border-right: 1px solid #ffffff !important;
+}
+
+
+/* BIRTHDAY TABLE: ROUNDED CORNERS AND COMPACT WIDTH */
+
+html body #birthdayPage .birthday-table-wrapper {
+    width: 96% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    border-radius: 10px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+}
+
+html body #birthdayPage .birthday-table {
+    width: 100% !important;
+    border-radius: 10px !important;
+}
+
+html body #birthdayPage .birthday-table thead tr:first-child th:first-child {
+    border-top-left-radius: 10px !important;
+}
+
+html body #birthdayPage .birthday-table thead tr:first-child th:last-child {
+    border-top-right-radius: 10px !important;
+}
+
+
+/* BIRTHDAY MONTHS: ALIGN WITH TABLE WIDTH */
+html body #birthdayPage #birthdayMonths {
+    width: 96% !important;
+    margin: 10px auto 15px !important;
+    padding: 0 !important;
+    gap: 14px !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+    html body #birthdayPage #birthdayMonths {
+        width: 96% !important;
+        gap: 14px !important;
+        padding: 0 !important;
+    }
+}
+
+
+/* BIRTHDAY EXPORT BUTTONS: LEFT CENTER RIGHT */
+html body #birthdayPage .birthday-export-actions {
+    display: none;
+    width: 96% !important;
+    margin: 12px auto !important;
+    padding: 0 !important;
+    display: flex;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+}
+
+html body #birthdayPage .birthday-export-actions button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: 0 !important;
+    margin: 0 !important;
+    padding: 9px 5px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+    html body #birthdayPage .birthday-export-actions {
+        width: 96% !important;
+        gap: 6px !important;
+    }
+
+    html body #birthdayPage .birthday-export-actions button {
+        padding: 8px 2px !important;
+        font-size: 11px !important;
+    }
+}
+
+
+/* BIRTHDAY TABLE: SLIGHTLY NARROWER AND LOWER */
+html body #birthdayPage .birthday-table-wrapper {
+    width: 92% !important;
+    max-width: 100% !important;
+    margin: 20px auto 15px !important;
+    box-sizing: border-box !important;
+}
+
+/* BIRTHDAY TABLE: DIRECT WIDTH CONTROL */
+
+html body #birthdayPage .birthday-table-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 20px auto 15px !important;
+    box-sizing: border-box !important;
+}
+
+html body #birthdayPage .birthday-table {
+    width: 92% !important;
+    min-width: 0 !important;
+    max-width: 92% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    table-layout: fixed !important;
+}
+
+
+/* BIRTHDAY TABLE: WIDTH ADJUSTMENT */
+
+html body #birthdayPage .birthday-table {
+    width: 96% !important;
+    max-width: 96% !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+
+/* BIRTHDAY TABLE: FINAL 95% WIDTH AND REMOVE EXTRA OUTER LINE */
+
+html body #birthdayPage .birthday-table {
+    width: 95% !important;
+    max-width: 95% !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+html body #birthdayPage .birthday-table-wrapper {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* BIRTHDAY TABLE: CLEAN FOUR ROUNDED CORNERS */
+
+html body #birthdayPage .birthday-table-wrapper {
+    width: 100% !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+
+html body #birthdayPage .birthday-table {
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 10px !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    overflow: hidden !important;
+}
+
+html body #birthdayPage .birthday-table thead th:first-child {
+    border-top-left-radius: 9px !important;
+}
+
+html body #birthdayPage .birthday-table thead th:last-child {
+    border-top-right-radius: 9px !important;
+}
+
+html body #birthdayPage .birthday-table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 9px !important;
+}
+
+html body #birthdayPage .birthday-table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 9px !important;
+}
+
+
+/* BIRTHDAY TABLE: FIX OVERLAPPING GRID LINES */
+
+html body #birthdayPage .birthday-table-wrapper {
+    width: 95% !important;
+    max-width: 95% !important;
+    margin: 20px auto 15px !important;
+    border: none !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+}
+
+html body #birthdayPage .birthday-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+html body #birthdayPage .birthday-table th,
+html body #birthdayPage .birthday-table td {
+    border-radius: 0 !important;
+}
+
+/* BIRTHDAY: 96% TABLE, DARK HEADER BLUE TEXT, CENTER TITLE */
+
+html body #birthdayPage .birthday-table-wrapper {
+    width: 96% !important;
+    max-width: 96% !important;
+    margin: 20px auto 15px !important;
+    box-sizing: border-box !important;
+}
+
+html body #birthdayPage .birthday-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+}
+
+html[data-theme="dark"] body #birthdayPage .birthday-table thead th {
+    color: #17365D !important;
+}
+
+html body #birthdayPage h1 {
+    text-align: center !important;
+    width: 100% !important;
+}
+
+/* BIRTHDAY FINAL: ACTUAL 96% TABLE WIDTH */
+
+html body #birthdayPage .birthday-table-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+html body #birthdayPage .birthday-table {
+    width: 96% !important;
+    max-width: 96% !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    table-layout: fixed !important;
+}
+
+/* BIRTHDAY DARK MODE: NAVY TEXT ON WHITE HEADER */
+
+html[data-theme="dark"] body #birthdayPage .birthday-table thead th {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #17365D !important;
+    border-color: #17365D !important;
+}
+
+/* BIRTHDAY TABLE: FIX BOTTOM ROUNDED CORNERS */
+html body #birthdayPage .birthday-table-wrapper {
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+
+html body #birthdayPage .birthday-table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+
+html body #birthdayPage .birthday-table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 10px !important;
+}
+
+html body #birthdayPage .birthday-table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 10px !important;
+}
+
+/* BIRTHDAY TABLE: RESTORE SINGLE GRID LINES */
+html body #birthdayPage .birthday-table-wrapper {
+    width: 100% !important;
+    overflow: hidden !important;
+    border-radius: 10px !important;
+}
+
+html body #birthdayPage .birthday-table {
+    width: 96% !important;
+    max-width: 96% !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    table-layout: fixed !important;
+}
+
+/* DARK MODE: VISIBLE TABLE HEADER */
+html[data-theme="dark"] body #birthdayPage .birthday-table thead th {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #17365D !important;
+    -webkit-text-fill-color: #17365D !important;
+    border: 1px solid #17365D !important;
+}
+
+/* DARK MODE: SINGLE WHITE GRID */
+html[data-theme="dark"] body #birthdayPage .birthday-table tbody td {
+    border: 1px solid #ffffff !important;
+}
+
+/* KEEP LIGHT MODE HEADER */
+html[data-theme="light"] body #birthdayPage .birthday-table thead th {
+    background: #17365D !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* BIRTHDAY DARK MODE: BLUE HEADER TEXT ONLY */
+html[data-theme="dark"] body #birthdayPage .birthday-table thead th {
+    color: #1976d2 !important;
+    -webkit-text-fill-color: #1976d2 !important;
+}
+
+/* BIRTHDAY DARK MODE: FORCE BLUE HEADER TEXT */
+html[data-theme="dark"] body #birthdayPage #birthdayEmployeeList .birthday-table-wrapper table.birthday-table thead tr th {
+    color: #1976d2 !important;
+    -webkit-text-fill-color: #1976d2 !important;
+    background-color: #ffffff !important;
+}

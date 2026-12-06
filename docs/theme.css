@@ -1592,7 +1592,7 @@ html[data-theme="dark"] body :is(
     #homeBirthdaySection
 ):not(#holidayCalendarPage):not(#holidayCalendarPage *) :is(
     h1, h2, h3, h4, h5, h6, p, span, label,
-    strong, small, b, em, li, td, th
+    strong, small, b, em, li, td
 ) {
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
@@ -2265,4 +2265,42 @@ html body #employeePabxListPage #headOfficePabxButton:not(.active):hover,
 html body #employeePabxListPage #factoryPabxButton:not(.active):hover {
     background: #e2e8f0 !important;
     color: #17365D !important;
+}
+
+/* BIRTHDAY TABLE: DARK MODE BLUE HEADER TEXT - FINAL OVERRIDE */
+html[data-theme="dark"] body #birthdayPage #birthdayEmployeeList .birthday-table-wrapper .birthday-table thead th {
+    color: #1976d2 !important;
+    -webkit-text-fill-color: #1976d2 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* BIRTHDAY DARK MODE: FORCE VISIBLE TABLE HEADER */
+html[data-theme="dark"] body #birthdayPage #birthdayEmployeeList .birthday-table-wrapper table.birthday-table thead tr th {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #1976d2 !important;
+    -webkit-text-fill-color: #1976d2 !important;
+    font-weight: 800 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* BIRTHDAY DARK MODE: SELECTED MONTH */
+html[data-theme="dark"] body #birthdayPage #birthdayMonths button {
+    background: #242424 !important;
+    background-color: #242424 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid #777777 !important;
+}
+
+html[data-theme="dark"] body #birthdayPage #birthdayMonths button.active {
+    background: #17365D !important;
+    background-color: #17365D !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 2px solid #64B5F6 !important;
+    font-weight: 800 !important;
+    box-shadow: 0 0 0 2px rgba(100, 181, 246, 0.25) !important;
 }
