@@ -637,9 +637,12 @@ function getPhoto(employee) {
         ? storedPhotoPath
         : cloudinaryPrefix + encodeURIComponent(employeeNo) + ".jpg";
 
+    const cacheBustedPhotoUrl = new URL(photoUrl);
+    cacheBustedPhotoUrl.searchParams.set("v", Date.now().toString());
+
     return `
         <img
-            src="${photoUrl}"
+            src="${cacheBustedPhotoUrl.toString()}"
             alt="Employee photo"
             class="employee-photo"
             loading="lazy"
