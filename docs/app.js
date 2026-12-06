@@ -142,11 +142,11 @@ function updateDashboardAdminState() {
         const title = label.querySelector(".dashboard-title");
         if (title) {
             if (button.id === "salaryButton") {
-                title.textContent = unlocked ? "Salary Portal" : "Salary Portal 🔒";
+                title.textContent = "Salary Portal";
             } else {
                 title.textContent = unlocked
                     ? "Create New Employee"
-                    : "Create New Employee 🔒";
+                    : "Create New Employee";
             }
         }
     });
