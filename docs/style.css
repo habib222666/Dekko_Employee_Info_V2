@@ -10155,6 +10155,18 @@ html[data-theme="dark"] #createEmployeeMenu {
 }
 
 
+/* FAVORITES: Dark mode container visibility fix */
+html[data-theme="dark"] body #favoriteEmployeeList .favorite-source-section {
+    background: #1e293b !important;
+    border: 1px solid #475569 !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+html[data-theme="dark"] body #favoriteEmployeeList .favorite-source-section > h2 {
+    color: #f1f5f9 !important;
+}
+
+
 /* PABX FINAL: Light Mode black grid and text */
 #employeePabxListPage .employee-pabx-table th,
 #employeePabxListPage .employee-pabx-table td {
