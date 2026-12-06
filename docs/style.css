@@ -9933,3 +9933,60 @@ html[data-theme="dark"] #allFactoryEmployeesButton .dashboard-icon {
     vertical-align: top;
     line-height: 1;
 }
+
+/* FINAL: Consistent page heading top spacing */
+html body #detailsPage > h1,
+html body #allEmployeesPage > h1,
+html body #departmentPage > h1,
+html body #favoritePage > h1,
+html body #birthdayPage > h1,
+html body #emailSignaturePage > h1,
+html body #salaryPage > h1,
+html body #headOfficeLayoutPage > h1,
+html body #organogramPage > h1,
+html body #holidayCalendarPage > h1 {
+    margin-top: 5px !important;
+}
+
+/* FAVORITES: Separate Head Office and Factory containers */
+html body #favoriteEmployeeList {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+html body #favoriteEmployeeList .favorite-source-section {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px !important;
+    margin: 0 !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06) !important;
+}
+
+html body #favoriteEmployeeList .favorite-source-section > h2 {
+    margin: 5px 0 12px !important;
+    padding: 0 !important;
+    font-size: 18px !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+}
+
+html body #favoriteEmployeeList .favorite-source-list {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* FINAL: Keep page heading close to the Back button */
+html body #detailsPage > #backButton,
+html body #allEmployeesPage > #allEmployeesBackButton,
+html body #departmentPage > #departmentBackButton,
+html body #favoritePage > #favoriteBackButton,
+html body #birthdayPage > #birthdayBackButton,
+html body #emailSignaturePage > #emailSignatureBackButton,
+html body #salaryPage > #salaryBackButton {
+    margin-bottom: 5px !important;
+}
