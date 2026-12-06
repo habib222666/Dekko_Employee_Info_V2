@@ -96,7 +96,7 @@ html, body {
 }
 
 </style></head><body><div class="wrap"><div class="panel">
-<div class="topbar"><div><h2>E-mail Signature — Head Office</h2><div class="hint">Enter your Employee ID to view and download your e-mail signature.</div></div></div>
+<div class="topbar"><div><h2>E-mail Signature_Niraan (Head Office & Factory)</h2><div class="hint">Enter your Employee ID to view and download your e-mail signature.</div></div></div>
 <div class="dashboard">
 <section class="editor">
 <div class="section-title">Signature Information</div>
@@ -303,7 +303,10 @@ loadDefaults();
 const DEKKO_SUPABASE_URL = 'https://' + 'jnkpswbieqoprvvkhxvu' + '.supabase.co';
 const DEKKO_SUPABASE_KEY = 'sb_publishable_q0cxNXSQ7iFRmCOqonhWOw_Xnt0FEnP';
 const SIGNATURE_DIVISION = 'headoffice';
-const SIGNATURE_EMPLOYEE_VIEW = 'employee_directory_public';
+const SIGNATURE_EMPLOYEE_VIEWS = [
+  'employee_directory_public',
+  'employee_directory_factory_public'
+];
 const SIGNATURE_ADMIN_UID = 'f0fcbd2e-003e-4fc2-bc2e-51b13c5f0814';
 
 async function verifyDekkoSignatureAdmin() {
@@ -338,7 +341,7 @@ async function refreshSignatureAdminAccess() {
   const hint = document.querySelector('.topbar .hint');
   const divisionName = SIGNATURE_DIVISION === 'factory' ? 'Factory' : 'Head Office';
 
-  if (heading) heading.textContent = 'E-mail Signature_Niraan (Head Office)';
+  if (heading) heading.textContent = 'E-mail Signature_Niraan (Head Office & Factory)';
   if (hint) {
     hint.textContent = isAdmin
       ? 'Admin mode: edit employee signature details and download the signature.'
@@ -408,19 +411,41 @@ async function loadDekkoPhoto(employee) {
 }
 
 async function findDekkoEmployee(employeeNo) {
-  const url = `${DEKKO_SUPABASE_URL}/rest/v1/${SIGNATURE_EMPLOYEE_VIEW}?select=*&employee_no=eq.${encodeURIComponent(employeeNo)}&limit=1`;
-  const response = await fetch(url, {
-    headers: {
-      apikey: DEKKO_SUPABASE_KEY,
-      Authorization: `Bearer ${DEKKO_SUPABASE_KEY}`
+  let otherCompanyEmployee = null;
+
+  for (const view of SIGNATURE_EMPLOYEE_VIEWS) {
+    const url = `${DEKKO_SUPABASE_URL}/rest/v1/${view}?select=*&employee_no=eq.${encodeURIComponent(employeeNo)}&limit=1`;
+
+    const response = await fetch(url, {
+      headers: {
+        apikey: DEKKO_SUPABASE_KEY,
+        Authorization: `Bearer ${DEKKO_SUPABASE_KEY}`
+      }
+    });
+
+    if (!response.ok) {
+      const detail = await response.text().catch(() => '');
+      throw new Error(`Supabase lookup failed (${response.status})${detail ? ': ' + detail.slice(0, 180) : ''}`);
     }
-  });
-  if (!response.ok) {
-    const detail = await response.text().catch(() => '');
-    throw new Error(`Supabase lookup failed (${response.status})${detail ? ': ' + detail.slice(0, 180) : ''}`);
+
+    const rows = await response.json();
+
+    if (!Array.isArray(rows) || !rows.length) continue;
+
+    const employee = rows[0];
+    const company = String(employee.company || '').trim();
+
+    employee._signatureDivision =
+      view === 'employee_directory_factory_public' ? 'factory' : 'headoffice';
+
+    if (/niraan/i.test(company)) return employee;
+
+    if (!otherCompanyEmployee) {
+      otherCompanyEmployee = employee;
+    }
   }
-  const rows = await response.json();
-  return Array.isArray(rows) && rows.length ? rows[0] : null;
+
+  return otherCompanyEmployee;
 }
 
 async function loadEmployeeById() {
@@ -474,6 +499,17 @@ async function loadEmployeeById() {
         lines[0] = employeeCompany + suffix;
         $(id).value = lines.join('\n');
       });
+    }
+
+    const headOfficeAddress = DEFAULTS.address1.replace(/^Dekko Accessories Ltd\./, employeeCompany || 'Dekko Accessories Ltd.');
+    const factoryAddress = DEFAULTS.address2.replace(/^Dekko Accessories Ltd\./, employeeCompany || 'Dekko Accessories Ltd.');
+
+    if (employee._signatureDivision === 'factory') {
+      $('address1').value = factoryAddress;
+      $('address2').value = headOfficeAddress;
+    } else {
+      $('address1').value = headOfficeAddress;
+      $('address2').value = factoryAddress;
     }
 
     $('photoFile').value = '';
@@ -607,10 +643,11 @@ if(niraanLogo.complete && niraanLogo.naturalWidth){
  const isManagement=/^manag(?:e)?ment$/i.test(dept);
  const role=[value('designation').trim(),isManagement?'':dept].filter(Boolean).join(', ');
  sctx.save();
- sctx.font='400 30px "Trebuchet MS"';
+ const roleFontSize=fit(role,30,900,'400');
+ sctx.font='400 '+roleFontSize+'px "Trebuchet MS"';
  sctx.fillStyle='#302d83';
  sctx.textBaseline='alphabetic';
- sctx.fillText(role,518,242);
+ sctx.fillText(role,518,242,900);
  sctx.restore();
 
  // Colored circular contact icons: Email / Mobile / Phone / Location.
