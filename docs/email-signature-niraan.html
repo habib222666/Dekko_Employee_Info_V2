@@ -379,7 +379,7 @@ async function ensureGmailAuth(){
       if(response && response.access_token){ gmailToken=response.access_token; setGmailStatus('Signed in and authorized to send email.',true); resolve(gmailToken); }
       else reject(new Error(response?.error_description || response?.error || 'Google authorization was cancelled.'));
     };
-    gmailTokenClient.requestAccessToken({prompt:'consent'});
+    gmailTokenClient.requestAccessToken({login_hint:'mr.habib2012@gmail.com'});
   });
 }
 
