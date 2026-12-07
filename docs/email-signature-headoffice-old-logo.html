@@ -227,6 +227,95 @@ html, body {
 }
 </style>
 
+
+<style>
+/* Expand signature editor and remove grey containers */
+html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+}
+
+.wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.editor,
+.preview-area,
+.preview-card {
+    background: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.preview-area {
+    margin-top: 0 !important;
+}
+</style>
+
+
+<style>
+/* Set signature editor to a moderate width */
+.wrap {
+    width: 760px !important;
+    max-width: calc(100% - 36px) !important;
+    margin: 20px auto !important;
+    padding: 0 18px !important;
+}
+</style>
+
+
+<style>
+/* Signature Editor: restore outer panel border */
+.panel {
+    border: 1px solid #d1d5db !important;
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+}
+</style>
+
+
+<style>
+/* Signature Editor: subtle outer panel shadow */
+.panel {
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.10) !important;
+}
+</style>
+
+
+<style>
+/* Signature Editor: Dark Mode panel border and shadow */
+@media (prefers-color-scheme: dark) {
+    .panel {
+        border: 1px solid #475569 !important;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35) !important;
+    }
+}
+</style>
+
+
+<style>
+/* Signature Editor: Dark Mode outer wrapper background */
+@media (prefers-color-scheme: dark) {
+    body,
+    .wrap {
+        background: #000000 !important;
+    }
+}
+</style>
+
 </head><body><div class="wrap"><div class="panel">
 <div class="topbar"><div><h2>E-mail Signature — Head Office</h2><div class="hint">Enter your Employee ID to view and download your e-mail signature.</div></div></div>
 <div class="dashboard">

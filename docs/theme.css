@@ -2304,3 +2304,79 @@ html[data-theme="dark"] body #birthdayPage #birthdayMonths button.active {
     font-weight: 800 !important;
     box-shadow: 0 0 0 2px rgba(100, 181, 246, 0.25) !important;
 }
+
+/* E-mail Signature: remove fixed page and iframe height */
+html body #emailSignaturePage {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+html body #emailSignatureFrame {
+    height: 1000px !important;
+    min-height: 1000px !important;
+    max-height: none !important;
+}
+
+/* FINAL OVERRIDE: E-mail Signature outer container border */
+html body #emailSignaturePage {
+    border: 2px solid #cbd5e1 !important;
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+}
+
+/* Remove border from main E-mail Signature page only */
+html body #emailSignaturePage {
+    border: none !important;
+    outline: none !important;
+}
+
+/* E-mail Signature: remove excess blank area below the editor */
+html body #emailSignatureFrameWrap {
+    height: auto !important;
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html body #emailSignatureFrame {
+    height: 950px !important;
+    min-height: 0 !important;
+    max-height: 950px !important;
+    background: transparent !important;
+}
+
+html body #emailSignaturePage {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+@media (max-width: 600px) {
+    html body #emailSignatureFrame {
+        height: 1450px !important;
+        min-height: 1450px !important;
+        max-height: none !important;
+    }
+}
+
+
+/* Signature Editor: allow JavaScript to set the exact content height */
+html body #emailSignaturePage {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html body #emailSignatureFrameWrap {
+    height: auto !important;
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html body #emailSignatureFrame {
+    height: 1px !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}

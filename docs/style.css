@@ -1944,7 +1944,7 @@ button.department-card.department-color-30 { background-color: #ede9fe !importan
 
 /* BIRTHDAY PAGE: CLEAN TOP AREA AND COLORED HEADINGS */
 #birthdayPage h1 {
-    color: #00897b !important;
+    color: #17365D !important;
 }
 
 #birthdayPage .birthday-table thead th {
@@ -10616,4 +10616,153 @@ html[data-theme="dark"] body #birthdayPage #birthdayEmployeeList .birthday-table
     color: #1976d2 !important;
     -webkit-text-fill-color: #1976d2 !important;
     background-color: #ffffff !important;
+}
+
+/* E-mail Signature: remove unnecessary outer container */
+html body #emailSignaturePage {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Hide only E-mail Signature page border */
+html body #emailSignaturePage {
+    border: none !important;
+}
+
+/* E-mail Signature: hide only the outer page border */
+html body #emailSignaturePage {
+    border: none !important;
+}
+html[data-theme="dark"] body #emailSignaturePage {
+    background-color: #000000 !important;
+}
+
+/* Remove only the iframe wrapper's visible container styling */
+html body #emailSignatureFrameWrap {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+
+/* E-mail Signature main container white background */
+html body #emailSignaturePage {
+    background: #ffffff !important;
+}
+
+
+/* E-mail Signature main container: white with rounded corners */
+html body #emailSignaturePage {
+    background: #ffffff !important;
+    border-radius: 16px !important;
+}
+
+
+/* Expand E-mail Signature iframe to full available width */
+html body #emailSignatureFrame {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* E-mail Signature: final visible outer border */
+html body #emailSignaturePage {
+    border: 1px solid #d1d5db !important;
+    border-style: solid !important;
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+}
+
+
+/* BIRTHDAY SOURCE BUTTONS */
+html body #birthdayPage .birthday-source-buttons {
+    gap: 8px;
+    margin: 12px 0;
+}
+
+html body #birthdayPage .birthday-source-buttons button {
+    flex: 1;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid #17365D;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #17365D;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+html body #birthdayPage .birthday-source-buttons button.active {
+    border-color: #17365D;
+    background: #17365D;
+    color: #ffffff;
+}
+
+/* BIRTHDAY: SOURCE BUTTONS MATCH MONTH BUTTON SIZE */
+html body #birthdayPage .birthday-source-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    padding: 10px !important;
+    margin: 10px 0 !important;
+    box-sizing: border-box !important;
+}
+
+html body #birthdayPage .birthday-source-buttons button {
+    grid-column: auto;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 54px !important;
+    height: 54px !important;
+    padding: 14px 4px !important;
+    box-sizing: border-box !important;
+    font-size: 13px !important;
+    border: 1px solid #17365D !important;
+    border-radius: 6px !important;
+    background: #ffffff !important;
+    color: #17365D !important;
+}
+
+html body #birthdayPage .birthday-source-buttons button:first-child {
+    grid-column: 2;
+}
+
+html body #birthdayPage .birthday-source-buttons button:last-child {
+    grid-column: 3;
+}
+
+html body #birthdayPage .birthday-source-buttons button.active {
+    background: #17365D !important;
+    color: #ffffff !important;
+    border-color: #17365D !important;
+}
+
+/* BIRTHDAY: SOURCE BUTTONS CENTERED OVER EACH PAIR OF MONTHS */
+html body #birthdayPage .birthday-source-buttons button:first-child {
+    grid-column: 1 / span 2 !important;
+    justify-self: center !important;
+    width: calc(50% - 5px) !important;
+}
+
+html body #birthdayPage .birthday-source-buttons button:last-child {
+    grid-column: 3 / span 2 !important;
+    justify-self: center !important;
+    width: calc(50% - 5px) !important;
+}
+
+/* BIRTHDAY: SELECTED MONTH BLUE */
+html body #birthdayPage #birthdayMonths button.active,
+html body #birthdayPage #birthdayMonths button.active:hover {
+    background: #17365D !important;
+    background-color: #17365D !important;
+    color: #ffffff !important;
+    border-color: #17365D !important;
 }

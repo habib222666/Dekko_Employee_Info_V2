@@ -2429,6 +2429,47 @@ async function restoreSavedAdminSession() {
                 typeof frameWindow.refreshSignatureAdminAccess === "function") {
                 frameWindow.refreshSignatureAdminAccess();
             }
+
+            // Automatically fit the Signature Editor iframe to its content.
+            if (frameWindow && signatureFrame.src !== "about:blank") {
+                const frameDocument = frameWindow.document;
+
+                const resizeSignatureFrame = () => {
+                    const body = frameDocument.body;
+                    const root = frameDocument.documentElement;
+                    if (!body || !root) return;
+
+                    const height = Math.max(
+                        body.scrollHeight,
+                        body.offsetHeight,
+                        root.scrollHeight,
+                        root.offsetHeight
+                    );
+
+                    signatureFrame.style.setProperty(
+                        "height", height + "px", "important"
+                    );
+                };
+
+                resizeSignatureFrame();
+
+                if (frameWindow.ResizeObserver) {
+                    const observer = new frameWindow.ResizeObserver(
+                        resizeSignatureFrame
+                    );
+                    observer.observe(frameDocument.body);
+                    observer.observe(frameDocument.documentElement);
+                }
+
+                frameWindow.addEventListener("load", resizeSignatureFrame);
+                frameDocument.addEventListener(
+                    "load", resizeSignatureFrame, true
+                );
+
+                if (frameDocument.fonts && frameDocument.fonts.ready) {
+                    frameDocument.fonts.ready.then(resizeSignatureFrame);
+                }
+            }
         } catch (error) {
             console.warn("Signature Editor access refresh failed:", error);
         }
@@ -3729,6 +3770,12 @@ function renderHomeBirthdayCelebrations() {
 
 let selectedBirthdayMonth = null;
 let selectedBirthdayEmployees = [];
+let birthdayEmployees = [];
+let birthdaySourceName = "";
+let birthdayLoadRequestId = 0;
+
+const headOfficeBirthdayButton = document.getElementById("headOfficeBirthdayButton");
+const factoryBirthdayButton = document.getElementById("factoryBirthdayButton");
 
 const birthdayExportActions = document.getElementById("birthdayExportActions");
 const birthdayPrintButton = document.getElementById("birthdayPrintButton");
@@ -3740,6 +3787,77 @@ const birthdayMonthNames = [
     "July", "August", "September", "October", "November", "December"
 ];
 
+async function loadBirthdayEmployees(source) {
+    const isFactory = source === "factory";
+    const viewName = isFactory
+        ? "employee_directory_factory_public"
+        : "employee_directory_public";
+    const requestId = ++birthdayLoadRequestId;
+
+    birthdaySourceName = isFactory ? "Factory" : "Head Office";
+    headOfficeBirthdayButton?.classList.toggle("active", !isFactory);
+    factoryBirthdayButton?.classList.toggle("active", isFactory);
+
+    selectedBirthdayMonth = null;
+    selectedBirthdayEmployees = [];
+    birthdayEmployees = [];
+
+    if (birthdayExportActions) birthdayExportActions.style.display = "none";
+    if (birthdayMonths) {
+        birthdayMonths.style.display = "none";
+        birthdayMonths.querySelectorAll("button").forEach(button =>
+            button.classList.remove("active")
+        );
+    }
+
+    if (birthdayEmployeeList) {
+        birthdayEmployeeList.innerHTML =
+            '<p class="birthday-instruction">Loading ' + birthdaySourceName + ' birthdays...</p>';
+    }
+
+    try {
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/${viewName}?select=employee_name,designation,department,birthday_text`,
+            {
+                headers: {
+                    apikey: SUPABASE_KEY,
+                    Authorization: `Bearer ${SUPABASE_KEY}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Birthday list could not load (" + response.status + ").");
+        }
+
+        const data = await response.json();
+        if (requestId !== birthdayLoadRequestId) return;
+
+        birthdayEmployees = Array.isArray(data) ? data : [];
+
+        if (birthdayMonths) birthdayMonths.style.display = "grid";
+
+        if (birthdayEmployeeList) {
+            birthdayEmployeeList.innerHTML =
+                '<p class="birthday-instruction">Select a month to view ' +
+                birthdaySourceName + ' birthdays.</p>';
+        }
+    } catch (error) {
+        if (requestId !== birthdayLoadRequestId) return;
+        if (birthdayEmployeeList) {
+            birthdayEmployeeList.innerHTML =
+                '<p class="no-birthday">' + error.message + '</p>';
+        }
+    }
+}
+
+headOfficeBirthdayButton?.addEventListener("click", () =>
+    loadBirthdayEmployees("headoffice")
+);
+factoryBirthdayButton?.addEventListener("click", () =>
+    loadBirthdayEmployees("factory")
+);
+
 function showBirthdayEmployees(month) {
     if (!birthdayEmployeeList) return;
 
@@ -3747,7 +3865,7 @@ function showBirthdayEmployees(month) {
     const monthNumber = String(month).padStart(2, "0");
     const monthName = birthdayMonthNames[selectedBirthdayMonth - 1] || "";
 
-    selectedBirthdayEmployees = employees
+    selectedBirthdayEmployees = birthdayEmployees
         .filter(employee => {
             const birthday = String(employee.birthday_text || "").trim();
             return /^\d{1,2}-\d{1,2}$/.test(birthday) &&
@@ -3774,7 +3892,7 @@ function showBirthdayEmployees(month) {
 
     birthdayEmployeeList.innerHTML = `
         <div class="birthday-table-wrapper">
-            <h2 class="birthday-export-heading">Birthday List - ${monthName}</h2>
+            <h2 class="birthday-export-heading">Birthday List - ${birthdaySourceName} - ${monthName}</h2>
             <table class="birthday-table">
                 <thead>
                     <tr>
@@ -3829,12 +3947,12 @@ function exportBirthdayExcel() {
             </style>
         </head>
         <body>
-            <h2>Birthday List - ${monthName}</h2>
+            <h2>Birthday List - ${birthdaySourceName} - ${monthName}</h2>
             ${table.outerHTML}
         </body>
         </html>`;
 
-    const fileName = `Birthday_List_${monthName}.xls`;
+    const fileName = `Birthday_List_${birthdaySourceName.replace(/\s+/g, "_")}_${monthName}.xls`;
 
     if (
         window.AndroidBirthdayExport &&
@@ -3893,12 +4011,24 @@ function openBirthdayPage() {
     detailsPage.style.display = "none";
     birthdayPage.style.display = "block";
 
+    ++birthdayLoadRequestId;
     selectedBirthdayMonth = null;
     selectedBirthdayEmployees = [];
-    if (birthdayExportActions) birthdayExportActions.style.display = "none";
+    birthdayEmployees = [];
+    birthdaySourceName = "";
 
-    birthdayEmployeeList.innerHTML =
-        '<p class="birthday-instruction">Select a month to view birthdays.</p>';
+    factoryBirthdayButton?.classList.remove("active");
+    headOfficeBirthdayButton?.classList.add("active");
+
+    if (birthdayExportActions) birthdayExportActions.style.display = "none";
+    if (birthdayMonths) {
+        birthdayMonths.style.display = "none";
+        birthdayMonths.querySelectorAll("button").forEach(button =>
+            button.classList.remove("active")
+        );
+    }
+
+    loadBirthdayEmployees("headoffice");
 }
 
 if (birthdayButton) {
