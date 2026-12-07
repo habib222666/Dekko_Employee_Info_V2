@@ -448,7 +448,7 @@ async function sendViaGmail(){
     await Promise.all(Object.values(ICON_READY));
     draw();
     const imageDataUrl=sig.toDataURL('image/png');
-    const html='<div style="font-family:"Trebuchet MS",sans-serif;font-size:14px">Hello,<br><br>Please find my email signature below.<br><br><img src="cid:signature-image" style="display:block;width:100%;max-width:'+sig.width+'px;height:auto" alt="Email Signature"></div>';
+    const html='<div style="font-family:"Trebuchet MS",sans-serif;font-size:14px">Hello,<br><br>Please see the attached your email signature below.<br><br><img src="cid:signature-image" style="display:block;width:100%;max-width:'+sig.width+'px;height:auto" alt="Email Signature"></div>';
     const raw=buildGmailRaw(to,subject,html,imageDataUrl);
     const res=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',{
       method:'POST',
