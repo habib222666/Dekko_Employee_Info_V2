@@ -95,6 +95,110 @@ html, body {
     box-sizing: border-box;
 }
 
+
+/* CONSISTENT MOBILE RESPONSIVE FIX */
+@media (max-width: 600px) {
+    html, body {
+        width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: hidden !important;
+    }
+
+    .wrap {
+        width: calc(100% + 24px) !important;
+        max-width: calc(100% + 24px) !important;
+        margin: 0 -12px !important;
+        padding: 8px !important;
+    }
+
+    .panel {
+        width: 100% !important;
+        border-radius: 14px !important;
+    }
+
+    .topbar {
+        padding: 18px 16px !important;
+        gap: 8px !important;
+    }
+
+    .topbar h2 {
+        font-size: 21px !important;
+        line-height: 1.25 !important;
+        overflow-wrap: anywhere;
+    }
+
+    .topbar .hint {
+        font-size: 13px !important;
+    }
+
+    .dashboard {
+        min-height: 0 !important;
+    }
+
+    .editor {
+        padding: 12px !important;
+    }
+
+    .employee-lookup {
+        grid-template-columns: minmax(0, 1fr) !important;
+        padding: 12px !important;
+        gap: 10px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .employee-lookup button {
+        width: 100% !important;
+        min-height: 44px !important;
+        font-size: 14px !important;
+    }
+
+    .preview-area {
+        margin-top: 12px !important;
+        padding: 9px !important;
+        min-width: 0 !important;
+    }
+
+    .preview-card {
+        padding: 9px !important;
+        min-width: 0 !important;
+    }
+
+    .preview-head {
+        gap: 8px !important;
+        align-items: flex-start !important;
+    }
+
+    .preview-head h3 {
+        margin-left: 0 !important;
+        font-size: 16px !important;
+    }
+
+    .preview-meta {
+        font-size: 10px !important;
+    }
+
+    .preview {
+        padding: 2px !important;
+        overflow: hidden !important;
+        min-width: 0 !important;
+    }
+
+    .signature-frame {
+        max-width: 100% !important;
+        padding: 7px !important;
+    }
+
+    #signature {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    .actions .download-group,
+    .actions .download-group #download {
+        width: 100% !important;
+    }
+}
+
 </style></head><body><div class="wrap"><div class="panel">
 <div class="topbar"><div><h2>E-mail Signature — Head Office</h2><div class="hint">Enter your Employee ID to view and download your e-mail signature.</div></div></div>
 <div class="dashboard">
