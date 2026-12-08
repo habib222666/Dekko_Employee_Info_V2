@@ -2710,3 +2710,58 @@ html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-month-box .h
         -webkit-text-fill-color: #000000 !important;
     }
 }
+
+/* DARK MODE: ORGANOGRAM ADMIN EDIT FORM READABILITY */
+html[data-theme="dark"] body #organogramPage .organogram-admin-panel {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] body #organogramPage .organogram-admin-panel h3 {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #organogramPage .organogram-form label {
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] body #organogramPage .organogram-form input,
+html[data-theme="dark"] body #organogramPage .organogram-form select {
+    background: #0f172a !important;
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-color: #64748b !important;
+}
+
+html[data-theme="dark"] body #organogramPage .organogram-form input::placeholder {
+    color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="dark"] body #organogramPage .organogram-form select option {
+    background: #0f172a !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #organogramPage #organogramAdminStatus {
+    color: #e2e8f0 !important;
+}
+
+/* DARK MODE: ORGANOGRAM SAVED POSITIONS READABILITY */
+html[data-theme="dark"] body #organogramPage .organogram-admin-row {
+    background: #0f172a !important;
+    border-color: #64748b !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #organogramPage .organogram-admin-row > span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #organogramPage .organogram-admin-row button {
+    color: #ffffff !important;
+}

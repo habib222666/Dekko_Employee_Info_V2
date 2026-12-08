@@ -5138,8 +5138,8 @@ button.department-card.department-color-30 { background-color: #ede9fe !importan
     align-items: flex-start;
     justify-content: flex-start;
     box-sizing: border-box;
-    width: 100%;
-    max-width: 100%;
+    width: 130%;
+    max-width: 130%;
     min-width: 0;
     height: min(72dvh, 760px);
     min-height: 360px;
@@ -6027,8 +6027,8 @@ button.department-card.department-color-30 { background-color: #ede9fe !importan
     #organogramPage #organogramTree {
         grid-area: tree;
         justify-self: center;
-        width: 100%;
-        max-width: 100%;
+        width: 130%;
+        max-width: 130%;
         margin-left: auto;
         margin-right: auto;
     }
@@ -6072,8 +6072,8 @@ button.department-card.department-color-30 { background-color: #ede9fe !importan
         grid-template-areas:
             "toolbar toolbar"
             "selector selector"
-            "status status"
             "zoom zoom"
+            "status status"
             "tree admin" !important;
         align-items: start;
         text-align: left;
@@ -6101,7 +6101,8 @@ button.department-card.department-color-30 { background-color: #ede9fe !importan
     #organogramPage #organogramTree {
         grid-area: tree !important;
         min-width: 0;
-        width: 100%;
+        width: 130% !important;
+        max-width: 130% !important;
         margin: 0;
     }
 
@@ -10091,7 +10092,8 @@ html body #salaryPage > #salaryBackButton {
         grid-template-columns: minmax(0, 1fr) auto !important;
         grid-template-areas:
             "toolbar toolbar"
-            "selector zoom"
+            "selector selector"
+            "zoom zoom"
             "status status"
             "tree admin" !important;
         column-gap: 16px !important;
@@ -10105,7 +10107,7 @@ html body #salaryPage > #salaryBackButton {
 
     #organogramPage #organogramZoomControls {
         grid-area: zoom !important;
-        justify-self: end !important;
+        justify-self: start !important;
     }
 
     #organogramPage #organogramStatus {
@@ -10795,4 +10797,42 @@ button.payslip-month-button.selected {
     -webkit-text-fill-color: #ffffff !important;
     border: 3px solid #facc15 !important;
     font-weight: 900 !important;
+}
+
+/* ORGANOGRAM MOBILE: KEEP ZOOM BELOW SELECTOR */
+@media (max-width: 899px) {
+    #organogramPage .organogram-card {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    #organogramPage .organogram-toolbar {
+        order: 1 !important;
+    }
+
+    #organogramPage .organogram-selector {
+        order: 2 !important;
+    }
+
+    #organogramPage #organogramZoomControls {
+        display: flex !important;
+        order: 3 !important;
+        visibility: visible !important;
+        position: relative !important;
+        width: 100% !important;
+        justify-content: center !important;
+        margin: 0 0 12px !important;
+    }
+
+    #organogramPage #organogramStatus {
+        order: 4 !important;
+    }
+
+    #organogramPage #organogramTree {
+        order: 5 !important;
+    }
+
+    #organogramPage #organogramAdminPanel {
+        order: 6 !important;
+    }
 }

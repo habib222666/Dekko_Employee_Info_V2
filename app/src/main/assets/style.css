@@ -5139,8 +5139,8 @@ button.department-card.department-color-30 { background-color: #ede9fe !importan
     align-items: flex-start;
     justify-content: flex-start;
     box-sizing: border-box;
-    width: 100%;
-    max-width: 100%;
+    width: 130%;
+    max-width: 130%;
     min-width: 0;
     height: min(72dvh, 760px);
     min-height: 360px;
@@ -6073,8 +6073,8 @@ button.department-card.department-color-30 { background-color: #ede9fe !importan
         grid-template-areas:
             "toolbar toolbar"
             "selector selector"
-            "status status"
             "zoom zoom"
+            "status status"
             "tree admin" !important;
         align-items: start;
         text-align: left;
@@ -6086,9 +6086,14 @@ button.department-card.department-color-30 { background-color: #ede9fe !importan
 
     #organogramPage .organogram-selector {
         grid-area: selector !important;
-        justify-self: end;
-        align-items: flex-end;
+        justify-self: start !important;
+        align-items: flex-start !important;
         margin: 0 0 10px !important;
+    }
+
+    #organogramPage #organogramZoomControls {
+        grid-area: zoom !important;
+        justify-self: start !important;
     }
 
     #organogramPage #organogramStatus {
@@ -9602,4 +9607,42 @@ button.payslip-month-button.selected {
     -webkit-text-fill-color: #ffffff !important;
     border: 3px solid #facc15 !important;
     font-weight: 900 !important;
+}
+
+/* ORGANOGRAM MOBILE: KEEP ZOOM BELOW SELECTOR */
+@media (max-width: 899px) {
+    #organogramPage .organogram-card {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    #organogramPage .organogram-toolbar {
+        order: 1 !important;
+    }
+
+    #organogramPage .organogram-selector {
+        order: 2 !important;
+    }
+
+    #organogramPage #organogramZoomControls {
+        display: flex !important;
+        order: 3 !important;
+        visibility: visible !important;
+        position: relative !important;
+        width: 100% !important;
+        justify-content: center !important;
+        margin: 0 0 12px !important;
+    }
+
+    #organogramPage #organogramStatus {
+        order: 4 !important;
+    }
+
+    #organogramPage #organogramTree {
+        order: 5 !important;
+    }
+
+    #organogramPage #organogramAdminPanel {
+        order: 6 !important;
+    }
 }
