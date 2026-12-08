@@ -7612,6 +7612,137 @@ function renderTree() {
         const roots = childrenByParent.get("root") || [];
         roots.forEach(node => tree.appendChild(renderNode(node, 0)));
 
+        function drawDepartmentHeadConnectors() {
+            const svgNS = "http://www.w3.org/2000/svg";
+
+            tree.querySelectorAll(".organogram-children").forEach((group, groupIndex) => {
+                group.querySelector(":scope > .organogram-dept-head-connectors")?.remove();
+
+                const heads = Array.from(group.querySelectorAll(":scope > .organogram-branch"))
+                    .map(branch => ({
+                        branch,
+                        card: branch.querySelector(
+                            ":scope > .organogram-person.organogram-role-department_head"
+                        )
+                    }))
+                    .filter(item => item.card);
+
+                if (heads.length < 2) return;
+
+                const parentCard = group.parentElement?.querySelector(
+                    ":scope > .organogram-person"
+                );
+                if (!parentCard) return;
+
+                const groupRect = group.getBoundingClientRect();
+                const parentRect = parentCard.getBoundingClientRect();
+                const width = Math.max(group.clientWidth, group.scrollWidth, 1);
+                const height = Math.max(group.clientHeight, group.scrollHeight, 1);
+
+                const svg = document.createElementNS(svgNS, "svg");
+                svg.setAttribute("class", "organogram-dept-head-connectors");
+                svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+                svg.setAttribute("width", width);
+                svg.setAttribute("height", height);
+
+                Object.assign(svg.style, {
+                    position: "absolute",
+                    left: "0",
+                    top: "0",
+                    width: `${width}px`,
+                    height: `${height}px`,
+                    overflow: "visible",
+                    pointerEvents: "none",
+                    zIndex: "0"
+                });
+
+                const defs = document.createElementNS(svgNS, "defs");
+                const marker = document.createElementNS(svgNS, "marker");
+                const markerId = `dept-head-parent-arrow-${groupIndex}`;
+
+                marker.setAttribute("id", markerId);
+                marker.setAttribute("markerWidth", "7");
+                marker.setAttribute("markerHeight", "7");
+                marker.setAttribute("refX", "6");
+                marker.setAttribute("refY", "3.5");
+                marker.setAttribute("orient", "auto");
+
+                const arrow = document.createElementNS(svgNS, "path");
+                arrow.setAttribute("d", "M0,0 L7,3.5 L0,7 Z");
+                arrow.setAttribute("fill", "#e6007e");
+                marker.appendChild(arrow);
+                defs.appendChild(marker);
+                svg.appendChild(defs);
+
+                const parentX = parentRect.left - groupRect.left + parentRect.width / 2;
+                const railX = Math.min(
+                    ...heads.map(item => {
+                        const staffGrid = item.branch.querySelector(
+                            ":scope > .organogram-staff .organogram-staff-grid"
+                        );
+                        const left = staffGrid
+                            ? staffGrid.getBoundingClientRect().left
+                            : item.card.getBoundingClientRect().left;
+                        return left - groupRect.left;
+                    })
+                ) - 14;
+
+                const targets = heads.slice(1).map(item => {
+                    const rect = item.card.getBoundingClientRect();
+                    return {
+                        x: rect.left - groupRect.left - 5,
+                        y: rect.top - groupRect.top + rect.height / 2
+                    };
+                });
+
+                if (targets.length) {
+                    const trunk = document.createElementNS(svgNS, "path");
+                    const lowestY = Math.max(...targets.map(target => target.y));
+
+                    trunk.setAttribute(
+                        "d",
+                        `M ${parentX} 0 V 9 H ${railX} V ${lowestY}`
+                    );
+                    trunk.setAttribute("fill", "none");
+                    trunk.setAttribute("stroke", "#e6007e");
+                    trunk.setAttribute("stroke-width", "2");
+                    trunk.setAttribute("stroke-linejoin", "round");
+                    svg.appendChild(trunk);
+
+                    targets.forEach(target => {
+                        const branch = document.createElementNS(svgNS, "path");
+                        branch.setAttribute(
+                            "d",
+                            `M ${railX} ${target.y} H ${target.x}`
+                        );
+                        branch.setAttribute("fill", "none");
+                        branch.setAttribute("stroke", "#e6007e");
+                        branch.setAttribute("stroke-width", "2");
+                        branch.setAttribute("marker-end", `url(#${markerId})`);
+                        svg.appendChild(branch);
+                    });
+                }
+
+                group.style.position = "relative";
+                group.insertBefore(svg, group.firstChild);
+                heads.forEach(item => { item.branch.style.zIndex = "1"; });
+            });
+        }
+
+        tree._drawDepartmentHeadConnectors = drawDepartmentHeadConnectors;
+
+        if (!tree.dataset.deptHeadArrowResizeBound) {
+            tree.dataset.deptHeadArrowResizeBound = "true";
+            window.addEventListener("resize", () => {
+                requestAnimationFrame(() => tree._drawDepartmentHeadConnectors?.());
+            }, { passive: true });
+        }
+
+        requestAnimationFrame(drawDepartmentHeadConnectors);
+        if (document.fonts?.ready) {
+            document.fonts.ready.then(drawDepartmentHeadConnectors);
+        }
+
         if (!roots.length) {
             setStatus("No top-level position found. Check the saved reporting relationships.");
         } else {
