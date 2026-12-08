@@ -9702,11 +9702,18 @@ html body #organogramPage .organogram-card {
 
 @media (max-width: 600px) {
     html body #headOfficeLayoutPage,
-    html body #organogramPage,
     html body #emailSignaturePage {
         width: calc(100% - 50px) !important;
         margin: 12px auto !important;
         padding: 14px !important;
+    }
+
+    html body #organogramPage {
+        width: calc(100% - 10px) !important;
+        max-width: calc(100% - 10px) !important;
+        margin: 6px auto !important;
+        padding: 6px !important;
+        box-sizing: border-box !important;
     }
 }
 
@@ -10834,5 +10841,20 @@ button.payslip-month-button.selected {
 
     #organogramPage #organogramAdminPanel {
         order: 6 !important;
+    }
+}
+
+/* ORGANOGRAM MOBILE: MATCH OTHER PAGE CONTAINERS */
+@media (max-width: 600px) {
+    html body #organogramPage.organogram-page {
+        position: relative !important;
+        inset: auto !important;
+        width: calc(100% - 2px) !important;
+        max-width: calc(100% - 2px) !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        margin: 6px auto !important;
+        overflow: visible !important;
+        box-sizing: border-box !important;
     }
 }
