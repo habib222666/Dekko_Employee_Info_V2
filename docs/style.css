@@ -10025,7 +10025,7 @@ html body #salaryPage > #salaryBackButton {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    max-width: 230px;
+    max-width: 280px;
 }
 @media (max-width: 600px) {
     #dashboardTopActions > #dashboardIdentityBadge {
@@ -10033,7 +10033,7 @@ html body #salaryPage > #salaryBackButton {
         padding: 0 8px !important;
     }
     #dashboardAdminName {
-        max-width: 105px;
+        max-width: 130px;
     }
 }
 
@@ -10765,4 +10765,10 @@ html body #birthdayPage #birthdayMonths button.active:hover {
     background-color: #17365D !important;
     color: #ffffff !important;
     border-color: #17365D !important;
+}
+
+
+/* E-mail Signature: slightly increase main container height */
+html body #emailSignaturePage {
+    padding-bottom: 20px !important;
 }
