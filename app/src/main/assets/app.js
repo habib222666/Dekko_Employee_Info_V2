@@ -1,3 +1,8 @@
+/* ANDROID APP DETECTION */
+if (navigator.userAgent.includes("DekkoEmployeeInfoAndroid")) {
+    document.documentElement.classList.add("dekko-android-app");
+}
+
 const SUPABASE_URL = 'https://' + 'jnkpswbieqoprvvkhxvu' + '.supabase.co';
 const SUPABASE_KEY = "sb_publishable_q0cxNXSQ7iFRmCOqonhWOw_Xnt0FEnP";
 
@@ -5777,8 +5782,14 @@ if (slipEmployee) {
                     }
 
                     pageContent.innerHTML = slipResult.innerHTML;
+                    $("salaryManagement").style.display = "none";
+
+                    const salaryBackButton = $("salaryBackButton");
+                    const salaryPageHeading = $("salaryPageHeading");
+                    if (salaryBackButton) salaryBackButton.style.setProperty("display", "none", "important");
+                    if (salaryPageHeading) salaryPageHeading.style.display = "none";
+
                     page.style.display = "block";
-                    salaryPage.style.display = "none";
                     window.scrollTo(0, 0);
 
                     const printButton = $("printPaySlipButton");
@@ -5802,7 +5813,19 @@ if (slipEmployee) {
                 const page = $("paySlipPage");
                 const salaryPage = $("salaryPage");
                 if (page) page.style.display = "none";
+
+                const slipResult = $("paySlipResult");
+                if (slipResult) slipResult.innerHTML = "";
+
                 if (salaryPage) salaryPage.style.display = "block";
+                const salaryManagement = $("salaryManagement");
+                if (salaryManagement) salaryManagement.style.display = "block";
+
+                const salaryBackButton = $("salaryBackButton");
+                const salaryPageHeading = $("salaryPageHeading");
+                if (salaryBackButton) salaryBackButton.style.removeProperty("display");
+                if (salaryPageHeading) salaryPageHeading.style.removeProperty("display");
+
                 window.scrollTo({ top: 0, behavior: "smooth" });
             });
         }

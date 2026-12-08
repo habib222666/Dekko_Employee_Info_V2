@@ -305,6 +305,109 @@ class MainActivity : AppCompatActivity() {
                                 box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07) !important;
                             }
                         `;
+
+                        // ANDROID ONLY: MATCH SIGNATURE MAIN CONTAINER TO ALL EMPLOYEES
+                        style.textContent += `
+                            html body #emailSignaturePage {
+                                box-sizing: border-box !important;
+                                width: calc(100% - 6px) !important;
+                                max-width: calc(100% - 6px) !important;
+                                margin-left: auto !important;
+                                margin-right: auto !important;
+                                padding-bottom: 20px !important;
+                            }
+                            html body #emailSignatureFrameWrap,
+                            html body #emailSignatureFrame {
+                                width: 100% !important;
+                                max-width: 100% !important;
+                                box-sizing: border-box !important;
+                            }
+                        `;
+
+                        // ANDROID ONLY: WIDEN EMAIL SIGNATURE EDITOR BY 36PX
+                        var signatureFrame = document.getElementById('emailSignatureFrame');
+                        if (signatureFrame) {
+                            signatureFrame.addEventListener('load', function() {
+                                try {
+                                    var frameDoc = signatureFrame.contentDocument;
+                                    if (!frameDoc || !frameDoc.head) return;
+
+                                    var frameStyle = frameDoc.getElementById('dekkoAndroidSignatureWidth');
+                                    if (!frameStyle) {
+                                        frameStyle = frameDoc.createElement('style');
+                                        frameStyle.id = 'dekkoAndroidSignatureWidth';
+                                        frameDoc.head.appendChild(frameStyle);
+                                    }
+
+                                    frameStyle.textContent = `
+                                        html, body {
+                                            width: 100% !important;
+                                            max-width: 100% !important;
+                                            margin: 0 !important;
+                                            padding: 0 !important;
+                                            box-sizing: border-box !important;
+                                        }
+                                        .wrap {
+                                            width: 100% !important;
+                                            max-width: 100% !important;
+                                            margin: 20px auto !important;
+                                            padding: 0 18px !important;
+                                            box-sizing: border-box !important;
+                                        }
+                                    `;
+                                } catch (error) {
+                                    console.warn('Android Signature width adjustment failed:', error);
+                                }
+                            });
+                        }
+                    })();
+                    """.trimIndent(),
+                    null
+                )
+
+                // ANDROID ONLY: HIDE ALL IN-PAGE BACK BUTTONS
+                view?.evaluateJavascript(
+                    """
+                    (function() {
+                        const selector = [
+                            'button[id*="back" i]',
+                            'a[id*="back" i]',
+                            'input[id*="back" i]',
+                            '[role="button"][id*="back" i]',
+                            'button[class*="back" i]',
+                            'a[class*="back" i]',
+                            '[role="button"][class*="back" i]',
+                            '[data-create-employee-back]',
+                            '[aria-label*="back" i]',
+                            '[title*="back" i]'
+                        ].join(',');
+
+                        function hideBackButtons() {
+                            document.querySelectorAll(selector).forEach(function(el) {
+                                el.style.setProperty('display', 'none', 'important');
+                            });
+
+                            document.querySelectorAll('button, [role="button"]').forEach(function(el) {
+                                if (el.innerText && el.innerText.trim().toLowerCase() === 'back') {
+                                    el.style.setProperty('display', 'none', 'important');
+                                }
+                            });
+                        }
+
+                        hideBackButtons();
+
+                        if (!window.__dekkoAndroidBackButtonObserver) {
+                            window.__dekkoAndroidBackButtonObserver = new MutationObserver(hideBackButtons);
+                            window.__dekkoAndroidBackButtonObserver.observe(
+                                document.documentElement,
+                                {
+                                    childList: true,
+                                    subtree: true,
+                                    attributes: true,
+                                    attributeFilter: ['id', 'class', 'aria-label', 'title']
+                                }
+                            );
+                        }
                     })();
                     """.trimIndent(),
                     null

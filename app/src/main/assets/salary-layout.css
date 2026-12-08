@@ -149,7 +149,7 @@
     align-items: center;
     gap: 18px;
     padding-bottom: 22px;
-    border-bottom: 3px solid #174a7e;
+    border-bottom: 1px solid #000000;
 }
 
 .payslip-brand-mark {
@@ -403,7 +403,8 @@
     align-items: center;
     gap: 12px;
     width: min(100%, 780px);
-    margin: 0 auto 14px;
+    margin: 0 auto 6px;
+    padding: 0;
     box-sizing: border-box;
 }
 
@@ -1752,4 +1753,204 @@
 .professional-payslip .payslip-company-text h2,
 .professional-payslip .payslip-company-text p {
     text-align: center !important;
+}
+
+/* HIDE BIRTHDAY PAGE WHEN PRINTING PAYSLIP */
+@media print {
+    html body #birthdayPage {
+        display: none !important;
+    }
+}
+
+
+/* PAYSLIP LIGHT COLORS - SCREEN AND PRINT */
+.professional-payslip {
+    background: #ffffff !important;
+    color: #263449 !important;
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+.professional-payslip table,
+.professional-payslip table tbody,
+.professional-payslip table tr,
+.professional-payslip table td {
+    background-color: #ffffff !important;
+    color: #263449 !important;
+}
+
+.professional-payslip .payslip-table th {
+    background-color: #f1f5f9 !important;
+    color: #334b68 !important;
+}
+
+.professional-payslip .payslip-table td {
+    border-color: #dce4ed !important;
+}
+
+.professional-payslip .payslip-table .payslip-total-row td {
+    background-color: #f5f8fc !important;
+    color: #263449 !important;
+}
+
+.professional-payslip .payslip-section h4 {
+    background-color: #eef4fa !important;
+    color: #263449 !important;
+}
+
+.professional-payslip .payslip-net {
+    background-color: #174a7e !important;
+    color: #ffffff !important;
+}
+
+.professional-payslip .payslip-net span,
+.professional-payslip .payslip-net strong {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.professional-payslip .payslip-words,
+.professional-payslip .payslip-words p {
+    color: #263449 !important;
+}
+
+/* PAYSLIP: BLACK BORDERS AND ROUNDED CORNERS */
+
+.professional-payslip {
+    border: 1px solid #000000 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+
+/* Employee Information, Earning and Deduct tables */
+.professional-payslip .payslip-info-table,
+.professional-payslip .payslip-table {
+    border: 0 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    border-radius: 8px !important;
+    outline: 1px solid #000000 !important;
+    outline-offset: -1px !important;
+    overflow: hidden !important;
+}
+
+.professional-payslip .payslip-info-table th,
+.professional-payslip .payslip-info-table td,
+.professional-payslip .payslip-table th,
+.professional-payslip .payslip-table td {
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+}
+
+/* PAYSLIP TABLE HEADER TEXT: BLACK */
+.professional-payslip .payslip-table th {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* RAISE PAYSLIP HEADER DIVIDER SLIGHTLY */
+.professional-payslip .payslip-company {
+    padding-bottom: 1px !important;
+}
+
+/* PAYSLIP SECTION HEADINGS: CENTER AND BLACK */
+.professional-payslip .payslip-section h4 {
+    text-align: center !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* Other visible Payslip boxes */
+.professional-payslip .payslip-detail,
+.professional-payslip .payslip-section h4,
+.professional-payslip .payslip-net,
+.professional-payslip .payslip-period-row p,
+.professional-payslip .payslip-period-row .payslip-status,
+.professional-payslip .payslip-heading h3,
+.professional-payslip .payslip-words {
+    border: 1px solid #000000 !important;
+    border-radius: 8px !important;
+}
+
+/* PAYSLIP: REGULAR TEXT WITH SELECTED BOLD ITEMS */
+.professional-payslip,
+.professional-payslip * {
+    font-weight: 400 !important;
+}
+
+.professional-payslip .payslip-heading h3,
+.professional-payslip .payslip-period-row p,
+.professional-payslip .payslip-period-row .payslip-status,
+.professional-payslip .payslip-net span,
+.professional-payslip .payslip-net strong,
+.professional-payslip .payslip-words strong {
+    font-weight: 700 !important;
+}
+
+/* LIGHTER BORDER AROUND PAY SLIP HEADING */
+.professional-payslip .payslip-heading h3 {
+    border-color: #b8b8b8 !important;
+}
+
+
+/* FINAL PAYSLIP ONE-PAGE PRINT OVERRIDE */
+@media print {
+    @page { size: A4 portrait; margin: 3mm 5mm !important; }
+
+    html body #paySlipPage {
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    html body #paySlipPage .payslip-page-actions {
+        display: none !important;
+    }
+
+    html body #paySlipPageContent {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    html body #paySlipPage .professional-payslip {
+        zoom: 0.94 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        box-sizing: border-box !important;
+    }
+}
+
+
+
+/* FINAL PAYSLIP BUTTON ORDER AND TOP PRINT GAP FIX */
+#paySlipPage .payslip-page-actions {
+    flex-direction: row-reverse !important;
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0 5mm 3mm !important;
+    }
+
+    html body #paySlipPage,
+    html body #paySlipPageContent {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    html body #paySlipPage .professional-payslip {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
 }

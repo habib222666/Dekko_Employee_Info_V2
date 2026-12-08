@@ -1019,17 +1019,12 @@ View Employee Details &amp; Edit
 
 <div id="salaryPage" style="display:none;">
     <button id="salaryBackButton" type="button">← Back</button>
-    <h1>💰 Salary Management</h1>
+    <h1 id="salaryPageHeading">💰 Salary Management</h1>
 
-    <div class="admin-card">
-        <h2>Salary Access</h2>
-        <p id="salaryStatus" role="status" aria-live="polite">
-            Checking authorized Admin access...
-        </p>
-        <button id="salaryLoginButton" type="button" style="display:none;">
+<p id="salaryStatus" role="status" aria-live="polite" style="display:none;"></p>
+<button id="salaryLoginButton" type="button" style="display:none;">
             Open Admin Login
         </button>
-    </div>
 
     <div id="salaryManagement" style="display:none;">
         <div class="admin-card">
@@ -1185,11 +1180,10 @@ View Employee Details &amp; Edit
                     style="display:none;">Print Pay Slip</button>
             <div id="paySlipResult"></div>
         </div>
-    </div>
+
 
 </div>
-
-<div id="paySlipPage" style="display:none;">
+    <div id="paySlipPage" style="display:none;">
 
     <div class="payslip-page-actions">
         <button id="paySlipPageBackButton" type="button">← Back</button>
@@ -1198,5 +1192,9 @@ View Employee Details &amp; Edit
 
     <div id="paySlipPageContent"></div>
 </div>
+
+</div>
+
+
 </body>
 </html>

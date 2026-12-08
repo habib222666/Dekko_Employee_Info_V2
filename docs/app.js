@@ -2430,46 +2430,7 @@ async function restoreSavedAdminSession() {
                 frameWindow.refreshSignatureAdminAccess();
             }
 
-            // Automatically fit the Signature Editor iframe to its content.
-            if (frameWindow && signatureFrame.src !== "about:blank") {
-                const frameDocument = frameWindow.document;
 
-                const resizeSignatureFrame = () => {
-                    const body = frameDocument.body;
-                    const root = frameDocument.documentElement;
-                    if (!body || !root) return;
-
-                    const height = Math.max(
-                        body.scrollHeight,
-                        body.offsetHeight,
-                        root.scrollHeight,
-                        root.offsetHeight
-                    );
-
-                    signatureFrame.style.setProperty(
-                        "height", height + "px", "important"
-                    );
-                };
-
-                resizeSignatureFrame();
-
-                if (frameWindow.ResizeObserver) {
-                    const observer = new frameWindow.ResizeObserver(
-                        resizeSignatureFrame
-                    );
-                    observer.observe(frameDocument.body);
-                    observer.observe(frameDocument.documentElement);
-                }
-
-                frameWindow.addEventListener("load", resizeSignatureFrame);
-                frameDocument.addEventListener(
-                    "load", resizeSignatureFrame, true
-                );
-
-                if (frameDocument.fonts && frameDocument.fonts.ready) {
-                    frameDocument.fonts.ready.then(resizeSignatureFrame);
-                }
-            }
         } catch (error) {
             console.warn("Signature Editor access refresh failed:", error);
         }
@@ -6459,8 +6420,14 @@ if (slipEmployee) {
                     } else {
                         pageContent.innerHTML = slipResult.innerHTML;
                     }
+                    $("salaryManagement").style.display = "none";
+
+                    const salaryBackButton = $("salaryBackButton");
+                    const salaryPageHeading = $("salaryPageHeading");
+                    if (salaryBackButton) salaryBackButton.style.setProperty("display", "none", "important");
+                    if (salaryPageHeading) salaryPageHeading.style.display = "none";
+
                     page.style.display = "block";
-                    salaryPage.style.display = "none";
                     window.scrollTo(0, 0);
 
                     const printButton = $("printPaySlipButton");
@@ -6484,7 +6451,19 @@ if (slipEmployee) {
                 const page = $("paySlipPage");
                 const salaryPage = $("salaryPage");
                 if (page) page.style.display = "none";
+
+                const slipResult = $("paySlipResult");
+                if (slipResult) slipResult.innerHTML = "";
+
                 if (salaryPage) salaryPage.style.display = "block";
+                const salaryManagement = $("salaryManagement");
+                if (salaryManagement) salaryManagement.style.display = "block";
+
+                const salaryBackButton = $("salaryBackButton");
+                const salaryPageHeading = $("salaryPageHeading");
+                if (salaryBackButton) salaryBackButton.style.removeProperty("display");
+                if (salaryPageHeading) salaryPageHeading.style.removeProperty("display");
+
                 const root = document.documentElement;
                 if (root.__androidPayslipResizeHandler) {
                     window.removeEventListener("resize", root.__androidPayslipResizeHandler);
