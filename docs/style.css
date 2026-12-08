@@ -10772,3 +10772,27 @@ html body #birthdayPage #birthdayMonths button.active:hover {
 html body #emailSignaturePage {
     padding-bottom: 20px !important;
 }
+
+/* DARK MODE: CLEAR SELECTED PAYSLIP MONTH */
+html[data-theme="dark"] body #salaryPage .payslip-month-button.selected {
+    background: #1d4ed8 !important;
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 3px solid #facc15 !important;
+    font-weight: 900 !important;
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25) !important;
+}
+
+/* DARK MODE: FORCE BLUE SELECTED PAYSLIP MONTH */
+html[data-theme="dark"] body #salaryPage #paySlipMonthGrid
+button.payslip-month-button.selected {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background: #1d4ed8 !important;
+    background-color: rgb(29, 78, 216) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 3px solid #facc15 !important;
+    font-weight: 900 !important;
+}

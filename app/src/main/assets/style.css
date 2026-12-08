@@ -9569,3 +9569,37 @@ html body .create-employee-feature-page {
         border-radius: 13px !important;
     }
 }
+
+/* Hide Create New Employee Menu Back button only in Android app */
+html.dekko-android-app #createEmployeeMenuPage > #createEmployeeMenuBackButton {
+    display: none !important;
+}
+
+/* Hide Create Employee feature-page Back buttons in Android only */
+html.dekko-android-app .create-employee-feature-page:not(#employeePabxListPage) > .create-employee-back-button {
+    display: none !important;
+}
+
+/* DARK MODE: CLEAR SELECTED PAYSLIP MONTH */
+html[data-theme="dark"] body #salaryPage .payslip-month-button.selected {
+    background: #1d4ed8 !important;
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 3px solid #facc15 !important;
+    font-weight: 900 !important;
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25) !important;
+}
+
+/* DARK MODE: FORCE BLUE SELECTED PAYSLIP MONTH */
+html[data-theme="dark"] body #salaryPage #paySlipMonthGrid
+button.payslip-month-button.selected {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background: #1d4ed8 !important;
+    background-color: rgb(29, 78, 216) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 3px solid #facc15 !important;
+    font-weight: 900 !important;
+}
