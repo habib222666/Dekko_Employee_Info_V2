@@ -5685,7 +5685,8 @@ if (slipEmployee) {
     <h3>PAY SLIP</h3>
     <div class="payslip-period-row">
         <p>For the Month of ${safe(monthName)}</p>
-        <span class="payslip-status">${safe(record.payment_method || "BANK")}</span>
+        <span class="payslip-status-label">Status:</span>
+<span class="payslip-status">${safe(record.payment_method || "BANK")}</span>
     </div>
 </div>
 <section class="payslip-section payslip-employee-section">
@@ -5830,22 +5831,99 @@ if (slipEmployee) {
             });
         }
 
-        const paySlipPagePrintButton = $("paySlipPagePrintButton");
-        if (paySlipPagePrintButton) {
-            paySlipPagePrintButton.addEventListener("click", function () {
+        const clearDoublePayslip = () => {
+            const page = $("paySlipPage");
+            const content = $("paySlipPageContent");
+            page?.classList.remove("payslip-double-print-mode");
+            content?.querySelector(".payslip-double-print")?.remove();
+            document.getElementById("payslipDoublePageStyle")?.remove();
+        };
 
-                const actions = $("paySlipPage")?.querySelector(".payslip-page-actions");
-                const previousDisplay = actions ? actions.style.display : "";
-                if (actions) actions.style.display = "none";
+        const singlePrintButton = $("paySlipPagePrintSingleButton");
+        if (singlePrintButton) {
+            singlePrintButton.addEventListener("click", function () {
+                clearDoublePayslip();
 
-                const restoreActions = function () {
-                    if (actions) actions.style.display = previousDisplay;
-                };
-                window.addEventListener("afterprint", restoreActions, { once: true });
+                if (document.documentElement.classList.contains("dekko-android-app")) {
+                    if (window.AndroidPaySlipPdf &&
+                        typeof window.AndroidPaySlipPdf.downloadPaySlipPdf === "function") {
+                        window.AndroidPaySlipPdf.downloadPaySlipPdf();
+                    } else {
+                        alert("Android PDF printing is unavailable. Please reopen the app and try again.");
+                    }
+                    return;
+                }
                 window.print();
             });
         }
 
+        const doublePrintButton = $("paySlipPagePrintDoubleButton");
+        if (doublePrintButton) {
+            doublePrintButton.addEventListener("click", function () {
+                clearDoublePayslip();
+
+                const page = $("paySlipPage");
+                const content = $("paySlipPageContent");
+                const original = content?.querySelector(".professional-payslip");
+
+                if (!page || !content || !original) {
+                    alert("Pay Slip is not ready for printing.");
+                    return;
+                }
+
+                const printArea = document.createElement("div");
+                printArea.className = "payslip-double-print";
+
+                ["ADMIN COPY", "EMPLOYEE COPY"].forEach(label => {
+                    const copy = document.createElement("div");
+                    copy.className = "payslip-double-copy";
+
+                    const payslipClone = original.cloneNode(true);
+                    const payslipHeading = payslipClone.querySelector(".payslip-heading");
+                    const heading = document.createElement("div");
+
+                    heading.className = "payslip-copy-label";
+                    heading.textContent = label;
+
+                    if (payslipHeading) {
+                        const periodRow = payslipHeading.querySelector(".payslip-period-row");
+                        if (periodRow) {
+                            payslipHeading.insertBefore(heading, periodRow);
+                        } else {
+                            payslipHeading.appendChild(heading);
+                        }
+                    }
+
+                    copy.appendChild(payslipClone);
+                    printArea.appendChild(copy);
+                });
+
+                const pageStyle = document.createElement("style");
+                pageStyle.id = "payslipDoublePageStyle";
+                pageStyle.textContent = "@page { size: A4 landscape; margin: 8mm; }";
+                document.head.appendChild(pageStyle);
+
+                content.appendChild(printArea);
+                page.classList.add("payslip-double-print-mode");
+
+                if (document.documentElement.classList.contains("dekko-android-app")) {
+                    if (window.AndroidPaySlipPdf &&
+                        typeof window.AndroidPaySlipPdf.downloadPaySlipPdfLandscape === "function") {
+                        window.AndroidPaySlipPdf.downloadPaySlipPdfLandscape();
+                    } else {
+                        alert("Android Landscape PDF printing is unavailable. Please rebuild the app.");
+                    }
+                    return;
+                }
+
+                const cleanup = () => {
+                    clearDoublePayslip();
+                    window.removeEventListener("afterprint", cleanup);
+                };
+                window.addEventListener("afterprint", cleanup);
+                window.print();
+            });
+        }
     });
 })();
 

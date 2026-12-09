@@ -2765,3 +2765,52 @@ html[data-theme="dark"] body #organogramPage .organogram-admin-row > span {
 html[data-theme="dark"] body #organogramPage .organogram-admin-row button {
     color: #ffffff !important;
 }
+
+/* FINAL FIX: CREATE EMPLOYEE FEATURE PAGE BACK BUTTONS */
+html body #addHeadOfficeEmployeePage:not(#employeePabxListPage) > .create-employee-back-button,
+html body #addFactoryEmployeePage:not(#employeePabxListPage) > .create-employee-back-button,
+html body #employeePhotoUploadPage:not(#employeePabxListPage) > .create-employee-back-button,
+html body #editExistingEmployeePage:not(#employeePabxListPage) > .create-employee-back-button {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: inline-flex !important;
+    float: none !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    margin: 0 0 16px 0 !important;
+    padding: 0 16px !important;
+    transform: none !important;
+    background: #17365D !important;
+    background-color: #17365D !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 9px !important;
+    font: 700 13px Arial, sans-serif !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 7px rgba(15, 23, 42, .16) !important;
+    box-sizing: border-box !important;
+    z-index: 1 !important;
+}
+
+html body #addHeadOfficeEmployeePage > h1,
+html body #addFactoryEmployeePage > h1,
+html body #employeePhotoUploadPage > h1,
+html body #editExistingEmployeePage > h1 {
+    position: static !important;
+    display: block !important;
+    float: none !important;
+    clear: both !important;
+    width: 100% !important;
+    margin: 0 0 22px 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}

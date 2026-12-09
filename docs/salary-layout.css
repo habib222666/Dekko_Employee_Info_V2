@@ -2023,3 +2023,737 @@ html.dekko-android-app .professional-payslip .payslip-company-text p {
         padding-top: 0 !important;
     }
 }
+
+
+/* DOUBLE PAYSLIP PRINT */
+@media print {
+    #paySlipPage.payslip-double-print-mode #paySlipPageContent > :not(.payslip-double-print) {
+        display: none !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-print {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        width: 100% !important;
+        align-items: start !important;
+        gap: 0 !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy {
+        min-width: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 0 5mm !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy:first-child {
+        border-right: 1px dotted #555 !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-copy-label {
+        text-align: center !important;
+        font-size: 10px !important;
+        font-weight: bold !important;
+        margin-bottom: 4mm !important;
+        color: #000 !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 4mm !important;
+        box-sizing: border-box !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        font-size: 7px !important;
+        line-height: 1.2 !important;
+        color: #000 !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip * {
+        box-sizing: border-box !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip h3 {
+        font-size: 14px !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip h4 {
+        font-size: 9px !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip table {
+        width: 100% !important;
+        font-size: 6.5px !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip th,
+    #paySlipPage.payslip-double-print-mode .professional-payslip td {
+        padding: 2px !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .android-payslip-scale-frame {
+        display: none !important;
+    }
+}
+
+/* DOUBLE PRINT - FIT BOTH COPIES ON ONE LANDSCAPE PAGE */
+@media print {
+    #paySlipPage.payslip-double-print-mode .payslip-double-print {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        width: 100% !important;
+        overflow: hidden !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy {
+        width: 100% !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip {
+        width: 780px !important;
+        max-width: 780px !important;
+        zoom: 0.65 !important;
+        margin: 0 !important;
+    }
+}
+
+
+/* FINAL FIX: DOUBLE PAYSLIP - SINGLE LANDSCAPE PAGE */
+@media print {
+    #paySlipPage.payslip-double-print-mode {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        page-break-before: auto !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode #paySlipPageContent {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-print {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy {
+        display: block !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 0 3mm !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy:first-child {
+        border-right: 1px dotted #555 !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-copy-label {
+        text-align: center !important;
+        font-size: 9px !important;
+        font-weight: bold !important;
+        margin: 0 0 2mm !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        padding: 2.5mm !important;
+        zoom: 1 !important;
+        transform: none !important;
+        overflow: visible !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        font-size: 6.5px !important;
+        line-height: 1.15 !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip * {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        font-size: 6px !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip th,
+    #paySlipPage.payslip-double-print-mode .professional-payslip td {
+        padding: 1.5px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .android-payslip-scale-frame {
+        display: none !important;
+    }
+}
+
+
+/* DOUBLE PRINT: START AT PAGE ONE AND REDUCE SCALE */
+@media print {
+    #paySlipPage.payslip-double-print-mode {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        break-before: auto !important;
+        page-break-before: auto !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode #paySlipPageContent {
+        position: relative !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-print {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        align-items: start !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 0 2mm !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip {
+        width: 780px !important;
+        max-width: 780px !important;
+        zoom: 0.55 !important;
+        margin: 0 !important;
+        padding: 3mm !important;
+        box-sizing: border-box !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+}
+
+
+/* DOUBLE PRINT COPY LABEL BOX */
+@media print {
+    #paySlipPage.payslip-double-print-mode .payslip-copy-label {
+        display: block !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        text-align: right !important;
+        font-size: 9px !important;
+        font-weight: bold !important;
+        border: 1px solid #333 !important;
+        padding: 2px 5px !important;
+        margin: 0 0 2mm !important;
+    }
+}
+
+
+/* DOUBLE PRINT: COPY BOX ABOVE BANK/CASH */
+@media print {
+    #paySlipPage.payslip-double-print-mode .professional-payslip {
+        zoom: 0.60 !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-heading {
+        display: block !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-copy-label {
+        display: table !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 45% !important;
+        margin: 0 0 2px auto !important;
+        padding: 1px 5px !important;
+        border: 1px solid #333 !important;
+        border-radius: 2px !important;
+        text-align: right !important;
+        font-size: 7px !important;
+        line-height: 1.1 !important;
+        font-weight: bold !important;
+        color: #000 !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* DOUBLE PRINT: MATCH COPY LABELS TO BANK/CASH AND EXTEND CUT LINE */
+@media print {
+    #paySlipPage.payslip-double-print-mode .professional-payslip {
+        zoom: 0.62 !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-copy-label {
+        display: table !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 45% !important;
+        margin: 0 0 2px auto !important;
+        padding: 3px 11px !important;
+        border: 1px solid #333 !important;
+        border-radius: 3px !important;
+        text-align: center !important;
+        font-size: 11px !important;
+        line-height: normal !important;
+        font-weight: 700 !important;
+        color: #000 !important;
+        box-sizing: border-box !important;
+        white-space: nowrap !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-print {
+        align-items: stretch !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy {
+        align-self: stretch !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy:first-child {
+        border-right: 1px dotted #555 !important;
+    }
+}
+
+/* DOUBLE PRINT FINAL ALIGNMENT */
+@media print {
+    #paySlipPage.payslip-double-print-mode .payslip-double-print {
+        position: relative !important;
+        align-items: stretch !important;
+    }
+
+    /* Full A4 landscape height cutting line */
+    #paySlipPage.payslip-double-print-mode .payslip-double-print::after {
+        content: "" !important;
+        position: absolute !important;
+        top: -8mm !important;
+        left: 50% !important;
+        height: 210mm !important;
+        border-left: 1px dotted #555 !important;
+        transform: translateX(-50%) !important;
+        pointer-events: none !important;
+        z-index: 10 !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy:first-child {
+        border-right: none !important;
+    }
+
+    /* Slightly stronger payslip border */
+    #paySlipPage.payslip-double-print-mode .professional-payslip {
+        border: 1.5px solid #222 !important;
+    }
+
+    /* Rounded copy labels, matching BANK/CASH height */
+    #paySlipPage.payslip-double-print-mode .payslip-copy-label {
+        display: table !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 45% !important;
+        margin: -2px 0 1px auto !important;
+        padding: 3px 11px !important;
+        border: 1px solid #333 !important;
+        border-radius: 20px !important;
+        text-align: center !important;
+        font-size: 11px !important;
+        line-height: normal !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* DOUBLE PRINT: ONE-PAGE POSITION AND ROUNDED BORDERS */
+@media print {
+    #paySlipPage.payslip-double-print-mode {
+        top: -3mm !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-print {
+        position: relative !important;
+        left: 4mm !important;
+        transform: none !important;
+    }
+
+    /* Keep cutting line inside the printable A4 landscape area */
+    #paySlipPage.payslip-double-print-mode .payslip-double-print::after {
+        top: 0 !important;
+        height: 194mm !important;
+        left: 50% !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip {
+        border: 1.5px solid #222 !important;
+        border-radius: 7px !important;
+        overflow: hidden !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy {
+        border-radius: 7px !important;
+    }
+}
+
+/* DOUBLE PRINT: INDIVIDUAL COPY POSITIONING */
+@media print {
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy {
+        overflow: visible !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy:first-child .professional-payslip {
+        transform: translate(2mm, 3mm) !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy:last-child .professional-payslip {
+        transform: translate(5mm, 3mm) !important;
+    }
+
+    /* Extend cutting line upward; keep its bottom endpoint unchanged */
+    #paySlipPage.payslip-double-print-mode .payslip-double-print::after {
+        top: -5mm !important;
+        height: 199mm !important;
+    }
+}
+
+/* DOUBLE PRINT: FINE POSITION ADJUSTMENT */
+@media print {
+    #paySlipPage.payslip-double-print-mode .payslip-double-print::after {
+        left: 49.5% !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy:first-child .professional-payslip {
+        transform: translate(2mm, 5mm) !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy:last-child .professional-payslip {
+        transform: translate(7mm, 5mm) !important;
+    }
+}
+
+/* DOUBLE PRINT: FINAL POSITION AND LABEL SHAPE */
+@media print {
+    #paySlipPage.payslip-double-print-mode .payslip-double-print::after {
+        left: calc(49.5% - 2mm) !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy:first-child .professional-payslip {
+        transform: translate(2mm, 10mm) !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy:last-child .professional-payslip {
+        transform: translate(7mm, 10mm) !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-copy-label {
+        border-radius: 7px !important;
+        transform: translateY(-2px) !important;
+    }
+}
+
+/* DOUBLE PRINT: CUT LINE, COPY POSITION AND TABLE SPACING */
+@media print {
+    #paySlipPage.payslip-double-print-mode .payslip-double-print::after {
+        left: calc(49.5% - 2mm - 2px) !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy:first-child .professional-payslip {
+        transform: translate(2mm, 16mm) !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy:last-child .professional-payslip {
+        transform: translate(7mm, 16mm) !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip th,
+    #paySlipPage.payslip-double-print-mode .professional-payslip td {
+        padding: 3px 4px !important;
+        line-height: 1.3 !important;
+        vertical-align: middle !important;
+    }
+}
+
+/* DOUBLE PRINT: FINAL SPACING ADJUSTMENT */
+@media print {
+    #paySlipPage.payslip-double-print-mode .payslip-double-print::after {
+        top: -13mm !important;
+        height: 207mm !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy:first-child .professional-payslip {
+        transform: translate(2mm, 19mm) !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy:last-child .professional-payslip {
+        transform: translate(7mm, 19mm) !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip th,
+    #paySlipPage.payslip-double-print-mode .professional-payslip td {
+        padding: 5px 6px !important;
+    }
+}
+
+
+/* PAYSLIP: BOLD HEADINGS AND NET PAY IN WORDS */
+.professional-payslip .payslip-words p {
+    font-weight: 700 !important;
+    margin-left: 3px !important;
+}
+
+.professional-payslip .payslip-words p strong {
+    font-weight: 700 !important;
+}
+
+.professional-payslip .payslip-section h4 {
+    font-weight: 700 !important;
+}
+
+.professional-payslip .payslip-table thead th {
+    font-weight: 700 !important;
+}
+
+
+/* DOUBLE PRINT: INCREASE BOTH COPY WIDTH AND HEIGHT */
+@media print {
+    #paySlipPage.payslip-double-print-mode .professional-payslip {
+        zoom: 0.66 !important;
+        border-width: 1px !important;
+    }
+}
+
+
+/* PAYSLIP PRINT BUTTONS: MATCH BACK BUTTON COLOR */
+#paySlipPagePrintSingleButton,
+#paySlipPagePrintDoubleButton {
+    background: #64748b !important;
+}
+
+
+/* PAYSLIP PRINT BUTTONS: DEEP BLUE */
+#paySlipPagePrintSingleButton,
+#paySlipPagePrintDoubleButton {
+    background: #1e40af !important;
+}
+
+/* DOUBLE PRINT: RESTORE PREVIOUS SIZE */
+@media print {
+    #paySlipPage.payslip-double-print-mode .professional-payslip {
+        zoom: 0.62 !important;
+        border: 3px solid #222 !important;
+    }
+}
+
+
+/* DOUBLE PRINT: INCREASE BORDER TO 6PX */
+@media print {
+    #paySlipPage.payslip-double-print-mode .professional-payslip {
+        zoom: 0.62 !important;
+        border: 3px solid #222 !important;
+    }
+}
+
+
+/* PAYSLIP REQUESTED STYLE UPDATES */
+.professional-payslip .payslip-heading h3 {
+    background: #000 !important;
+    color: #fff !important;
+    padding: 7px 18px;
+    display: inline-block;
+}
+
+.professional-payslip .payslip-section h4,
+.professional-payslip .payslip-words h4,
+.professional-payslip .payslip-table th {
+    font-size: 13px !important;
+}
+
+.professional-payslip .payslip-status-label {
+    margin-right: 4px;
+}
+
+
+/* PAYSLIP TOTALS AND NET PAY BACKGROUND UPDATE */
+.professional-payslip .payslip-table .payslip-total-row td {
+    font-weight: 700 !important;
+}
+
+.professional-payslip .payslip-net {
+    background: #eef4fa !important;
+    color: #000000 !important;
+}
+
+.professional-payslip .payslip-net * {
+    color: #000000 !important;
+}
+
+.professional-payslip .payslip-words p {
+    background: #eef4fa !important;
+    color: #000000 !important;
+    padding: 8px 10px !important;
+    border-radius: 6px !important;
+}
+
+
+/* FINAL PAYSLIP STATUS AND NET PAY WORDS DESIGN */
+.professional-payslip .payslip-status-label {
+    color: #000000 !important;
+    font-weight: 700 !important;
+    margin-right: 6px !important;
+}
+
+.professional-payslip .payslip-net,
+.professional-payslip .payslip-net span,
+.professional-payslip .payslip-net strong {
+    color: #000000 !important;
+}
+
+.professional-payslip .payslip-words {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 9px 16px !important;
+    border: 1px solid #000000 !important;
+    border-radius: 8px !important;
+    background: #eef4fa !important;
+    margin-top: 16px !important;
+}
+
+.professional-payslip .payslip-words p {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
+    white-space: normal !important;
+}
+
+
+/* FINAL NET PAY COLOR AND PAYSLIP SPACING */
+.professional-payslip .payslip-net,
+.professional-payslip .payslip-net span,
+.professional-payslip .payslip-net strong {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+.professional-payslip .payslip-employee-section {
+    margin-top: 30px !important;
+}
+
+.professional-payslip .payslip-components-grid {
+    margin-top: 24px !important;
+}
+
+
+/* KEEP STATUS LABEL CLOSE TO BANK/CASH PILL */
+.professional-payslip .payslip-period-row {
+    justify-content: flex-start !important;
+    gap: 4px !important;
+}
+
+.professional-payslip .payslip-period-row p {
+    margin-right: auto !important;
+}
+
+.professional-payslip .payslip-period-row .payslip-status-label {
+    margin-right: 2px !important;
+}
+
+.professional-payslip .payslip-period-row .payslip-status {
+    margin: 0 !important;
+}
+
+
+/* PAYSLIP: THIN 0.5PX BORDERS */
+.professional-payslip,
+.professional-payslip .payslip-detail,
+.professional-payslip .payslip-heading h3,
+.professional-payslip .payslip-section h4,
+.professional-payslip .payslip-net,
+.professional-payslip .payslip-words,
+.professional-payslip .payslip-period-row p,
+.professional-payslip .payslip-period-row .payslip-status,
+.professional-payslip .payslip-table,
+.professional-payslip .payslip-table th,
+.professional-payslip .payslip-table td {
+    border-width: 0.5px !important;
+}
+
+/* DOUBLE PRINT: IMPROVE STATUS TEXT SIZE */
+@media print {
+    #paySlipPage.payslip-double-print-mode .professional-payslip {
+        border-width: 0.5px !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-status-label {
+        font-size: 14px !important;
+        line-height: 1.3 !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-period-row .payslip-status {
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+    }
+}
+
+/* SINGLE PAYSLIP PRINT: MOVE UP BY 10MM */
+@media print {
+    #paySlipPage:not(.payslip-double-print-mode) .professional-payslip {
+        transform: translateY(-10mm) !important;
+    }
+}

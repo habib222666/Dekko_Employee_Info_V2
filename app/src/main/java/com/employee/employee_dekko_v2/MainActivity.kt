@@ -37,6 +37,19 @@ class MainActivity : AppCompatActivity() {
                 )
             }
         }
+
+        @JavascriptInterface
+        fun downloadPaySlipPdfLandscape() {
+            activity.runOnUiThread {
+                val printManager =
+                    activity.getSystemService(Context.PRINT_SERVICE) as PrintManager
+                val adapter = webView.createPrintDocumentAdapter("Pay Slip - Double")
+                val attributes = PrintAttributes.Builder()
+                    .setMediaSize(PrintAttributes.MediaSize.ISO_A4.asLandscape())
+                    .build()
+                printManager.print("Pay Slip - Double", adapter, attributes)
+            }
+        }
     }
 
 

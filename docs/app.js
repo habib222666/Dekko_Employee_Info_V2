@@ -6284,7 +6284,8 @@ if (slipEmployee) {
     <h3>PAY SLIP</h3>
     <div class="payslip-period-row">
         <p>For the Month of ${safe(monthName)}</p>
-        <span class="payslip-status">${safe(record.payment_method || "BANK")}</span>
+        <span class="payslip-status-label">Status:</span>
+<span class="payslip-status">${safe(record.payment_method || "BANK")}</span>
     </div>
 </div>
 <section class="payslip-section payslip-employee-section">
@@ -6482,9 +6483,19 @@ if (slipEmployee) {
             });
         }
 
-        const paySlipPagePrintButton = $("paySlipPagePrintButton");
-        if (paySlipPagePrintButton) {
-            paySlipPagePrintButton.addEventListener("click", function () {
+        const clearDoublePayslip = () => {
+            const page = $("paySlipPage");
+            const content = $("paySlipPageContent");
+            page?.classList.remove("payslip-double-print-mode");
+            content?.querySelector(".payslip-double-print")?.remove();
+            document.getElementById("payslipDoublePageStyle")?.remove();
+        };
+
+        const singlePrintButton = $("paySlipPagePrintSingleButton");
+        if (singlePrintButton) {
+            singlePrintButton.addEventListener("click", function () {
+                clearDoublePayslip();
+
                 if (document.documentElement.classList.contains("dekko-android-app")) {
                     if (window.AndroidPaySlipPdf &&
                         typeof window.AndroidPaySlipPdf.downloadPaySlipPdf === "function") {
@@ -6498,6 +6509,73 @@ if (slipEmployee) {
             });
         }
 
+        const doublePrintButton = $("paySlipPagePrintDoubleButton");
+        if (doublePrintButton) {
+            doublePrintButton.addEventListener("click", function () {
+                clearDoublePayslip();
+
+                const page = $("paySlipPage");
+                const content = $("paySlipPageContent");
+                const original = content?.querySelector(".professional-payslip");
+
+                if (!page || !content || !original) {
+                    alert("Pay Slip is not ready for printing.");
+                    return;
+                }
+
+                const printArea = document.createElement("div");
+                printArea.className = "payslip-double-print";
+
+                ["ADMIN COPY", "EMPLOYEE COPY"].forEach(label => {
+                    const copy = document.createElement("div");
+                    copy.className = "payslip-double-copy";
+
+                    const payslipClone = original.cloneNode(true);
+                    const payslipHeading = payslipClone.querySelector(".payslip-heading");
+                    const heading = document.createElement("div");
+
+                    heading.className = "payslip-copy-label";
+                    heading.textContent = label;
+
+                    if (payslipHeading) {
+                        const periodRow = payslipHeading.querySelector(".payslip-period-row");
+                        if (periodRow) {
+                            payslipHeading.insertBefore(heading, periodRow);
+                        } else {
+                            payslipHeading.appendChild(heading);
+                        }
+                    }
+
+                    copy.appendChild(payslipClone);
+                    printArea.appendChild(copy);
+                });
+
+                const pageStyle = document.createElement("style");
+                pageStyle.id = "payslipDoublePageStyle";
+                pageStyle.textContent = "@page { size: A4 landscape; margin: 8mm; }";
+                document.head.appendChild(pageStyle);
+
+                content.appendChild(printArea);
+                page.classList.add("payslip-double-print-mode");
+
+                if (document.documentElement.classList.contains("dekko-android-app")) {
+                    if (window.AndroidPaySlipPdf &&
+                        typeof window.AndroidPaySlipPdf.downloadPaySlipPdfLandscape === "function") {
+                        window.AndroidPaySlipPdf.downloadPaySlipPdfLandscape();
+                    } else {
+                        alert("Android Landscape PDF printing is unavailable. Please rebuild the app.");
+                    }
+                    return;
+                }
+
+                const cleanup = () => {
+                    clearDoublePayslip();
+                    window.removeEventListener("afterprint", cleanup);
+                };
+                window.addEventListener("afterprint", cleanup);
+                window.print();
+            });
+        }
     });
 })();
 
@@ -7661,14 +7739,14 @@ function renderTree() {
                 const markerId = `dept-head-parent-arrow-${groupIndex}`;
 
                 marker.setAttribute("id", markerId);
-                marker.setAttribute("markerWidth", "7");
-                marker.setAttribute("markerHeight", "7");
-                marker.setAttribute("refX", "6");
-                marker.setAttribute("refY", "3.5");
+                marker.setAttribute("markerWidth", "5");
+                marker.setAttribute("markerHeight", "5");
+                marker.setAttribute("refX", "5");
+                marker.setAttribute("refY", "2.5");
                 marker.setAttribute("orient", "auto");
 
                 const arrow = document.createElementNS(svgNS, "path");
-                arrow.setAttribute("d", "M0,0 L7,3.5 L0,7 Z");
+                arrow.setAttribute("d", "M0,0 L5,2.5 L0,5 Z");
                 arrow.setAttribute("fill", "#e6007e");
                 marker.appendChild(arrow);
                 defs.appendChild(marker);
@@ -7685,7 +7763,7 @@ function renderTree() {
                             : item.card.getBoundingClientRect().left;
                         return left - groupRect.left;
                     })
-                ) - 14;
+                ) - 24;
 
                 const targets = heads.slice(1).map(item => {
                     const rect = item.card.getBoundingClientRect();
@@ -7705,7 +7783,7 @@ function renderTree() {
                     );
                     trunk.setAttribute("fill", "none");
                     trunk.setAttribute("stroke", "#e6007e");
-                    trunk.setAttribute("stroke-width", "2");
+                    trunk.setAttribute("stroke-width", "1");
                     trunk.setAttribute("stroke-linejoin", "round");
                     svg.appendChild(trunk);
 
@@ -7717,7 +7795,7 @@ function renderTree() {
                         );
                         branch.setAttribute("fill", "none");
                         branch.setAttribute("stroke", "#e6007e");
-                        branch.setAttribute("stroke-width", "2");
+                        branch.setAttribute("stroke-width", "1");
                         branch.setAttribute("marker-end", `url(#${markerId})`);
                         svg.appendChild(branch);
                     });
@@ -8178,11 +8256,11 @@ function renderTree() {
     }
 
     $("organogramZoomIn").addEventListener("click", function () {
-        setOrganogramZoom((parseFloat(tree.style.zoom) || 1) + 0.1);
+        setOrganogramZoom((parseFloat(tree.style.zoom) || 1) + 0.05);
     });
 
     $("organogramZoomOut").addEventListener("click", function () {
-        setOrganogramZoom((parseFloat(tree.style.zoom) || 1) - 0.1);
+        setOrganogramZoom((parseFloat(tree.style.zoom) || 1) - 0.05);
     });
 
     $("organogramZoomReset").addEventListener("click", function () {

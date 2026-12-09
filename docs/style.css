@@ -4705,7 +4705,7 @@ button.department-card.department-color-30 { background-color: #ede9fe !importan
     gap: 16px;
     flex-wrap: wrap;
     text-align: left;
-    margin-bottom: 24px;
+    margin-bottom: 6px;
 }
 .organogram-toolbar h2 {
     margin: 0 0 8px;
@@ -7890,7 +7890,8 @@ html body button#adminButton {
 #organogramPage #organogramTree {
     touch-action: pan-x pan-y;
     overflow: auto !important;
-    max-height: 75vh;
+    overflow-y: auto !important;
+    max-height: 90vh;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
 }
@@ -11355,4 +11356,222 @@ html body #organogramPage.organogram-page {
 #organogramPage #organogramTree .organogram-children > .organogram-branch:has(> .organogram-person.organogram-role-department_head) ~ .organogram-branch:has(> .organogram-person.organogram-role-department_head)::after {
     content: none !important;
     display: none !important;
+}
+
+
+/* ORGANOGRAM: UNIFIED 1PX CONNECTORS AND 5PX ARROWHEADS */
+
+#organogramPage #organogramTree .organogram-branch > .organogram-children::before {
+    border-top-width: 1px !important;
+}
+
+#organogramPage #organogramTree .organogram-branch > .organogram-children::after,
+#organogramPage #organogramTree .organogram-children > .organogram-branch::before,
+#organogramPage #organogramTree .organogram-branch:has(> .organogram-staff) > .organogram-staff::before {
+    border-left-width: 1px !important;
+}
+
+#organogramPage #organogramTree .organogram-children > .organogram-branch::after,
+#organogramPage #organogramTree .organogram-branch:has(> .organogram-staff) > .organogram-staff::after {
+    left: calc(50% - 2.5px) !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 2.5px solid transparent !important;
+    border-right: 2.5px solid transparent !important;
+    border-top: 5px solid #e6007e !important;
+}
+
+
+/* ORGANOGRAM: CENTER 1PX STEMS WITH 5PX ARROWHEADS */
+
+#organogramPage #organogramTree .organogram-branch > .organogram-children::after,
+#organogramPage #organogramTree .organogram-children > .organogram-branch::before,
+#organogramPage #organogramTree .organogram-branch:has(> .organogram-staff) > .organogram-staff::before {
+    left: calc(50% - 0.5px) !important;
+}
+
+#organogramPage #organogramTree .organogram-children > .organogram-branch::after,
+#organogramPage #organogramTree .organogram-branch:has(> .organogram-staff) > .organogram-staff::after {
+    left: calc(50% - 2.5px) !important;
+}
+
+
+/* ORGANOGRAM: REDUCE SPACE ABOVE ORGANIZATION STRUCTURE */
+#organogramPage .organogram-card {
+    padding-top: 10px !important;
+}
+
+/* ORGANOGRAM: MORE VERTICAL VIEWPORT AT 100% ZOOM */
+@media (min-width: 601px) {
+    #organogramPage #organogramTree.organogram-tree {
+        height: 90dvh !important;
+        max-height: 90dvh !important;
+        overflow-y: auto !important;
+    }
+}
+
+/* FIX: Add New Employee Head Office Back Button and Heading overlap */
+html body #addHeadOfficeEmployeePage > .create-employee-back-button {
+    position: static !important;
+    display: block !important;
+    float: none !important;
+    width: fit-content !important;
+    margin: 0 0 16px 0 !important;
+    clear: both !important;
+}
+
+html body #addHeadOfficeEmployeePage > h1 {
+    position: static !important;
+    display: block !important;
+    float: none !important;
+    width: 100% !important;
+    clear: both !important;
+    margin: 0 0 18px 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Add New Employee Head Office Back Button - Standard Design */
+html body #addHeadOfficeEmployeePage > .create-employee-back-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 10px 16px !important;
+    margin: 0 0 16px 0 !important;
+    background: #374151 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: normal !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+}
+
+/* CREATE NEW EMPLOYEE - WHITE CARD CONTAINER */
+html body #createEmployeeMenuPage {
+    width: calc(100% - 30px) !important;
+    max-width: 600px !important;
+    margin: 20px auto !important;
+    padding: 24px !important;
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08) !important;
+    box-sizing: border-box !important;
+}
+
+html body #createEmployeeMenuPage #createEmployeeMenu {
+    margin-top: 20px !important;
+}
+
+html[data-theme="dark"] body #createEmployeeMenuPage {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25) !important;
+}
+
+@media (max-width: 600px) {
+    html body #createEmployeeMenuPage {
+        width: calc(100% - 24px) !important;
+        margin: 12px auto !important;
+        padding: 18px !important;
+    }
+}
+
+/* Create New Employee Menu - Standard Back Button Design */
+html body #createEmployeeMenuPage > #createEmployeeMenuBackButton {
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 10px 16px !important;
+    margin: 0 0 16px 0 !important;
+    background: #374151 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: normal !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+}
+
+/* Create New Employee Back Button - Deep Blue */
+html body #createEmployeeMenuPage > #createEmployeeMenuBackButton {
+    background: #17365D !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 9px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 10px 16px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 7px rgba(15, 23, 42, .16) !important;
+}
+
+/* FINAL FIX: ALL FOUR CREATE EMPLOYEE PAGES */
+html body #addHeadOfficeEmployeePage > .create-employee-back-button,
+html body #addFactoryEmployeePage > .create-employee-back-button,
+html body #employeePhotoUploadPage > .create-employee-back-button,
+html body #editExistingEmployeePage > .create-employee-back-button {
+    position: static !important;
+    display: inline-flex !important;
+    float: none !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    margin: 0 0 16px 0 !important;
+    padding: 10px 16px !important;
+    background: #17365D !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 9px !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: normal !important;
+    box-shadow: 0 2px 7px rgba(15, 23, 42, .16) !important;
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+    clear: both !important;
+}
+
+html body #addHeadOfficeEmployeePage > h1,
+html body #addFactoryEmployeePage > h1,
+html body #employeePhotoUploadPage > h1,
+html body #editExistingEmployeePage > h1 {
+    position: static !important;
+    display: block !important;
+    float: none !important;
+    clear: both !important;
+    width: 100% !important;
+    margin: 0 0 22px 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* ORGANOGRAM: RESTORE EMPLOYEE GRID TO NORMAL DOCUMENT FLOW */
+#organogramPage #organogramTree .organogram-staff-grid {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    border-top: 0 !important;
 }

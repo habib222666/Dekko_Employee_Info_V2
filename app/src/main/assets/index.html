@@ -845,6 +845,37 @@ View Employee Details &amp; Edit
 
     <div id="salaryManagement" style="display:none;">
         <div class="admin-card">
+            <h2>Monthly Pay Slip</h2>
+            <label for="paySlipEmployeeSearch">Employee</label>
+            <div class="salary-entry-field payslip-employee-field">
+                <input type="text" id="paySlipEmployeeSearch"
+                       placeholder="Type employee ID or name"
+                       autocomplete="off" required>
+                <div id="paySlipEmployeeSuggestions"
+                     class="salary-employee-suggestions"
+                     role="listbox" hidden></div>
+            </div>
+            <select id="paySlipEmployee" style="display:none"
+                    aria-hidden="true">
+                <option value="">Select employee</option>
+            </select>
+
+            <label for="paySlipYear">Year</label>
+            <select id="paySlipYear" aria-label="Pay slip year"></select>
+
+            <label>Salary Month</label>
+            <div id="paySlipMonthGrid" class="payslip-month-grid"
+                 role="group" aria-label="Select salary month"></div>
+            <input type="month" id="paySlipMonth" required
+                   style="display:none;" aria-hidden="true" tabindex="-1">
+
+            <button id="viewPaySlipButton" type="button">View Pay Slip</button>
+            <button id="printPaySlipButton" type="button"
+                    style="display:none;">Print Pay Slip</button>
+            <div id="paySlipResult"></div>
+        </div>
+
+        <div class="admin-card">
             <h2>Manual Salary Entry</h2>
 
             <form id="salaryEntryForm">
@@ -967,36 +998,7 @@ View Employee Details &amp; Edit
 
 
 
-        <div class="admin-card">
-            <h2>Monthly Pay Slip</h2>
-            <label for="paySlipEmployeeSearch">Employee</label>
-            <div class="salary-entry-field payslip-employee-field">
-                <input type="text" id="paySlipEmployeeSearch"
-                       placeholder="Type employee ID or name"
-                       autocomplete="off" required>
-                <div id="paySlipEmployeeSuggestions"
-                     class="salary-employee-suggestions"
-                     role="listbox" hidden></div>
-            </div>
-            <select id="paySlipEmployee" style="display:none"
-                    aria-hidden="true">
-                <option value="">Select employee</option>
-            </select>
 
-            <label for="paySlipYear">Year</label>
-            <select id="paySlipYear" aria-label="Pay slip year"></select>
-
-            <label>Salary Month</label>
-            <div id="paySlipMonthGrid" class="payslip-month-grid"
-                 role="group" aria-label="Select salary month"></div>
-            <input type="month" id="paySlipMonth" required
-                   style="display:none;" aria-hidden="true" tabindex="-1">
-
-            <button id="viewPaySlipButton" type="button">View Pay Slip</button>
-            <button id="printPaySlipButton" type="button"
-                    style="display:none;">Print Pay Slip</button>
-            <div id="paySlipResult"></div>
-        </div>
 
 
 </div>
@@ -1004,7 +1006,8 @@ View Employee Details &amp; Edit
 
     <div class="payslip-page-actions">
         <button id="paySlipPageBackButton" type="button">← Back</button>
-        <button id="paySlipPagePrintButton" type="button">Print / Save PDF</button>
+        <button id="paySlipPagePrintSingleButton" type="button">Print / Save PDF (Single)</button>
+        <button id="paySlipPagePrintDoubleButton" type="button">Print / Save PDF (Double)</button>
     </div>
 
     <div id="paySlipPageContent"></div>
