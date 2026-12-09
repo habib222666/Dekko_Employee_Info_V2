@@ -2753,3 +2753,103 @@
         transform: translate(7mm, 3mm) !important;
     }
 }
+
+/* SINGLE PAYSLIP REMARKS ALIGNMENT AND ONE-PAGE FIT */
+@media print {
+    #paySlipPage:not(.payslip-double-print-mode) .professional-payslip .payslip-remarks p {
+        padding-left: 65px !important;
+        text-indent: -65px !important;
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+    }
+
+    #paySlipPage:not(.payslip-double-print-mode) .professional-payslip .payslip-remarks {
+        margin-top: 6px !important;
+        padding: 5px 10px !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+    }
+
+    #paySlipPage:not(.payslip-double-print-mode) .professional-payslip {
+        zoom: 0.86 !important;
+    }
+}
+
+
+/* REMARKS: LABEL AND TEXT IN TWO ALIGNED COLUMNS */
+.professional-payslip .payslip-remarks p {
+    display: grid !important;
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    column-gap: 5px !important;
+    align-items: start !important;
+    padding: 0 !important;
+    text-indent: 0 !important;
+    margin: 0 !important;
+    white-space: normal !important;
+}
+
+.professional-payslip .payslip-remarks .payslip-remarks-label {
+    display: block !important;
+    font-weight: 900 !important;
+    color: #000000 !important;
+    white-space: nowrap !important;
+}
+
+.professional-payslip .payslip-remarks .payslip-remarks-text {
+    display: block !important;
+    min-width: 0 !important;
+    font-weight: 400 !important;
+    color: #000000 !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+}
+
+/* Keep the compact single-print settings */
+@media print {
+    #paySlipPage:not(.payslip-double-print-mode) .professional-payslip .payslip-remarks p {
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+    }
+
+    #paySlipPage:not(.payslip-double-print-mode) .professional-payslip .payslip-remarks {
+        margin-top: 6px !important;
+        padding: 5px 10px !important;
+    }
+}
+
+/* FINAL FIX: SINGLE PRINT REMARKS OVERLAP AND SECOND-LINE ALIGNMENT */
+@media print {
+    #paySlipPage:not(.payslip-double-print-mode) .professional-payslip .payslip-remarks p {
+        display: grid !important;
+        grid-template-columns: max-content minmax(0, 1fr) !important;
+        column-gap: 5px !important;
+        padding: 0 !important;
+        padding-left: 0 !important;
+        text-indent: 0 !important;
+        margin: 0 !important;
+        white-space: normal !important;
+        align-items: start !important;
+        line-height: 1.3 !important;
+    }
+
+    #paySlipPage:not(.payslip-double-print-mode) .professional-payslip .payslip-remarks-label {
+        display: block !important;
+        white-space: nowrap !important;
+        font-weight: 900 !important;
+    }
+
+    #paySlipPage:not(.payslip-double-print-mode) .professional-payslip .payslip-remarks-text {
+        display: block !important;
+        min-width: 0 !important;
+        white-space: pre-wrap !important;
+        overflow-wrap: anywhere !important;
+        word-break: normal !important;
+        font-weight: 400 !important;
+    }
+}
+
+/* AUTHORIZED SIGNATURE: BOLD EVERYWHERE */
+.professional-payslip .payslip-signature strong {
+    font-weight: 900 !important;
+}

@@ -5994,7 +5994,7 @@ if (slipEmployee) {
 
                                                         </div>
 
-                            ${record.remarks && String(record.remarks).trim() ? `<section class="payslip-remarks"><p><strong>Remarks:</strong> ${safe(record.remarks)}</p></section>` : ""}
+                            ${record.remarks && String(record.remarks).trim() ? `<section class="payslip-remarks"><p><strong class="payslip-remarks-label">Remarks:</strong><span class="payslip-remarks-text">${safe(record.remarks)}</span></p></section>` : ""}
 
                             <section class="payslip-net">
                                 <span>NET PAY (BDT)</span>
