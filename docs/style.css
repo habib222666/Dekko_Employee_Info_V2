@@ -11621,3 +11621,611 @@ html body #editExistingEmployeePage > h1 {
     color: #000000 !important;
 }
 
+
+/* =========================================================
+   SALARY MANAGEMENT - PROFESSIONAL HR PAYROLL DESIGN
+   Added: 2026-12-09
+   Existing HTML IDs and JavaScript functionality preserved
+========================================================= */
+
+#salaryPage {
+    width: calc(100% - 40px) !important;
+    max-width: 1050px !important;
+    margin: 24px auto !important;
+    padding: 18px 0 30px;
+    color: #172033;
+    box-sizing: border-box;
+}
+
+#salaryPage > h1 {
+    text-align: left !important;
+    font-size: 28px;
+    font-weight: 750;
+    color: #172033;
+    margin: 24px 0 28px !important;
+}
+
+#salaryPage > h1::after {
+    content: "Manage monthly payslips, manual entries, earnings, and deductions";
+    display: block;
+    margin-top: 7px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+#salaryPage > #salaryBackButton {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 9px 16px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #d8dee8;
+    border-radius: 9px;
+}
+
+#salaryManagement {
+    width: 100%;
+    max-width: 100%;
+}
+
+#salaryManagement > .admin-card {
+    width: 100%;
+    margin: 18px 0 !important;
+    padding: 22px !important;
+    background: #ffffff;
+    border: 1px solid #dce3ec;
+    border-radius: 13px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.045);
+    box-sizing: border-box;
+}
+
+#salaryManagement > .admin-card > h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 20px;
+    color: #172033;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* Monthly Pay Slip Generator */
+
+#salaryManagement > .admin-card:first-child > label {
+    display: block;
+    margin: 12px 0 6px;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#salaryManagement .payslip-employee-field {
+    width: 100%;
+}
+
+#salaryManagement #paySlipEmployeeSearch,
+#salaryManagement #paySlipYear {
+    min-height: 43px;
+    border: 1px solid #d5dce6;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+#salaryManagement .payslip-month-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 9px;
+    margin: 10px 0 16px;
+}
+
+#salaryManagement .payslip-month-grid button {
+    min-height: 38px;
+    padding: 7px;
+    background: #ffffff;
+    color: #344054;
+    border: 1px solid #d5dce6;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+#salaryManagement #viewPaySlipButton,
+#salaryManagement #printPaySlipButton {
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Manual Salary Entry */
+
+#salaryManagement > .admin-card:nth-child(2) > h2 {
+    margin-bottom: 20px;
+}
+
+#salaryEntryForm {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+#salaryEntryForm > .salary-entry-details-grid {
+    grid-column: 1 / -1;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 15px 16px !important;
+    margin: 0 0 2px;
+}
+
+#salaryPage .salary-entry-details-grid .salary-entry-field {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    min-width: 0;
+}
+
+#salaryPage .salary-entry-details-grid .salary-entry-field label,
+#salaryEntryForm > label,
+#salaryEntryForm .salary-entry-remarks label {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#salaryPage .salary-entry-details-grid .salary-entry-field input,
+#salaryPage .salary-entry-details-grid .salary-entry-field select,
+#salaryEntryForm input[type="number"],
+#salaryEntryForm select,
+#salaryEntryForm textarea {
+    min-height: 41px;
+    padding: 9px 11px !important;
+    background: #ffffff;
+    color: #172033;
+    border: 1px solid #d5dce6;
+    border-radius: 8px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+#salaryPage .salary-entry-details-grid .salary-entry-field:first-child {
+    grid-column: span 2;
+}
+
+#salaryPage .salary-entry-details-grid .salary-entry-field:nth-child(3) {
+    grid-column: span 2;
+}
+
+/* Earnings and Deductions */
+
+#salaryPage .salary-components-grid {
+    grid-column: 1 / -1;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    width: 100%;
+    margin: 0;
+}
+
+#salaryPage .salary-components-grid > .salary-component-group {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 16px;
+    border: 1px solid #dce8e2;
+    border-top: 4px solid #43ad85;
+    border-radius: 10px;
+    background: #effaf5;
+    box-sizing: border-box;
+}
+
+#salaryPage .salary-components-grid > .salary-component-group.salary-deductions {
+    border-color: #f0dada;
+    border-top-color: #d97878;
+    background: #fff3f3;
+}
+
+#salaryPage .salary-component-group h3 {
+    margin: 0 0 14px;
+    color: #174b39;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#salaryPage .salary-component-group.salary-deductions h3 {
+    color: #8b3333;
+}
+
+#salaryPage .salary-component-group label {
+    display: block;
+    margin: 9px 0 5px;
+    color: #253247;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#salaryPage .salary-component-group input {
+    display: block;
+    width: 100% !important;
+    min-height: 39px;
+    margin: 0 0 8px !important;
+    padding: 8px 10px !important;
+    background: #ffffff;
+    border: 1px solid #d5dce6;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+/* Remarks and Payment Status */
+
+#salaryEntryForm > .salary-entry-remarks {
+    grid-column: 1;
+    margin: 0 !important;
+    min-width: 0;
+}
+
+#salaryEntryForm > .salary-entry-remarks textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+#salaryEntryForm > label[for="salaryPublishStatus"] {
+    grid-column: 2;
+    grid-row: auto;
+    align-self: end;
+    margin: 0 0 -13px;
+}
+
+#salaryEntryForm > #salaryPublishStatus {
+    grid-column: 2;
+    width: 100%;
+    align-self: start;
+}
+
+/* Net Pay and Action Buttons */
+
+#salaryEntryForm > p {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 16px 0 4px;
+    color: #172033;
+    font-size: 17px;
+    font-weight: 700;
+    border-top: 1px solid #e4e9f0;
+}
+
+#salaryEntryForm > p strong {
+    color: #176b50;
+    font-variant-numeric: tabular-nums;
+}
+
+#salaryEntryForm > .salary-edit-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid #e4e9f0;
+}
+
+#salaryEntryForm > .salary-edit-actions button {
+    grid-column: auto;
+    margin: 0;
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Mobile responsive layout */
+
+@media (max-width: 700px) {
+    #salaryPage {
+        width: calc(100% - 16px) !important;
+        margin: 12px auto !important;
+        padding-top: 8px;
+    }
+
+    #salaryPage > h1 {
+        font-size: 23px;
+        margin: 18px 0 22px !important;
+    }
+
+    #salaryManagement > .admin-card {
+        padding: 14px !important;
+        margin: 12px 0 !important;
+    }
+
+    #salaryEntryForm {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    #salaryEntryForm > .salary-entry-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px 9px !important;
+    }
+
+    #salaryPage .salary-entry-details-grid .salary-entry-field:first-child,
+    #salaryPage .salary-entry-details-grid .salary-entry-field:nth-child(3) {
+        grid-column: span 2;
+    }
+
+    #salaryPage .salary-components-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+    }
+
+    #salaryEntryForm > .salary-entry-remarks,
+    #salaryEntryForm > label[for="salaryPublishStatus"],
+    #salaryEntryForm > #salaryPublishStatus {
+        grid-column: 1;
+    }
+
+    #salaryEntryForm > label[for="salaryPublishStatus"] {
+        margin: 0;
+    }
+
+    #salaryManagement .payslip-month-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    #salaryEntryForm > .salary-edit-actions {
+        justify-content: stretch;
+    }
+
+    #salaryEntryForm > .salary-edit-actions button {
+        flex: 1 1 auto;
+    }
+}
+
+
+/* Salary Entry: Employee and Month on first row */
+#salaryPage #salaryEntryForm > .salary-entry-details-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+#salaryPage .salary-entry-details-grid .salary-entry-field:nth-child(1) {
+    grid-column: 1 / span 2 !important;
+    grid-row: 1;
+}
+
+#salaryPage .salary-entry-details-grid .salary-entry-field:nth-child(3) {
+    grid-column: 3 / span 2 !important;
+    grid-row: 1;
+}
+
+#salaryPage .salary-entry-details-grid .salary-entry-field:nth-child(5) {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#salaryPage .salary-entry-details-grid .salary-entry-field:nth-child(2) {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#salaryPage .salary-entry-details-grid .salary-entry-field:nth-child(4) {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+#salaryPage .salary-entry-details-grid .salary-entry-field:nth-child(6) {
+    grid-column: 4;
+    grid-row: 2;
+}
+
+
+
+/* Salary payment method BANK / CASH buttons */
+#salaryEntryForm > .salary-payment-status {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-self: end;
+}
+
+#salaryEntryForm .salary-payment-status > label {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#salaryEntryForm .salary-payment-options {
+    display: flex;
+    gap: 8px;
+}
+
+#salaryEntryForm .salary-payment-option {
+    flex: 1;
+    min-height: 41px;
+    border: 1px solid #d5dce6;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#salaryEntryForm .salary-payment-option.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+@media (max-width: 600px) {
+    #salaryEntryForm > .salary-payment-status {
+        grid-column: 1;
+    }
+}
+
+/* Salary Management: clear selected month */
+html body #salaryPage #paySlipMonthGrid .payslip-month-button.selected {
+    background: #166534 !important;
+    background-color: #166534 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 3px solid #facc15 !important;
+    font-weight: 900 !important;
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25) !important;
+}
+
+/* Reduce extra whitespace on Salary Management page */
+#salaryPage > h1 {
+    margin-top: 10px !important;
+    margin-bottom: 14px !important;
+}
+
+#salaryManagement > .admin-card {
+    padding: 16px !important;
+    margin: 10px 0 !important;
+}
+
+#salaryManagement > .admin-card > h2 {
+    margin-top: 4px !important;
+    margin-bottom: 12px !important;
+}
+
+#salaryManagement .payslip-month-grid {
+    margin-top: 5px !important;
+    margin-bottom: 10px !important;
+    gap: 7px !important;
+}
+
+/* Keep the four-column Salary Entry layout on desktop */
+@media (min-width: 701px) {
+    #salaryPage #salaryEntryForm > .salary-entry-details-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 9px 10px !important;
+    }
+}
+
+/* Restore a compact two-column layout on mobile */
+@media (max-width: 700px) {
+    #salaryPage #salaryEntryForm > .salary-entry-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px 9px !important;
+    }
+
+    #salaryPage .salary-entry-details-grid .salary-entry-field {
+        grid-column: auto !important;
+        grid-row: auto !important;
+    }
+
+    #salaryPage .salary-entry-details-grid .salary-entry-field:nth-child(1),
+    #salaryPage .salary-entry-details-grid .salary-entry-field:nth-child(3) {
+        grid-column: 1 / -1 !important;
+    }
+}
+
+/* FINAL FIX: Selected Salary Month Button */
+html body #salaryPage #salaryManagement #paySlipMonthGrid button.payslip-month-button.selected,
+html[data-theme="dark"] body #salaryPage #salaryManagement #paySlipMonthGrid button.payslip-month-button.selected {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background: #166534 !important;
+    background-color: #166534 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 3px solid #facc15 !important;
+    font-weight: 900 !important;
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.3) !important;
+    opacity: 1 !important;
+}
+
+/* Compact Earnings and Deductions sections */
+#salaryPage .salary-components-grid {
+    gap: 12px !important;
+}
+
+#salaryPage .salary-components-grid > .salary-component-group {
+    padding: 12px !important;
+}
+
+#salaryPage .salary-component-group h3 {
+    margin-bottom: 8px !important;
+}
+
+#salaryPage .salary-component-group label {
+    margin: 5px 0 3px !important;
+}
+
+#salaryPage .salary-component-group input {
+    min-height: 35px !important;
+    margin-bottom: 5px !important;
+    padding: 6px 9px !important;
+}
+
+/* Selected month: remove yellow border */
+html body #salaryPage #salaryManagement #paySlipMonthGrid button.payslip-month-button.selected {
+    background: #166534 !important;
+    background-color: #166534 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid #166534 !important;
+    font-weight: 800 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Further reduce Earnings and Deductions spacing */
+#salaryPage .salary-components-grid {
+    gap: 9px !important;
+}
+
+#salaryPage .salary-components-grid > .salary-component-group {
+    padding: 9px !important;
+}
+
+#salaryPage .salary-component-group h3 {
+    margin-bottom: 6px !important;
+}
+
+#salaryPage .salary-component-group label {
+    margin: 3px 0 2px !important;
+}
+
+#salaryPage .salary-component-group input {
+    min-height: 33px !important;
+    margin-bottom: 3px !important;
+    padding: 5px 8px !important;
+}
+
+/* BANK and CASH buttons: equal 50% width */
+#salaryEntryForm .salary-payment-options {
+    display: flex !important;
+    width: 100% !important;
+    gap: 8px !important;
+}
+
+#salaryEntryForm .salary-payment-option {
+    flex: 1 1 50% !important;
+    width: 50% !important;
+    min-width: 0 !important;
+}
+
+/* Align Status with Remarks on the left */
+#salaryEntryForm > .salary-payment-status {
+    grid-column: 1 !important;
+    justify-self: start !important;
+    align-self: start !important;
+    width: 100% !important;
+}
+
+/* Right-align Earnings and Deductions amounts */
+#salaryPage .salary-component-group input {
+    text-align: right !important;
+}
+
+
+/* DARK MODE: Remove yellow border from selected Pay Slip month */
+html[data-theme="dark"] body #salaryPage #salaryManagement #paySlipMonthGrid button.payslip-month-button.selected {
+    border: 1px solid #166534 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}

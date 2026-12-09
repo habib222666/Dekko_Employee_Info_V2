@@ -9714,3 +9714,10 @@ button.payslip-month-button.selected {
     color: #000000 !important;
 }
 
+
+/* DARK MODE: Remove yellow border from selected Pay Slip month */
+html[data-theme="dark"] body #salaryPage #salaryManagement #paySlipMonthGrid button.payslip-month-button.selected {
+    border: 1px solid #166534 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}

@@ -4819,9 +4819,20 @@ setupEmployeeForm({
             return;
         }
 
-        const currentMonth = new Date().toISOString().slice(0, 7);
+        const now = new Date();
+        const currentMonth = [
+            now.getFullYear(),
+            String(now.getMonth() + 1).padStart(2, "0")
+        ].join("-");
+
+        const previousMonthDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+        const previousMonth = [
+            previousMonthDate.getFullYear(),
+            String(previousMonthDate.getMonth() + 1).padStart(2, "0")
+        ].join("-");
+
         if (monthInput) monthInput.value = currentMonth;
-        if (slipMonth) slipMonth.value = currentMonth;
+        if (slipMonth) slipMonth.value = previousMonth;
 
         // Monthly Pay Slip year and month selector
         const paySlipYearSelect = $("paySlipYear");
@@ -5038,6 +5049,21 @@ if (slipEmployee) {
         const salaryBackButton = $("salaryBackButton");
         if (salaryBackButton) {
             salaryBackButton.addEventListener("click", function () {
+                const salaryEntryForm = $("salaryEntryForm");
+                if (salaryEntryForm) salaryEntryForm.reset();
+
+                const salaryEmployeeSearch = $("salaryEmployeeSearch");
+                if (salaryEmployeeSearch) salaryEmployeeSearch.value = "";
+
+                const salaryEmployeeSuggestions = $("salaryEmployeeSuggestions");
+                if (salaryEmployeeSuggestions) {
+                    salaryEmployeeSuggestions.replaceChildren();
+                    salaryEmployeeSuggestions.hidden = true;
+                }
+
+                if (monthInput) monthInput.value = currentMonth;
+                updateNet();
+
                 salaryPage.style.display = "none";
 
                 const homePage = $("listPage");

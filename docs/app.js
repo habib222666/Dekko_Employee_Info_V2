@@ -5412,9 +5412,22 @@ setupEmployeeForm({
             return;
         }
 
-        const currentMonth = new Date().toISOString().slice(0, 7);
+        const now = new Date();
+        const currentMonth = [
+            now.getFullYear(),
+            String(now.getMonth() + 1).padStart(2, "0")
+        ].join("-");
+
+        const previousMonthDate = new Date();
+        previousMonthDate.setDate(1);
+        previousMonthDate.setMonth(previousMonthDate.getMonth() - 1);
+        const previousMonth = [
+            previousMonthDate.getFullYear(),
+            String(previousMonthDate.getMonth() + 1).padStart(2, "0")
+        ].join("-");
+
         if (monthInput) monthInput.value = currentMonth;
-        if (slipMonth) slipMonth.value = currentMonth;
+        if (slipMonth) slipMonth.value = previousMonth;
 
         // Monthly Pay Slip year and month selector
         const paySlipYearSelect = $("paySlipYear");
@@ -5631,6 +5644,21 @@ if (slipEmployee) {
         const salaryBackButton = $("salaryBackButton");
         if (salaryBackButton) {
             salaryBackButton.addEventListener("click", function () {
+                const salaryEntryForm = $("salaryEntryForm");
+                if (salaryEntryForm) salaryEntryForm.reset();
+
+                const salaryEmployeeSearch = $("salaryEmployeeSearch");
+                if (salaryEmployeeSearch) salaryEmployeeSearch.value = "";
+
+                const salaryEmployeeSuggestions = $("salaryEmployeeSuggestions");
+                if (salaryEmployeeSuggestions) {
+                    salaryEmployeeSuggestions.replaceChildren();
+                    salaryEmployeeSuggestions.hidden = true;
+                }
+
+                if (monthInput) monthInput.value = currentMonth;
+                updateNet();
+
                 salaryPage.style.display = "none";
 
                 const homePage = $("listPage");
@@ -5657,8 +5685,17 @@ if (slipEmployee) {
             });
         }
 
+        function formatSalaryAmount(value) {
+            const n = Number(String(value).replace(/,/g, ""));
+            if (!Number.isFinite(n)) return "";
+            return new Intl.NumberFormat("en-IN", {
+                maximumFractionDigits: 2
+            }).format(n);
+        }
+
         function getAmount(id) {
-            const n = Number($(id).value);
+            const raw = String($(id).value).replace(/,/g, "").trim();
+            const n = raw === "" ? 0 : Number(raw);
             if (!Number.isFinite(n) || n < 0) {
                 throw new Error("Enter valid non-negative salary amounts.");
             }
@@ -5690,23 +5727,44 @@ if (slipEmployee) {
                     (sum, id) => sum + getAmount(id), 0
                 );
 
-                $("basicSalary").value = basic.toFixed(2);
-                $("houseRentAllowance").value = houseRent.toFixed(2);
-                $("medicalAllowance").value = medical.toFixed(2);
-                $("conveyanceAllowance").value = conveyance.toFixed(2);
+                $("basicSalary").value = formatSalaryAmount(basic);
+                $("houseRentAllowance").value = formatSalaryAmount(houseRent);
+                $("medicalAllowance").value = formatSalaryAmount(medical);
+                $("conveyanceAllowance").value = formatSalaryAmount(conveyance);
 
                 $("salaryAllowances").value =
                     (houseRent + medical + conveyance + others).toFixed(2);
                 $("salaryDeductions").value = deductions.toFixed(2);
                 $("salaryNetPreview").textContent =
-                    (payable + others - deductions).toFixed(2);
+                    formatSalaryAmount(payable + others - deductions);
             } catch (_) {
                 $("salaryNetPreview").textContent = "Invalid amount";
             }
         }
 
-        ["payableSalary", "othersAllowance", ...deductionIds].forEach(id => {
-            if ($(id)) $(id).addEventListener("input", updateNet);
+        const salaryAmountIds = [
+            "payableSalary", "basicSalary", "houseRentAllowance",
+            "medicalAllowance", "conveyanceAllowance", "othersAllowance",
+            ...deductionIds
+        ];
+
+        salaryAmountIds.forEach(id => {
+            const field = $(id);
+            if (!field) return;
+
+            field.addEventListener("focus", function () {
+                field.value = field.value.replace(/,/g, "");
+            });
+
+            field.addEventListener("blur", function () {
+                if (field.value.trim() !== "") {
+                    field.value = formatSalaryAmount(field.value);
+                }
+            });
+
+            if (!field.readOnly) {
+                field.addEventListener("input", updateNet);
+            }
         });
 
         const salaryHolidayYearCache = new Map();
@@ -5933,6 +5991,31 @@ if (slipEmployee) {
         const cancelSalaryEditButton = $("cancelSalaryEditButton");
         const saveSalaryButton = $("saveSalaryButton");
 
+        const salaryPaymentStatus = $("salaryPublishStatus");
+        const salaryPaymentOptions = document.querySelectorAll(
+            "#salaryEntryForm .salary-payment-option"
+        );
+
+        function syncSalaryPaymentOptions() {
+            if (!salaryPaymentStatus) return;
+
+            salaryPaymentOptions.forEach(button => {
+                const selected = button.dataset.payment === salaryPaymentStatus.value;
+                button.classList.toggle("active", selected);
+                button.setAttribute("aria-pressed", String(selected));
+            });
+        }
+
+        salaryPaymentOptions.forEach(button => {
+            button.addEventListener("click", function () {
+                if (!salaryPaymentStatus) return;
+                salaryPaymentStatus.value = button.dataset.payment;
+                syncSalaryPaymentOptions();
+            });
+        });
+
+        syncSalaryPaymentOptions();
+
         function setSalaryEditMode(enabled) {
             isEditingSalary = enabled;
             if (saveSalaryButton) {
@@ -6011,6 +6094,7 @@ if (slipEmployee) {
                     setValue("loanRepayment", record.loan_repayment ?? 0);
                     setValue("otherDeductions", record.other_deductions ?? 0);
                     setValue("salaryPublishStatus", record.payment_method || "BANK");
+                    syncSalaryPaymentOptions();
                     setValue("salaryRemarks", record.remarks || "");
 
                     editingEmployeeNo = record.employee_no;
@@ -6038,6 +6122,7 @@ if (slipEmployee) {
                         const field = $(id);
                         if (field) field.value = value;
                     });
+                    syncSalaryPaymentOptions();
                     updateNet();
                 }
 
