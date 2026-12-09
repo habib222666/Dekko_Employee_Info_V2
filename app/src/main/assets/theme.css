@@ -2117,3 +2117,27 @@ html[data-theme="dark"] body #organogramPage .organogram-admin-row > span {
 html[data-theme="dark"] body #organogramPage .organogram-admin-row button {
     color: #ffffff !important;
 }
+
+
+/* FINAL: DARK MODE BANK/CASH SELECTED STATE */
+html[data-theme="dark"] body #salaryEntryForm .salary-payment-options button.salary-payment-option.active,
+html[data-theme="dark"] body #salaryEntryForm .salary-payment-options button.salary-payment-option[aria-pressed="true"] {
+    background: #166534 !important;
+    background-color: #166534 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 3px solid #facc15 !important;
+    font-weight: 900 !important;
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.3) !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm .salary-payment-options button.salary-payment-option:not(.active):not([aria-pressed="true"]) {
+    background: #1f2937 !important;
+    background-color: #1f2937 !important;
+    color: #e5e7eb !important;
+    -webkit-text-fill-color: #e5e7eb !important;
+    border: 1px solid #64748b !important;
+    box-shadow: none !important;
+}

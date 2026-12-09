@@ -5423,6 +5423,31 @@ if (slipEmployee) {
         const cancelSalaryEditButton = $("cancelSalaryEditButton");
         const saveSalaryButton = $("saveSalaryButton");
 
+        const salaryPaymentStatus = $("salaryPublishStatus");
+        const salaryPaymentOptions = document.querySelectorAll(
+            "#salaryEntryForm .salary-payment-option"
+        );
+
+        function syncSalaryPaymentOptions() {
+            if (!salaryPaymentStatus) return;
+
+            salaryPaymentOptions.forEach(button => {
+                const selected = button.dataset.payment === salaryPaymentStatus.value;
+                button.classList.toggle("active", selected);
+                button.setAttribute("aria-pressed", String(selected));
+            });
+        }
+
+        salaryPaymentOptions.forEach(button => {
+            button.addEventListener("click", function () {
+                if (!salaryPaymentStatus) return;
+                salaryPaymentStatus.value = button.dataset.payment;
+                syncSalaryPaymentOptions();
+            });
+        });
+
+        syncSalaryPaymentOptions();
+
         function setSalaryEditMode(enabled) {
             isEditingSalary = enabled;
             if (saveSalaryButton) {

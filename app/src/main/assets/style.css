@@ -9721,3 +9721,90 @@ html[data-theme="dark"] body #salaryPage #salaryManagement #paySlipMonthGrid but
     box-shadow: none !important;
     outline: none !important;
 }
+
+
+/* DARK MODE: Make selected BANK/CASH payment option clear */
+html[data-theme="dark"] body #salaryEntryForm .salary-payment-option {
+    background: #1f2937 !important;
+    color: #e5e7eb !important;
+    border: 1px solid #64748b !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm .salary-payment-option.active {
+    background: #1d4ed8 !important;
+    color: #ffffff !important;
+    border: 2px solid #93c5fd !important;
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25) !important;
+}
+
+
+/* DARK MODE: Selected BANK/CASH matches selected Salary Month green */
+html[data-theme="dark"] body #salaryEntryForm .salary-payment-option.active {
+    background: #166534 !important;
+    background-color: #166534 !important;
+    color: #ffffff !important;
+    border: 1px solid #166534 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+
+/* FINAL DARK MODE FIX: Clearly show selected BANK/CASH */
+html[data-theme="dark"] body #salaryEntryForm button.salary-payment-option.active,
+html[data-theme="dark"] body #salaryEntryForm button.salary-payment-option[aria-pressed="true"] {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background: #166534 !important;
+    background-color: #166534 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 3px solid #facc15 !important;
+    font-weight: 900 !important;
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.3) !important;
+    opacity: 1 !important;
+}
+
+/* Salary payment method BANK / CASH buttons */
+
+#salaryEntryForm > .salary-payment-status {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-self: end;
+}
+
+#salaryEntryForm .salary-payment-status > label {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#salaryEntryForm .salary-payment-options {
+    display: flex;
+    gap: 8px;
+}
+
+#salaryEntryForm .salary-payment-option {
+    flex: 1;
+    min-height: 41px;
+    border: 1px solid #d5dce6;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#salaryEntryForm .salary-payment-option.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+@media (max-width: 600px) {
+    #salaryEntryForm > .salary-payment-status {
+        grid-column: 1;
+    }
+}

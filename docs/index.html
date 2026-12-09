@@ -6,7 +6,7 @@
 <title>LIVE TEST - Employee App</title>
 <link rel="stylesheet" href="style.css?v=20261206birthdaygap28">
 <link rel="stylesheet" href="salary-layout.css?v=20261202androidpayslipfix2">
-<link rel="stylesheet" href="theme.css?v=20261206teamheadingfix">
+<link rel="stylesheet" href="theme.css?v=20261209bankcashfix1">
 
 <style id="employeeSquareCropStyles">
 #photoCropEditor {
@@ -1111,44 +1111,44 @@ View Employee Details &amp; Edit
         <h3>Earnings</h3>
 
         <label for="payableSalary">Payable Salary</label>
-        <input type="number" id="payableSalary" min="0" step="0.01" required value="0">
+        <input type="text" inputmode="decimal" id="payableSalary" min="0" step="0.01" required value="0">
 
         <label for="basicSalary">Basic Salary (60%)</label>
-        <input type="number" id="basicSalary" min="0" step="0.01" readonly value="0">
+        <input type="text" inputmode="decimal" id="basicSalary" min="0" step="0.01" readonly value="0">
 
         <label for="houseRentAllowance">House Rent Allowance (30%)</label>
-        <input type="number" id="houseRentAllowance" min="0" step="0.01" readonly value="0">
+        <input type="text" inputmode="decimal" id="houseRentAllowance" min="0" step="0.01" readonly value="0">
 
         <label for="medicalAllowance">Medical Allowance (5%)</label>
-        <input type="number" id="medicalAllowance" min="0" step="0.01" readonly value="0">
+        <input type="text" inputmode="decimal" id="medicalAllowance" min="0" step="0.01" readonly value="0">
 
         <label for="conveyanceAllowance">Conveyance Allowance (5%)</label>
-        <input type="number" id="conveyanceAllowance" min="0" step="0.01" readonly value="0">
+        <input type="text" inputmode="decimal" id="conveyanceAllowance" min="0" step="0.01" readonly value="0">
 
         <label for="othersAllowance">Others Allowance</label>
-        <input type="number" id="othersAllowance" min="0" step="0.01" required value="0">
+        <input type="text" inputmode="decimal" id="othersAllowance" min="0" step="0.01" required value="0">
     </section>
 
     <section class="salary-component-group salary-deductions">
         <h3>Deductions</h3>
 
         <label for="absentAmount">Absent Amount</label>
-        <input type="number" id="absentAmount" min="0" step="0.01" required value="0">
+        <input type="text" inputmode="decimal" id="absentAmount" min="0" step="0.01" required value="0">
 
         <label for="incomeTax">Advance Income Tax (AIT)</label>
-        <input type="number" id="incomeTax" min="0" step="0.01" required value="0">
+        <input type="text" inputmode="decimal" id="incomeTax" min="0" step="0.01" required value="0">
 
         <label for="lunchBill">Lunch Bill</label>
-        <input type="number" id="lunchBill" min="0" step="0.01" required value="0">
+        <input type="text" inputmode="decimal" id="lunchBill" min="0" step="0.01" required value="0">
 
         <label for="excessMobileBill">Excess Mobile Bill</label>
-        <input type="number" id="excessMobileBill" min="0" step="0.01" required value="0">
+        <input type="text" inputmode="decimal" id="excessMobileBill" min="0" step="0.01" required value="0">
 
         <label for="loanRepayment">Loan Repayment</label>
-        <input type="number" id="loanRepayment" min="0" step="0.01" required value="0">
+        <input type="text" inputmode="decimal" id="loanRepayment" min="0" step="0.01" required value="0">
 
         <label for="otherDeductions">Other Deductions</label>
-        <input type="number" id="otherDeductions" min="0" step="0.01" required value="0">
+        <input type="text" inputmode="decimal" id="otherDeductions" min="0" step="0.01" required value="0">
     </section>
 </div>
 
@@ -1169,11 +1169,17 @@ View Employee Details &amp; Edit
 
 
 
-                <label for="salaryPublishStatus">Status</label>
-                <select id="salaryPublishStatus">
-                    <option value="BANK" selected>BANK</option>
-                    <option value="CASH">CASH</option>
-                </select>
+                <div class="salary-payment-status">
+                    <label>Status</label>
+                    <div class="salary-payment-options">
+                        <button type="button" class="salary-payment-option active" data-payment="BANK" aria-pressed="true">BANK</button>
+                        <button type="button" class="salary-payment-option" data-payment="CASH" aria-pressed="false">CASH</button>
+                    </div>
+                    <select id="salaryPublishStatus" aria-hidden="true" tabindex="-1" style="display:none;">
+                        <option value="BANK" selected>BANK</option>
+                        <option value="CASH">CASH</option>
+                    </select>
+                </div>
 
                 <p>Net Pay: <strong id="salaryNetPreview">0.00</strong> <small id="salaryNetWordsPreview"></small></p>
 

@@ -6,7 +6,7 @@
 <title>LIVE TEST - Employee App</title>
 <link rel="stylesheet" href="style.css?v=20261208organogramzoomfix1">
 <link rel="stylesheet" href="salary-layout.css?v=20261112payslipscreenmatch1">
-<link rel="stylesheet" href="theme.css?v=20261203adminlogincontainer">
+<link rel="stylesheet" href="theme.css?v=20261209bankcashfix1">
 </head>
 
 <body>
@@ -986,11 +986,17 @@ View Employee Details &amp; Edit
 
 
 
-                <label for="salaryPublishStatus">Status</label>
-                <select id="salaryPublishStatus">
-                    <option value="BANK" selected>BANK</option>
-                    <option value="CASH">CASH</option>
-                </select>
+                <div class="salary-payment-status">
+                    <label>Status</label>
+                    <div class="salary-payment-options">
+                        <button type="button" class="salary-payment-option active" data-payment="BANK" aria-pressed="true">BANK</button>
+                        <button type="button" class="salary-payment-option" data-payment="CASH" aria-pressed="false">CASH</button>
+                    </div>
+                    <select id="salaryPublishStatus" aria-hidden="true" tabindex="-1" style="display:none;">
+                        <option value="BANK" selected>BANK</option>
+                        <option value="CASH">CASH</option>
+                    </select>
+                </div>
 
                 <p>Net Pay: <strong id="salaryNetPreview">0.00</strong> <small id="salaryNetWordsPreview"></small></p>
 
