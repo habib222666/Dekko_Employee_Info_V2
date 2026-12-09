@@ -9668,3 +9668,49 @@ button.payslip-month-button.selected {
         box-sizing: border-box !important;
     }
 }
+
+
+/* Manual Salary Entry: Remarks field */
+#salaryPage .salary-entry-remarks {
+    display: block !important;
+    width: 100%;
+    margin-top: 12px;
+}
+
+#salaryPage .salary-entry-remarks textarea {
+    display: block;
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+    resize: vertical;
+    padding: 9px 10px;
+    border: 1px solid #b8c5d6;
+    border-radius: 6px;
+    font: inherit;
+}
+
+
+/* Remarks field: full width and white background */
+#salaryPage .salary-entry-remarks {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    grid-column: 1 / -1 !important;
+}
+
+#salaryPage .salary-entry-remarks label {
+    display: block;
+    width: 100%;
+}
+
+#salaryPage .salary-entry-remarks textarea {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 75px;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+}
+

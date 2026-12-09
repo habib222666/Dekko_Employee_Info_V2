@@ -912,7 +912,7 @@ View Employee Details &amp; Edit
 
                     <div class="salary-entry-field">
                         <label for="salaryWorkingDays">Working Days</label>
-                        <input type="number" id="salaryWorkingDays" min="0" step="1">
+                        <input type="number" id="salaryWorkingDays" min="0" step="1" readonly aria-readonly="true">
                     </div>
 
                     <div class="salary-entry-field">
@@ -971,6 +971,19 @@ View Employee Details &amp; Edit
 
 <input type="hidden" id="salaryAllowances" value="0">
                 <input type="hidden" id="salaryDeductions" value="0">
+
+
+                <div class="salary-entry-field salary-entry-remarks">
+
+
+                    <label for="salaryRemarks">Remarks</label>
+
+
+                    <textarea id="salaryRemarks" rows="2" placeholder="Enter remarks"></textarea>
+
+
+                </div>
+
 
 
                 <label for="salaryPublishStatus">Status</label>

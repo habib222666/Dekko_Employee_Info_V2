@@ -5116,6 +5116,118 @@ if (slipEmployee) {
             if ($(id)) $(id).addEventListener("input", updateNet);
         });
 
+        const salaryHolidayYearCache = new Map();
+
+        async function getSalaryHolidayRecords(year) {
+            if (salaryHolidayYearCache.has(year)) {
+                return salaryHolidayYearCache.get(year);
+            }
+
+            const response = await fetch(
+                SUPABASE_URL + "/rest/v1/office_calendar?select=event_date,event_type&event_date=gte." +
+                year + "-01-01&event_date=lte." + year + "-12-31&order=event_date.asc",
+                {
+                    headers: {
+                        apikey: SUPABASE_KEY,
+                        Authorization: "Bearer " + SUPABASE_KEY
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(
+                    "Could not load Holiday Calendar (HTTP " +
+                    response.status + ")."
+                );
+            }
+
+            const records = await response.json();
+            const result = Array.isArray(records) ? records : [];
+            salaryHolidayYearCache.set(year, result);
+            return result;
+        }
+
+        async function updateWorkingDaysForMonth(month) {
+            const workingInput = $("salaryWorkingDays");
+            if (!workingInput) return;
+
+            workingInput.readOnly = true;
+            workingInput.setAttribute("aria-readonly", "true");
+
+            if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+                workingInput.value = "";
+                updatePresentDays();
+                throw new Error("Select a valid salary month.");
+            }
+
+            const [yearText, monthText] = month.split("-");
+            const year = Number(yearText);
+            const monthNumber = Number(monthText);
+            const monthIndex = monthNumber - 1;
+
+            const records = await getSalaryHolidayRecords(year);
+
+            if (monthInput.value !== month) return;
+
+            const recordsByDate = new Map();
+
+            records.forEach(record => {
+                if (!recordsByDate.has(record.event_date)) {
+                    recordsByDate.set(record.event_date, []);
+                }
+                recordsByDate.get(record.event_date).push(record);
+            });
+
+            const daysInMonth = new Date(
+                year, monthNumber, 0
+            ).getDate();
+
+            let workingDays = 0;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const key = year + "-" +
+                    String(monthNumber).padStart(2, "0") + "-" +
+                    String(day).padStart(2, "0");
+
+                const dayRecords = recordsByDate.get(key) || [];
+                const date = new Date(year, monthIndex, day);
+
+                const special = dayRecords.some(
+                    r => r.event_type === "Special Working Day"
+                );
+
+                const government = !special && dayRecords.some(
+                    r => r.event_type === "Government"
+                );
+
+                const office = !special && (
+                    dayRecords.some(r => r.event_type === "Office") ||
+                    (
+                        date.getDay() === 6 &&
+                        day !== 8 &&
+                        (day === 1 || day > 8)
+                    )
+                );
+
+                const weekly = !special && (
+                    date.getDay() === 5 ||
+                    (
+                        dayRecords.some(r => r.event_type === "Weekly") &&
+                        date.getDay() !== 6
+                    )
+                );
+
+                if (special || !(government || office || weekly)) {
+                    workingDays++;
+                }
+            }
+
+            workingInput.value = String(workingDays);
+            updatePresentDays();
+
+            return workingDays;
+        }
+
         function updatePresentDays() {
             const workingInput = $("salaryWorkingDays");
             const presentInput = $("salaryPresentDays");
@@ -5155,6 +5267,48 @@ if (slipEmployee) {
             }
         });
         updatePresentDays();
+
+        function refreshSalaryWorkingDays() {
+            const workingInput = $("salaryWorkingDays");
+            if (!workingInput) return Promise.resolve();
+
+            if (!employeeSelect || !employeeSelect.value ||
+                !monthInput || !monthInput.value) {
+                workingInput.value = "";
+                updatePresentDays();
+                return Promise.resolve();
+            }
+
+            saveStatus.textContent = "Loading Working Days from Holiday Calendar...";
+
+            return updateWorkingDaysForMonth(monthInput.value)
+                .then(() => {
+                    saveStatus.textContent = "Working Days updated from Holiday Calendar.";
+                })
+                .catch(error => {
+                    workingInput.value = "";
+                    updatePresentDays();
+                    saveStatus.textContent = error.message;
+                });
+        }
+
+        if (monthInput) {
+            monthInput.addEventListener("change", function () {
+                refreshSalaryWorkingDays();
+            });
+        }
+
+        if (employeeSelect) {
+            employeeSelect.addEventListener("change", function () {
+                const leaveInput = $("salaryLeaveDays");
+                const absentInput = $("salaryAbsentDays");
+
+                if (leaveInput) leaveInput.value = "";
+                if (absentInput) absentInput.value = "";
+
+                refreshSalaryWorkingDays();
+            });
+        }
 
         async function saveRecords(records) {
             const response = await fetch(
@@ -5218,7 +5372,7 @@ if (slipEmployee) {
                     }
 
                     const query = new URLSearchParams({
-                        select: "employee_no,salary_month,payable_salary,others_allowance,absent_amount,income_tax,lunch_bill,excess_mobile_bill,loan_repayment,other_deductions,working_days,present_days,leave_days,absent_days,payment_method",
+                        select: "employee_no,salary_month,payable_salary,others_allowance,absent_amount,income_tax,lunch_bill,excess_mobile_bill,loan_repayment,other_deductions,working_days,present_days,leave_days,absent_days,payment_method,remarks",
                         employee_no: "eq." + employeeNo,
                         salary_month: "eq." + month,
                         limit: "1"
@@ -5250,7 +5404,7 @@ if (slipEmployee) {
                         }
                     };
 
-                    setValue("salaryWorkingDays", record.working_days);
+                    await updateWorkingDaysForMonth(record.salary_month);
                     setValue("salaryPresentDays", record.present_days);
                     setValue("salaryLeaveDays", record.leave_days);
                     setValue("salaryAbsentDays", record.absent_days);
@@ -5264,6 +5418,7 @@ if (slipEmployee) {
                     setValue("loanRepayment", record.loan_repayment ?? 0);
                     setValue("otherDeductions", record.other_deductions ?? 0);
                     setValue("salaryPublishStatus", record.payment_method || "BANK");
+                    setValue("salaryRemarks", record.remarks || "");
 
                     editingEmployeeNo = record.employee_no;
                     editingMonth = record.salary_month;
@@ -5320,6 +5475,7 @@ if (slipEmployee) {
                             "Employee or month changed during editing. Cancel edit and load the correct salary again."
                         );
                     }
+                    await updateWorkingDaysForMonth(month);
                     const readOptionalDays = (id) => {
                         const value = $(id).value.trim();
                         if (value === "") return null;
@@ -5399,6 +5555,7 @@ if (slipEmployee) {
                         allowances: allowances,
                         deductions: deductions,
                         payment_method: $("salaryPublishStatus").value,
+                        remarks: $("salaryRemarks").value.trim(),
                         status: "Published"
                     }]);
 
@@ -5458,7 +5615,7 @@ if (slipEmployee) {
                     }
 
                     const query = new URLSearchParams({
-                        select: "employee_no,salary_month,payable_salary,basic_salary,allowances,deductions,net_pay,status,payment_method,house_rent_allowance,medical_allowance,conveyance_allowance,special_allowance,others_allowance,employee_provident_fund,income_tax,health_insurance,absent_amount,lunch_bill,excess_mobile_bill,loan_repayment,other_deductions,working_days,present_days,leave_days,absent_days",
+                        select: "employee_no,salary_month,payable_salary,basic_salary,allowances,deductions,net_pay,status,payment_method,house_rent_allowance,medical_allowance,conveyance_allowance,special_allowance,others_allowance,employee_provident_fund,income_tax,health_insurance,absent_amount,lunch_bill,excess_mobile_bill,loan_repayment,other_deductions,working_days,present_days,leave_days,absent_days,remarks",
                         employee_no: "eq." + employeeNo,
                         salary_month: "eq." + month
                     });
@@ -5753,6 +5910,8 @@ if (slipEmployee) {
                             </section>
 
                                                         </div>
+
+                            ${record.remarks && String(record.remarks).trim() ? `<section class="payslip-remarks"><p><strong>Remarks:</strong> ${safe(record.remarks)}</p></section>` : ""}
 
                             <section class="payslip-net">
                                 <span>NET PAY (BDT)</span>
