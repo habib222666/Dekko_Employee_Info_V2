@@ -5715,6 +5715,60 @@ if (slipEmployee) {
             return Math.round((value + Number.EPSILON) * 100) / 100;
         }
 
+        function salaryAmountInWords(value) {
+            let number = Math.floor(Math.abs(value));
+
+            const ones = [
+                "Zero", "One", "Two", "Three", "Four", "Five",
+                "Six", "Seven", "Eight", "Nine", "Ten", "Eleven",
+                "Twelve", "Thirteen", "Fourteen", "Fifteen",
+                "Sixteen", "Seventeen", "Eighteen", "Nineteen"
+            ];
+            const tens = [
+                "", "", "Twenty", "Thirty", "Forty", "Fifty",
+                "Sixty", "Seventy", "Eighty", "Ninety"
+            ];
+
+            function underThousand(n) {
+                let result = "";
+                if (n >= 100) {
+                    result += ones[Math.floor(n / 100)] + " Hundred";
+                    n %= 100;
+                    if (n) result += " ";
+                }
+                if (n >= 20) {
+                    result += tens[Math.floor(n / 10)];
+                    n %= 10;
+                    if (n) result += " " + ones[n];
+                } else if (n > 0 || !result) {
+                    result += ones[n];
+                }
+                return result;
+            }
+
+            if (number === 0) return "Zero Taka Only";
+
+            const groups = [
+                [10000000, "Crore"],
+                [100000, "Lakh"],
+                [1000, "Thousand"],
+                [1, ""]
+            ];
+            const parts = [];
+
+            for (const [size, label] of groups) {
+                if (number >= size) {
+                    const count = Math.floor(number / size);
+                    number %= size;
+                    parts.push(
+                        underThousand(count) + (label ? " " + label : "")
+                    );
+                }
+            }
+
+            return parts.join(" ") + " Taka Only";
+        }
+
         function updateNet() {
             try {
                 const payable = getAmount("payableSalary");
@@ -5735,10 +5789,13 @@ if (slipEmployee) {
                 $("salaryAllowances").value =
                     (houseRent + medical + conveyance + others).toFixed(2);
                 $("salaryDeductions").value = deductions.toFixed(2);
-                $("salaryNetPreview").textContent =
-                    formatSalaryAmount(payable + others - deductions);
+                const netPay = payable + others - deductions;
+                $("salaryNetPreview").textContent = formatSalaryAmount(netPay);
+                $("salaryNetWordsPreview").textContent =
+                    "(" + salaryAmountInWords(netPay) + ")";
             } catch (_) {
                 $("salaryNetPreview").textContent = "Invalid amount";
+                $("salaryNetWordsPreview").textContent = "";
             }
         }
 
