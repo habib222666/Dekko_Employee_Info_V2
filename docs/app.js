@@ -5436,8 +5436,8 @@ setupEmployeeForm({
         if (paySlipYearSelect && paySlipMonthGrid && slipMonth) {
             const currentYear = new Date().getFullYear();
             const monthNames = [
-                "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+                "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
             ];
 
             for (let year = 2011; year <= currentYear + 10; year++) {
@@ -6652,7 +6652,7 @@ if (slipEmployee) {
 
                                                         </div>
 
-                            ${record.remarks && String(record.remarks).trim() ? `<section class="payslip-remarks"><p><strong>Remarks:</strong> ${safe(record.remarks)}</p></section>` : ""}
+                            ${record.remarks && String(record.remarks).trim() ? `<section class="payslip-remarks"><p><strong class="payslip-remarks-label">Remarks:</strong><span class="payslip-remarks-text">${safe(record.remarks)}</span></p></section>` : ""}
 
                             <section class="payslip-net">
                                 <span>NET PAY (BDT)</span>
