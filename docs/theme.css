@@ -2838,3 +2838,100 @@ html[data-theme="dark"] body #salaryEntryForm .salary-payment-options button.sal
     border: 1px solid #64748b !important;
     box-shadow: none !important;
 }
+
+/* FINAL DARK MODE PAYSLIP COLORS — SCREEN AND PRINT */
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    color-scheme: light !important;
+}
+
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-heading h3 {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-info-table th,
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-info-table td,
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-table th,
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-table td {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-net {
+    background: #eef4fa !important;
+    background-color: #eef4fa !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-net span,
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-net strong {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* NET PAY: REMOVE ONLY THE BLUE HIGHLIGHT BEHIND THE AMOUNT */
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-net strong {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* PRINT: HIDE THE DARK OUTER CONTAINER, KEEP THE PAYSLIP WHITE */
+@media print {
+    html body #salaryPage,
+    html body #salaryPage #salaryManagement,
+    html body #salaryPage #paySlipPage,
+    html body #salaryPage #paySlipPageContent {
+        background: transparent !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+    }
+
+    html body #salaryPage #paySlipPage .professional-payslip {
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+}
+
+/* DARK MODE: REMOVE BLUE BACKGROUND FROM NET PAY LABEL ONLY */
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-net span {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* DARK MODE PRINT: OVERRIDE BLACK PARENT CONTAINERS */
+@media print {
+    html[data-theme="dark"] body #salaryPage,
+    html[data-theme="dark"] body #salaryPage #salaryManagement,
+    html[data-theme="dark"] body #salaryPage #paySlipPage,
+    html[data-theme="dark"] body #salaryPage #paySlipPageContent {
+        background: transparent !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip {
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+}

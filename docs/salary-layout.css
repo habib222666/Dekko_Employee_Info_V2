@@ -2922,3 +2922,120 @@ html.dekko-android-app .professional-payslip .payslip-company-text p {
 .professional-payslip .payslip-signature strong {
     font-weight: 900 !important;
 }
+
+/* PAYSLIP PRINT BUTTONS: PRINTER + PDF ICONS WITH LABEL */
+#paySlipPage .payslip-page-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: normal;
+    text-align: center;
+}
+
+#paySlipPage .payslip-action-icons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+#paySlipPage .payslip-action-icons svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+#paySlipPage .payslip-action-divider {
+    font-size: 15px;
+    line-height: 1;
+}
+
+
+/* PAYSLIP DARK MODE: HEADING AND NET PAY COLORS */
+@media screen {
+    html[data-theme="dark"] .professional-payslip .payslip-heading h3 {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+    }
+
+    html[data-theme="dark"] .professional-payslip .payslip-net {
+        background-color: transparent !important;
+        color: #000000 !important;
+    }
+
+    html[data-theme="dark"] .professional-payslip .payslip-net span,
+    html[data-theme="dark"] .professional-payslip .payslip-net strong {
+        color: #000000 !important;
+    }
+}
+
+/* DARK MODE PAYSLIP COLORS — SCREEN ONLY */
+@media screen {
+    html[data-theme="dark"] body #paySlipPage .professional-payslip .payslip-heading h3 {
+        background: #000000 !important;
+        background-color: #000000 !important;
+        color: #ffffff !important;
+    }
+
+    html[data-theme="dark"] body #paySlipPage .professional-payslip .payslip-net,
+    html[data-theme="dark"] body #paySlipPage .professional-payslip .payslip-net span,
+    html[data-theme="dark"] body #paySlipPage .professional-payslip .payslip-net strong {
+        background: transparent !important;
+        background-color: transparent !important;
+        color: #000000 !important;
+    }
+}
+
+/* DARK MODE PAYSLIP: SCREEN AND PRINT COLOR CORRECTION */
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip,
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-heading h3 {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-info-table th,
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-info-table td,
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-table tbody td {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-table thead th,
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-table tfoot td,
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-section h4 {
+    background: #f3f7fc !important;
+    background-color: #f3f7fc !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-net {
+    background: #f3f7fc !important;
+    background-color: #f3f7fc !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-net span,
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-net strong {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
