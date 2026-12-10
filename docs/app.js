@@ -6289,6 +6289,7 @@ if (slipEmployee) {
                         other_deductions: otherDeductionsAmount,
                         allowances: allowances,
                         deductions: deductions,
+                        net_pay: netPay,
                         payment_method: $("salaryPublishStatus").value,
                         remarks: $("salaryRemarks").value.trim(),
                         status: "Published"
