@@ -1548,7 +1548,7 @@ function showDetails(employee, previousPage = "list") {
 
             <div class="detail-row">
                 <span>Joining Date</span>
-                <strong>${employee.joining_date || "-"}</strong>
+                <strong>${employee.joining_date ? String(employee.joining_date).slice(8, 10) + "-" + String(employee.joining_date).slice(5, 7) + "-" + String(employee.joining_date).slice(0, 4) : "-"}</strong>
             </div>
 
             <div class="detail-row">
@@ -6541,7 +6541,13 @@ if (slipEmployee) {
 
                     const optionalDetails = [
                         ["Designation", getEmployeeValue("designation", "job_title")],
-                        ["Joining Date", getEmployeeValue("joining_date", "date_of_joining", "date_joined")],
+                        ["Joining Date", (() => {
+                            const value = getEmployeeValue("joining_date", "date_of_joining", "date_joined");
+                            const date = String(value ?? "").slice(0, 10);
+                            return /^\d{4}-\d{2}-\d{2}$/.test(date)
+                                ? date.slice(8, 10) + "-" + date.slice(5, 7) + "-" + date.slice(0, 4)
+                                : value;
+                        })()],
                         ["Working Days", record.working_days ?? "-"],
                         ["Present Days", record.present_days ?? "-"],
                         ["Leave Days", record.leave_days ?? "-"],
@@ -6584,7 +6590,7 @@ if (slipEmployee) {
     <h3>PAY SLIP</h3>
     <div class="payslip-period-row">
         <p>For the Month of ${safe(monthName)}</p>
-        <span class="payslip-status-label">Status:</span>
+        <span class="payslip-status-label">Payment Method:</span>
 <span class="payslip-status">${safe(record.payment_method || "BANK")}</span>
     </div>
 </div>
@@ -6612,7 +6618,11 @@ if (slipEmployee) {
 
                             <div class="payslip-components-grid">
 <section class="payslip-section">
-                                <h4><span aria-hidden="true">💰</span> Earning</h4>
+                                <h4><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1em" height="1em" style="vertical-align:-0.15em;display:inline-block;">
+<path d="M23 9 Q32 15 41 9 L46 19 Q58 29 54 45 Q51 59 32 59 Q13 59 10 45 Q6 29 18 19 Z" fill="#F5C542" stroke="#A87516" stroke-width="2.5"/>
+<path d="M23 9 Q32 15 41 9 L44 17 Q32 22 20 17 Z" fill="#D99D25" stroke="#A87516" stroke-width="2"/>
+<text x="32" y="43" text-anchor="middle" font-size="25" font-weight="bold" fill="#68430D">৳</text>
+</svg></span> Earning</h4>
                                 <table class="payslip-table">
                                     <thead>
                                         <tr><th>Particulars</th><th>Amount</th></tr>
@@ -6631,7 +6641,7 @@ if (slipEmployee) {
                             </section>
 
                             <section class="payslip-section">
-                                <h4><span aria-hidden="true">➖</span> Deduct</h4>
+                                <h4><span aria-hidden="true">⛔</span> Deduct</h4>
                                 <table class="payslip-table">
                                     <thead>
                                         <tr><th>Particulars</th><th>Amount</th></tr>

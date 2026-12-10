@@ -12271,3 +12271,17 @@ html[data-theme="dark"] body #salaryEntryForm button.salary-payment-option[aria-
     box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.3) !important;
     opacity: 1 !important;
 }
+
+
+/* Pay Slip Single and Double buttons - match blue Back button */
+html body #paySlipPage .payslip-page-actions > #paySlipPagePrintSingleButton,
+html body #paySlipPage .payslip-page-actions > #paySlipPagePrintDoubleButton {
+    background: #17365D !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+html body #paySlipPage .payslip-page-actions > #paySlipPagePrintSingleButton:hover,
+html body #paySlipPage .payslip-page-actions > #paySlipPagePrintDoubleButton:hover {
+    opacity: 0.9;
+}

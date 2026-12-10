@@ -2324,7 +2324,7 @@
 
     /* Slightly stronger payslip border */
     #paySlipPage.payslip-double-print-mode .professional-payslip {
-        border: 1.5px solid #222 !important;
+        border: 0.5px solid #000000 !important;
     }
 
     /* Rounded copy labels, matching BANK/CASH height */
@@ -2366,7 +2366,7 @@
     }
 
     #paySlipPage.payslip-double-print-mode .professional-payslip {
-        border: 1.5px solid #222 !important;
+        border: 0.5px solid #000000 !important;
         border-radius: 7px !important;
         overflow: hidden !important;
     }
@@ -2499,7 +2499,7 @@
 @media print {
     #paySlipPage.payslip-double-print-mode .professional-payslip {
         zoom: 0.66 !important;
-        border-width: 1px !important;
+        border-width: 0.5px !important;
     }
 }
 
@@ -2521,7 +2521,7 @@
 @media print {
     #paySlipPage.payslip-double-print-mode .professional-payslip {
         zoom: 0.62 !important;
-        border: 3px solid #222 !important;
+        border: 0.5px solid #000000 !important;
     }
 }
 
@@ -2530,7 +2530,7 @@
 @media print {
     #paySlipPage.payslip-double-print-mode .professional-payslip {
         zoom: 0.62 !important;
-        border: 3px solid #222 !important;
+        border: 0.5px solid #000000 !important;
     }
 }
 
@@ -2852,4 +2852,157 @@
 /* AUTHORIZED SIGNATURE: BOLD EVERYWHERE */
 .professional-payslip .payslip-signature strong {
     font-weight: 900 !important;
+}
+
+
+
+/* DOUBLE PAYSLIP PRINT: INCREASE SECTION HEADING SIZE */
+@media print {
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-section h4 {
+        font-size: 14px !important;
+        line-height: 1.25 !important;
+    }
+}
+
+
+/* SINGLE & DOUBLE PAYSLIP PRINT: SET ALL VISIBLE BORDER STROKES TO 0.5PX */
+@media print {
+    #paySlipPage .professional-payslip,
+    #paySlipPage .professional-payslip * {
+        border-width: 0.5px !important;
+    }
+}
+
+
+
+/* FINAL PRINT BORDER FIX: SINGLE & DOUBLE PAYSLIP */
+@media print {
+
+    /* Outer payslip box */
+    #paySlipPage .professional-payslip {
+        border: 0.5px solid #000000 !important;
+    }
+
+    /* Employee information and salary tables */
+    #paySlipPage .professional-payslip .payslip-info-table,
+    #paySlipPage .professional-payslip .payslip-table {
+        border: 0 !important;
+        outline: 0.5px solid #000000 !important;
+        outline-offset: -0.5px !important;
+    }
+
+    /* All table cell lines */
+    #paySlipPage .professional-payslip .payslip-info-table th,
+    #paySlipPage .professional-payslip .payslip-info-table td,
+    #paySlipPage .professional-payslip .payslip-table th,
+    #paySlipPage .professional-payslip .payslip-table td {
+        border: 0.5px solid #000000 !important;
+        box-shadow: none !important;
+    }
+
+    /* Other bordered boxes */
+    #paySlipPage .professional-payslip .payslip-heading h3,
+    #paySlipPage .professional-payslip .payslip-words,
+    #paySlipPage .professional-payslip .payslip-section h4,
+    #paySlipPage .professional-payslip .payslip-remarks,
+    #paySlipPage .professional-payslip .payslip-net-pay {
+        border-width: 0.5px !important;
+    }
+}
+
+
+
+/* DEFINITIVE PRINT BORDER OVERRIDE */
+@media print {
+
+    /* SINGLE PAYSLIP */
+    #paySlipPage:not(.payslip-double-print-mode) .professional-payslip {
+        border: 0.5px solid #000 !important;
+    }
+
+    /* DOUBLE PAYSLIP OUTER BOX */
+    #paySlipPage.payslip-double-print-mode .professional-payslip {
+        border: 0.5px solid #000 !important;
+    }
+
+    /* ALL PAYSLIP TABLE CELLS */
+    #paySlipPage .professional-payslip .payslip-info-table th,
+    #paySlipPage .professional-payslip .payslip-info-table td,
+    #paySlipPage .professional-payslip .payslip-table th,
+    #paySlipPage .professional-payslip .payslip-table td {
+        border: 0.5px solid #000 !important;
+        box-shadow: none !important;
+    }
+
+    /* TABLE OUTLINE */
+    #paySlipPage .professional-payslip .payslip-info-table,
+    #paySlipPage .professional-payslip .payslip-table {
+        outline: 0.5px solid #000 !important;
+        outline-offset: -0.5px !important;
+    }
+}
+
+
+
+/* FINAL DOUBLE PAYSLIP THIN BORDER */
+@media print {
+    #paySlipPage.payslip-double-print-mode .professional-payslip {
+        border: 0.25px solid #000000 !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-info-table,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-table {
+        border: 0 !important;
+        border-collapse: collapse !important;
+        border-spacing: 0 !important;
+        outline: none !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-info-table th,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-info-table td,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-table th,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-table td {
+        border: 0.25px solid #000000 !important;
+        box-shadow: none !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-heading h3,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-words,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-section h4,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-remarks,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-net-pay {
+        border: 0.25px solid #000000 !important;
+        box-shadow: none !important;
+    }
+}
+
+
+/* DOUBLE PAYSLIP PRINT: THIN BORDER FOR ALL REMAINING BOXES */
+@media print {
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-detail,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-period-row p,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-period-row .payslip-status,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-net,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-remarks {
+        border: 0.25pt solid #000000 !important;
+        box-shadow: none !important;
+    }
+}
+
+
+/* DOUBLE PAYSLIP TABLE TEXT: PURE BLACK */
+@media print {
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-info-table th,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-info-table td,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-table th,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-table td,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-info-table th *,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-info-table td *,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-table th *,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-table td * {
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+    }
 }
