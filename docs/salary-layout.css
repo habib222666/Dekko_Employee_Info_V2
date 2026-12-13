@@ -3192,3 +3192,155 @@ html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-
         -webkit-text-fill-color: #000000 !important;
     }
 }
+
+
+/* NET PAY + WORDS: ONE SHARED BOX FOR VIEW AND PRINT */
+#paySlipPage .professional-payslip .payslip-net-summary {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-top: 14px !important;
+    padding: 0 !important;
+    border: 1px solid #000000 !important;
+    border-radius: 8px !important;
+    background: #f3f7fc !important;
+    overflow: hidden !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}
+
+#paySlipPage .professional-payslip .payslip-net-summary .payslip-net {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 9px 12px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #000000 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-net-summary .payslip-net span,
+#paySlipPage .professional-payslip .payslip-net-summary .payslip-net strong {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-net-summary .payslip-words {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    border: 0 !important;
+    border-top: 1px solid #000000 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+#paySlipPage .professional-payslip .payslip-net-summary .payslip-words p {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #000000 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Keep the shared box identical in print output */
+@media print {
+    #paySlipPage .professional-payslip .payslip-net-summary {
+        border: 1px solid #000000 !important;
+        background: #f3f7fc !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-net-summary .payslip-words {
+        border-top: 1px solid #000000 !important;
+    }
+}
+
+/* SQUARE CORNERS FOR PAYSLIP HEADING AND NET PAY BOX */
+.professional-payslip .payslip-section h4,
+#paySlipPage .professional-payslip .payslip-net-summary {
+    border-radius: 0 !important;
+}
+
+/* RESTORE ORIGINAL ROUNDED TABLE CORNERS */
+.professional-payslip .payslip-info-table,
+.professional-payslip .payslip-table {
+    border-radius: 8px !important;
+}
+
+/* DEEP BLUE LEFT ACCENT FOR PAYSLIP BOXES */
+.professional-payslip .payslip-info-table,
+.professional-payslip .payslip-table,
+.professional-payslip .payslip-section h4,
+#paySlipPage .professional-payslip .payslip-net-summary {
+    border-left: 5px solid #17365D !important;
+}
+
+/* MATCH PAYSLIP VIEW DESIGN IN PRINT - KEEP EXISTING ZOOM */
+
+@media print {
+
+    /* Rounded employee information and salary tables */
+    html body #paySlipPage .professional-payslip .payslip-info-table,
+    html body #paySlipPage .professional-payslip .payslip-table {
+        border-radius: 8px !important;
+        border-left: 5px solid #17365D !important;
+    }
+
+    /* Square section headings with deep blue left accent */
+    html body #paySlipPage .professional-payslip .payslip-section h4 {
+        border-radius: 0 !important;
+        border-left: 5px solid #17365D !important;
+    }
+
+    /* Shared NET PAY and In Words box */
+    html body #paySlipPage .professional-payslip .payslip-net-summary {
+        border: 1px solid #000000 !important;
+        border-left: 5px solid #17365D !important;
+        border-radius: 0 !important;
+        background: #f3f7fc !important;
+        overflow: hidden !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    html body #paySlipPage .professional-payslip .payslip-net-summary .payslip-words {
+        border-top: 1px solid #000000 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+    }
+}
+
+/* REMOVE EXTRA BLUE SHADE BELOW TABLES */
+#paySlipPage .professional-payslip .payslip-info-table,
+#paySlipPage .professional-payslip .payslip-table {
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+/* REMARKS BOX - MATCH OTHER SQUARE SHADED BOXES */
+#paySlipPage .professional-payslip .payslip-remarks {
+    border: 1px solid #000000 !important;
+    border-left: 5px solid #17365D !important;
+    border-radius: 0 !important;
+    background: #f3f7fc !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+}
+
+#paySlipPage .professional-payslip .payslip-remarks p {
+    background: transparent !important;
+    color: #000000 !important;
+}

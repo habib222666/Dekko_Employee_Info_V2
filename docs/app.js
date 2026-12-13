@@ -6591,11 +6591,11 @@ if (slipEmployee) {
     <div class="payslip-period-row">
         <p>For the Month of ${safe(monthName)}</p>
         <span class="payslip-status-label">Payment Method:</span>
-<span class="payslip-status">${safe(record.payment_method || "BANK")}</span>
+<span class="payslip-status">${String(record.payment_method || "BANK").toUpperCase() === "CASH" ? "৳ " : "🏛️ "}${safe(record.payment_method || "BANK")}</span>
     </div>
 </div>
 <section class="payslip-section payslip-employee-section">
-                                <h4><span aria-hidden="true">👤</span> Employee Information</h4>
+                                <h4><span aria-hidden="true">👤</span> Employee &amp; Attendance Information</h4>
                                 <div class="payslip-info-tables-grid">
                                     ${infoTable([
                                         ["Employee ID", record.employee_no || employee.employee_no || "—"],
@@ -6663,16 +6663,17 @@ if (slipEmployee) {
 
                                                         </div>
 
-                            ${record.remarks && String(record.remarks).trim() ? `<section class="payslip-remarks"><p><strong class="payslip-remarks-label">Remarks:</strong><span class="payslip-remarks-text">${safe(record.remarks)}</span></p></section>` : ""}
+                            ${`<section class="payslip-remarks"><p><strong class="payslip-remarks-label">Remarks:</strong><span class="payslip-remarks-text">${record.remarks && String(record.remarks).trim() ? safe(record.remarks) : "-"}</span></p></section>`}
 
-                            <section class="payslip-net">
-                                <span>NET PAY (BDT)</span>
-                                <strong>${Number(netPay) ? amount(netPay) : "-"}</strong>
-                            </section>
-
-                            <section class="payslip-words">
-                                <p><strong>Net Pay (In Words):</strong> ${Number(netPay) ? safe(amountInWords(netPay)) : "-"}</p>
-                            </section>
+<div class="payslip-net-summary">
+    <section class="payslip-net">
+        <span>NET PAY (BDT)</span>
+        <strong>${Number(netPay) ? amount(netPay) : "-"}</strong>
+    </section>
+    <section class="payslip-words">
+        <p><strong>Net Pay (In Words):</strong> ${Number(netPay) ? safe(amountInWords(netPay)) : "-"}</p>
+    </section>
+</div>
 
                             <footer class="payslip-footer">
     <p class="payslip-disclaimer">This is a system-generated payslip. For any query, please contact the HR Department.</p>
