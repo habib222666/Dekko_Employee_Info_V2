@@ -1060,6 +1060,11 @@ View Employee Details &amp; Edit
             <input type="month" id="paySlipMonth" required
                    style="display:none;" aria-hidden="true" tabindex="-1">
 
+            <label for="paySlipPaymentMethod">Payment Method</label>
+            <select id="paySlipPaymentMethod" aria-label="Pay slip payment method">
+                <option value="BANK" selected>BANK</option>
+                <option value="CASH">CASH</option>
+            </select>
             <button id="viewPaySlipButton" type="button">View Pay Slip</button>
             <button id="printPaySlipButton" type="button"
                     style="display:none;">Print Pay Slip</button>
