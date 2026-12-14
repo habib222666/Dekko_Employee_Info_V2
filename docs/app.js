@@ -1132,6 +1132,112 @@ async function loadPrivateEmployeeDetails(employeeNo) {
 }
 
 
+
+let salarySummaryRequestId = 0;
+
+async function loadEmployeeSalarySummary(employeeNo) {
+    const requestId = ++salarySummaryRequestId;
+    const summary = document.getElementById("employeeSalarySummary");
+    if (!summary) return;
+
+    summary.hidden = true;
+    ["employeeSalaryTotal", "employeeSalaryBank", "employeeSalaryCash"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = "-";
+    });
+
+    const monthElement = document.getElementById("employeeSalaryMonth");
+    if (monthElement) monthElement.textContent = "";
+
+    if (!accessToken || !employeeNo) return;
+
+    try {
+        if (!(await verifyEmployeeAdminAccess())) return;
+
+        if (
+            requestId !== salarySummaryRequestId ||
+            String(employeeDetails.dataset.employeeNo) !== String(employeeNo)
+        ) return;
+
+        const params = new URLSearchParams({
+            select: "salary_month,payable_salary,payment_method,others_allowance",
+            employee_no: "eq." + employeeNo,
+            order: "salary_month.desc"
+        });
+
+        const response = await fetch(
+            SUPABASE_URL + "/rest/v1/salary_records?" + params.toString(),
+            {
+                headers: {
+                    apikey: SUPABASE_KEY,
+                    Authorization: "Bearer " + accessToken
+                }
+            }
+        );
+
+        if (!response.ok) throw new Error("Unable to load salary summary.");
+
+        const rows = await response.json();
+
+        if (
+            requestId !== salarySummaryRequestId ||
+            String(employeeDetails.dataset.employeeNo) !== String(employeeNo)
+        ) return;
+
+        const latestSalaryMonth = rows.length ? rows[0].salary_month : null;
+        const latestMonthRows = latestSalaryMonth
+            ? rows.filter(record => record.salary_month === latestSalaryMonth)
+            : [];
+
+        let total = 0;
+        let bank = 0;
+        let cash = 0;
+        let otherAllowance = 0;
+
+        latestMonthRows.forEach(record => {
+            const allowance = Number(record.others_allowance || 0);
+            if (Number.isFinite(allowance) && allowance > 0) {
+                otherAllowance += allowance;
+            }
+
+            const amount = Number(record.payable_salary || 0);
+            if (!Number.isFinite(amount) || amount < 0) return;
+
+            total += amount;
+            const method = String(record.payment_method || "").toUpperCase();
+            if (method === "BANK") bank += amount;
+            if (method === "CASH") cash += amount;
+        });
+
+        const format = amount => "৳ " + amount.toLocaleString("en-BD", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+        document.getElementById("employeeSalaryTotal").textContent = format(total);
+        document.getElementById("employeeSalaryBank").textContent = format(bank);
+        document.getElementById("employeeSalaryCash").textContent = format(cash);
+
+        const otherAllowanceRow = document.getElementById("employeeSalaryOtherAllowanceRow");
+        const otherAllowanceElement = document.getElementById("employeeSalaryOtherAllowance");
+        if (otherAllowanceRow && otherAllowanceElement) {
+            otherAllowanceRow.hidden = otherAllowance <= 0;
+            otherAllowanceElement.textContent = format(otherAllowance);
+        }
+
+        if (monthElement && latestSalaryMonth) {
+            const parts = String(latestSalaryMonth).split("-");
+            monthElement.textContent = parts.length === 2
+                ? "Salary Month: " + parts[1] + "-" + parts[0]
+                : "Salary Month: " + latestSalaryMonth;
+        }
+
+        summary.hidden = false;
+    } catch (error) {
+        console.error("Unable to load employee salary summary:", error);
+    }
+}
+
 async function setupDetailsEdit(employee, source, previousPage) {
     const employeeNo = String(employee.employee_no || "");
     const adminUid = "f0fcbd2e-003e-4fc2-bc2e-51b13c5f0814";
@@ -1606,8 +1712,15 @@ function showDetails(employee, previousPage = "list") {
 
         </div>
 
+        <div id="employeeSalarySummary" class="details-card employee-salary-summary" hidden>
+            <h3>Salary Summary</h3>
+            <div class="detail-row"><span>Total Salary</span><strong id="employeeSalaryTotal">-</strong></div>
+            <div class="detail-row"><span>Bank</span><strong id="employeeSalaryBank">-</strong></div>
+            <div class="detail-row"><span>Cash</span><strong id="employeeSalaryCash">-</strong></div>
+            <div class="detail-row" id="employeeSalaryOtherAllowanceRow" hidden><span>Other Allowance</span><strong id="employeeSalaryOtherAllowance">-</strong></div>
+            <p id="employeeSalaryMonth"></p>
+        </div>
     `;
-
 
     const qrContainer = document.getElementById("employeeQRCode");
 
@@ -1629,6 +1742,7 @@ function showDetails(employee, previousPage = "list") {
     }
 
     loadPrivateEmployeeDetails(employee.employee_no);
+    loadEmployeeSalarySummary(employee.employee_no);
     setupDetailsEdit(employee, employeeDetails.dataset.source, previousPage);
 }
 
@@ -5277,6 +5391,7 @@ setupEmployeeForm({
         const slipEmployee = $("paySlipEmployee");
         const monthInput = $("salaryMonth");
         const slipMonth = $("paySlipMonth");
+        const slipPaymentMethod = $("paySlipPaymentMethod");
         const saveStatus = $("salarySaveStatus");
         const slipResult = $("paySlipResult");
         const slipSearchInput = $("paySlipEmployeeSearch");
@@ -6021,7 +6136,7 @@ if (slipEmployee) {
         async function saveRecords(records) {
             const response = await fetch(
                 SUPABASE_URL +
-                "/rest/v1/salary_records?on_conflict=employee_no,salary_month",
+                "/rest/v1/salary_records?on_conflict=employee_no,salary_month,payment_method",
                 {
                     method: "POST",
                     headers: {
@@ -6042,6 +6157,7 @@ if (slipEmployee) {
         let isEditingSalary = false;
         let editingEmployeeNo = "";
         let editingMonth = "";
+        let editingPaymentMethod = "";
         let originalSalaryFormValues = null;
 
         const editSalaryButton = $("editSalaryButton");
@@ -6085,6 +6201,9 @@ if (slipEmployee) {
             if (editSalaryButton) {
                 editSalaryButton.disabled = enabled;
             }
+            salaryPaymentOptions.forEach(button => {
+                button.disabled = enabled;
+            });
         }
 
         if (editSalaryButton) {
@@ -6096,6 +6215,10 @@ if (slipEmployee) {
 
                     const employeeNo = employeeSelect.value;
                     const month = monthInput.value;
+                    const paymentMethod = salaryPaymentStatus.value;
+                    if (!["BANK", "CASH"].includes(paymentMethod)) {
+                        throw new Error("Select BANK or CASH before editing.");
+                    }
 
                     if (!employeeNumbers.has(employeeNo)) {
                         throw new Error("Select an employee first.");
@@ -6108,6 +6231,7 @@ if (slipEmployee) {
                         select: "employee_no,salary_month,payable_salary,others_allowance,absent_amount,income_tax,lunch_bill,excess_mobile_bill,loan_repayment,other_deductions,working_days,present_days,leave_days,absent_days,payment_method,remarks",
                         employee_no: "eq." + employeeNo,
                         salary_month: "eq." + month,
+                        payment_method: "eq." + paymentMethod,
                         limit: "1"
                     });
 
@@ -6125,7 +6249,7 @@ if (slipEmployee) {
                     const rows = await response.json();
                     if (!rows.length) {
                         throw new Error(
-                            "No saved salary found for this employee and month."
+                            "No " + paymentMethod + " salary found for this employee and month."
                         );
                     }
 
@@ -6156,6 +6280,7 @@ if (slipEmployee) {
 
                     editingEmployeeNo = record.employee_no;
                     editingMonth = record.salary_month;
+                    editingPaymentMethod = record.payment_method || "BANK";
                     updateNet();
 
                     const salaryForm = $("salaryEntryForm");
@@ -6187,6 +6312,7 @@ if (slipEmployee) {
                 setSalaryEditMode(false);
                 editingEmployeeNo = "";
                 editingMonth = "";
+                editingPaymentMethod = "";
                 saveStatus.textContent =
                     "Edit cancelled. Original saved salary restored.";
             });
@@ -6203,11 +6329,18 @@ if (slipEmployee) {
 
                     const employeeNo = employeeSelect.value;
                     const month = monthInput.value;
+                    const paymentMethod = salaryPaymentStatus.value;
+
+                    if (!["BANK", "CASH"].includes(paymentMethod)) {
+                        throw new Error("Select BANK or CASH.");
+                    }
 
                     if (isEditingSalary &&
-                        (employeeNo !== editingEmployeeNo || month !== editingMonth)) {
+                        (employeeNo !== editingEmployeeNo ||
+                         month !== editingMonth ||
+                         paymentMethod !== editingPaymentMethod)) {
                         throw new Error(
-                            "Employee or month changed during editing. Cancel edit and load the correct salary again."
+                            "Employee, month, or payment method changed during editing. Cancel edit and load the correct salary again."
                         );
                     }
                     await updateWorkingDaysForMonth(month);
@@ -6290,7 +6423,7 @@ if (slipEmployee) {
                         allowances: allowances,
                         deductions: deductions,
                         net_pay: netPay,
-                        payment_method: $("salaryPublishStatus").value,
+                        payment_method: paymentMethod,
                         remarks: $("salaryRemarks").value.trim(),
                         status: "Published"
                     }]);
@@ -6302,6 +6435,7 @@ if (slipEmployee) {
                     originalSalaryFormValues = null;
                     editingEmployeeNo = "";
                     editingMonth = "";
+                    editingPaymentMethod = "";
                 } catch (error) {
                     saveStatus.textContent = error.message;
                 }
@@ -6344,6 +6478,10 @@ if (slipEmployee) {
 
                     const employeeNo = slipEmployee.value;
                     const month = slipMonth.value;
+                    const paymentMethod = slipPaymentMethod.value;
+                    if (!["BANK", "CASH"].includes(paymentMethod)) {
+                        throw new Error("Select BANK or CASH.");
+                    }
 
                     if (!employeeNumbers.has(employeeNo)) throw new Error("Select an employee.");
                     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
@@ -6353,7 +6491,8 @@ if (slipEmployee) {
                     const query = new URLSearchParams({
                         select: "employee_no,salary_month,payable_salary,basic_salary,allowances,deductions,net_pay,status,payment_method,house_rent_allowance,medical_allowance,conveyance_allowance,special_allowance,others_allowance,employee_provident_fund,income_tax,health_insurance,absent_amount,lunch_bill,excess_mobile_bill,loan_repayment,other_deductions,working_days,present_days,leave_days,absent_days,remarks",
                         employee_no: "eq." + employeeNo,
-                        salary_month: "eq." + month
+                        salary_month: "eq." + month,
+                        payment_method: "eq." + paymentMethod
                     });
 
                     const response = await fetch(
@@ -6369,7 +6508,7 @@ if (slipEmployee) {
                     slipResult.replaceChildren();
 
                     if (!rows.length) {
-                        slipResult.textContent = "No salary record found for this employee/month.";
+                        slipResult.textContent = "No " + paymentMethod + " salary record found for this employee/month.";
                         return;
                     }
 

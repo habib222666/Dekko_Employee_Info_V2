@@ -12285,3 +12285,48 @@ html body #paySlipPage .payslip-page-actions > #paySlipPagePrintSingleButton:hov
 html body #paySlipPage .payslip-page-actions > #paySlipPagePrintDoubleButton:hover {
     opacity: 0.9;
 }
+
+/* Admin-only Employee Details Salary Summary */
+#employeeDetails .employee-salary-summary {
+    margin-top: 16px;
+    padding: 14px;
+    border: 2px solid #dbe3ed;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+#employeeDetails .employee-salary-summary h3 {
+    margin: 0 0 10px;
+    color: #17365D;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+#employeeDetails .employee-salary-summary .detail-row:last-of-type {
+    border-bottom: 0;
+}
+
+#employeeDetails .employee-salary-summary p {
+    margin: 10px 0 0;
+    color: #64748b;
+    font-size: 13px;
+    text-align: right;
+}
+
+#employeeDetails .employee-salary-summary[hidden] {
+    display: none !important;
+}
+
+html[data-theme="dark"] #employeeDetails .employee-salary-summary h3 {
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] #employeeDetails .employee-salary-summary p {
+    color: #cbd5e1;
+}
+
+
+/* Keep hidden rows hidden inside Employee Salary Summary */
+#employeeDetails .employee-salary-summary .detail-row[hidden] {
+    display: none !important;
+}
