@@ -12330,3 +12330,80 @@ html[data-theme="dark"] #employeeDetails .employee-salary-summary p {
 #employeeDetails .employee-salary-summary .detail-row[hidden] {
     display: none !important;
 }
+
+/* HOMEPAGE 12 DASHBOARD CARDS - MATCHED SUBTITLE AND LEFT ACCENT COLORS */
+
+html body #departmentHeader > button#allEmployeesButton { --module-color: #059669 !important; }
+html body #departmentHeader > button#allDepartmentsButton { --module-color: #2563EB !important; }
+html body #departmentHeader > button#favoriteEmployeesButton { --module-color: #4338CA !important; }
+html body #departmentHeader > button#employeePabxDashboardButton { --module-color: #EA580C !important; }
+html body #departmentHeader > button#birthdayButton { --module-color: #EC4899 !important; }
+html body #departmentHeader > button#holidayCalendarButton { --module-color: #78350F !important; }
+html body #departmentHeader > button#organogramButton { --module-color: #DC2626 !important; }
+html body #departmentHeader > button#emailSignatureDashboardButton { --module-color: #22D3EE !important; }
+html body #departmentHeader > button#salaryButton { --module-color: #0F766E !important; }
+html body #departmentHeader > button#createNewEmployeeButton { --module-color: #9333EA !important; }
+html body #departmentHeader > button#headOfficeLayoutButton { --module-color: #FBBF24 !important; }
+html body #departmentHeader > button#allFactoryEmployeesButton { --module-color: #84CC16 !important; }
+
+html body #departmentHeader > button {
+    border-left: 5px solid var(--module-color) !important;
+}
+
+html body #departmentHeader > button .dashboard-subtitle {
+    color: var(--module-color) !important;
+    font-weight: 600 !important;
+}
+
+html body #departmentHeader > button .dashboard-icon {
+    background: color-mix(in srgb, var(--module-color) 12%, white) !important;
+    color: var(--module-color) !important;
+}
+
+
+/* RESTORE DASHBOARD SUBTITLE TO NEUTRAL COLOR */
+html body #departmentHeader > button .dashboard-subtitle {
+    color: #64748b !important;
+    font-weight: 500 !important;
+}
+
+
+/* DASHBOARD RIGHT-SIDE VALUE: MATCH EACH CARD'S LEFT ACCENT */
+
+html body #departmentHeader > button .dashboard-kicker {
+    color: var(--module-color) !important;
+}
+
+/* Keep subtitle neutral */
+html body #departmentHeader > button .dashboard-subtitle {
+    color: #64748b !important;
+    font-weight: 500 !important;
+}
+
+
+/* FINAL DASHBOARD 12-COLOR SYSTEM */
+
+html body #departmentHeader > button {
+    border-left: 5px solid var(--module-color) !important;
+    background: #ffffff !important;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease !important;
+}
+
+html body #departmentHeader > button:hover {
+    background: color-mix(in srgb, var(--module-color) 5%, white) !important;
+    border-left-color: var(--module-color) !important;
+}
+
+html body #departmentHeader > button .dashboard-icon {
+    background: color-mix(in srgb, var(--module-color) 12%, white) !important;
+    color: var(--module-color) !important;
+}
+
+html body #departmentHeader > button .dashboard-kicker {
+    color: var(--module-color) !important;
+}
+
+html body #departmentHeader > button .dashboard-title,
+html body #departmentHeader > button .dashboard-subtitle {
+    color: #334155 !important;
+}

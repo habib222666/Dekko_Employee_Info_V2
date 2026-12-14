@@ -1,9 +1,9 @@
+const SUPABASE_URL = 'https://' + 'jnkpswbieqoprvvkhxvu' + '.supabase.co';
+
 /* ANDROID APP DETECTION */
 if (navigator.userAgent.includes("DekkoEmployeeInfoAndroid")) {
     document.documentElement.classList.add("dekko-android-app");
 }
-
-const SUPABASE_URL = 'https://' + 'jnkpswbieqoprvvkhxvu' + '.supabase.co';
 const SUPABASE_KEY = "sb_publishable_q0cxNXSQ7iFRmCOqonhWOw_Xnt0FEnP";
 
 const rememberLogin =
@@ -142,11 +142,11 @@ function updateDashboardAdminState() {
         const title = label.querySelector(".dashboard-title");
         if (title) {
             if (button.id === "salaryButton") {
-                title.textContent = unlocked ? "Salary Portal" : "Salary Portal 🔒";
+                title.textContent = "Salary Portal";
             } else {
                 title.textContent = unlocked
                     ? "Create New Employee"
-                    : "Create New Employee 🔒";
+                    : "Create New Employee";
             }
         }
     });
@@ -259,90 +259,184 @@ if (hashParams.get("access_token")) {
 ========================= */
 
 const DESIGNATION_RANK = new Map([
-    ["Executive Director (ED)", 1],
-    ["Chief Financial Officer (CFO)", 2],
-    ["Chief Marketing Officer (CMO)", 2],
+    ["Executive Director", 1],
+
+    ["Chief Financial Officer", 2],
+    ["Chief Marketing Officer", 2],
     ["Head of Operation", 2],
+    ["General Manager", 2],
+    ["General Manager & Head", 2],
+    ["Head of General Operations", 2],
+
     ["Head of Planning", 3],
-    ["Head of CS", 3],
     ["Head of Supply Chain Management", 3],
+    ["Head of HR & Administration", 3],
     ["Divisional Head", 3],
-    ["Deputy General Manager (DGM)", 4],
-    ["Asst. General Manager (AGM)", 5],
+    ["Head of CS", 3],
+
+    ["Deputy General Manager", 4],
+    ["Regional Sales Head (DGM)", 4],
+
+    ["Asst. General Manager", 5],
+    ["Team Lead AGM", 5],
+
     ["Sr. Manager", 6],
+    ["In Charge", 6],
+
     ["Manager", 7],
-    ["In Charge", 7],
+    ["Lab Manager", 7],
+
     ["Deputy Manager", 8],
+    ["Dy. Manager", 8],
+    ["Regional Team Lead", 8],
+
+    ["Assistant Manager", 9],
     ["Asst. Manager", 9],
     ["CS Team Lead", 9],
     ["Team Lead", 9],
-    ["Regional Team Lead", 9],
+
     ["Sr. Executive", 10],
-    ["Supply Chain Analyst", 11],
     ["Sr. Designer", 10],
+    ["Sr. Creative Designer", 10],
+    ["Sr. Supervisor", 10],
+    ["Sr. Production Officer", 10],
+    ["Sr. Welfare Officer", 10],
+    ["Sr. Assistant", 10],
+    ["Sr. Operator", 10],
+    ["Sr. Proof Reader", 10],
+
     ["Executive", 11],
+    ["Executive-ECR", 11],
     ["Designer", 11],
     ["Graphics Designer", 11],
     ["3D Designer", 11],
     ["Fashion Designer", 11],
     ["Interior Designer", 11],
+    ["Creative Designer", 11],
+    ["Supply Chain Analyst", 11],
+    ["Supervisor", 11],
+    ["Medical Officer", 11],
+    ["Chemist", 11],
+    ["Operator", 11],
+    ["Sub Assistant Engineer", 11],
+    ["Sub Asst. Engineer", 11],
+
     ["Jr. Executive", 12],
     ["Jr. Merchandiser", 12],
-    ["Data Management Officer (DMO)", 13],
+    ["Jr. Supervisor", 12],
+    ["Jr. Operator", 12],
+
+    ["Data Management Officer", 13],
     ["Pattern Master", 13],
-    ["Messenger", 14],
-    ["Office Assistant", 14],
-    ["Driver", 15],
-    ["Delivery Man", 16],
-    ["Intern", 17]
+    ["Data Entry Operator", 13],
+    ["Computer Operator", 13],
+    ["Store Keeper", 13],
+    ["Jr. Operator (Store)", 13],
+
+    ["Intern", 14],
+
+    ["Messenger", 15],
+    ["Office Assistant", 15],
+
+    ["Driver", 16],
+
+    ["Delivery Man", 17]
 ]);
 
 const DESIGNATION_ORDER = [...DESIGNATION_RANK.keys()];
 
 const DESIGNATION_ALIASES = new Map([
-    ["executive director", "Executive Director (ED)"],
-    ["ed", "Executive Director (ED)"],
-    ["chief financial officer", "Chief Financial Officer (CFO)"],
-    ["cfo", "Chief Financial Officer (CFO)"],
-    ["chief marketing officer", "Chief Marketing Officer (CMO)"],
-    ["cmo", "Chief Marketing Officer (CMO)"],
+    ["executive director (ed)", "Executive Director"],
+    ["chief financial officer (cfo)", "Chief Financial Officer"],
+    ["chief marketing officer (cmo)", "Chief Marketing Officer"],
+    ["deputy general manager (dgm)", "Deputy General Manager"],
+    ["asst. general manager (agm)", "Asst. General Manager"],
+    ["data management officer (dmo)", "Data Management Officer"],
+    ["executive director", "Executive Director"],
+    ["ed", "Executive Director"],
+
+    ["chief financial officer", "Chief Financial Officer"],
+    ["cfo", "Chief Financial Officer"],
+    ["chief marketing officer", "Chief Marketing Officer"],
+    ["cmo", "Chief Marketing Officer"],
     ["head of operation", "Head of Operation"],
+    ["general manager", "General Manager"],
+    ["general manager & head", "General Manager & Head"],
+    ["head of general operations", "Head of General Operations"],
+
     ["head of planning", "Head of Planning"],
-    ["head of cs", "Head of CS"],
     ["head of supply chain management", "Head of Supply Chain Management"],
+    ["head of hr & administration", "Head of HR & Administration"],
     ["divisional head", "Divisional Head"],
-    ["deputy general manager", "Deputy General Manager (DGM)"],
-    ["regional sales head (dgm)", "Deputy General Manager (DGM)"],
-    ["dgm", "Deputy General Manager (DGM)"],
-    ["asst. general manager", "Asst. General Manager (AGM)"],
-    ["agm", "Asst. General Manager (AGM)"],
+    ["head of cs", "Head of CS"],
+
+    ["deputy general manager", "Deputy General Manager"],
+    ["dgm", "Deputy General Manager"],
+    ["regional sales head (dgm)", "Regional Sales Head (DGM)"],
+
+    ["asst. general manager", "Asst. General Manager"],
+    ["agm", "Asst. General Manager"],
+    ["team lead agm", "Team Lead AGM"],
+
     ["sr. manager", "Sr. Manager"],
-    ["manager", "Manager"],
     ["in charge", "In Charge"],
+
+    ["manager", "Manager"],
+    ["lab manager", "Lab Manager"],
+
     ["deputy manager", "Deputy Manager"],
+    ["dy. manager", "Dy. Manager"],
+    ["regional team lead", "Regional Team Lead"],
+
+    ["assistant manager", "Assistant Manager"],
     ["asst. manager", "Asst. Manager"],
     ["cs team lead", "CS Team Lead"],
     ["team lead", "Team Lead"],
-    ["regional team lead", "Regional Team Lead"],
+
     ["sr. executive", "Sr. Executive"],
-    ["supply chain analyst", "Supply Chain Analyst"],
     ["sr. designer", "Sr. Designer"],
+    ["sr. creative designer", "Sr. Creative Designer"],
+    ["sr. supervisor", "Sr. Supervisor"],
+    ["sr. production officer", "Sr. Production Officer"],
+    ["sr. welfare officer", "Sr. Welfare Officer"],
+    ["sr. assistant", "Sr. Assistant"],
+    ["sr. operator", "Sr. Operator"],
+    ["sr. proof reader", "Sr. Proof Reader"],
+
     ["executive", "Executive"],
+    ["executive-ecr", "Executive-ECR"],
     ["designer", "Designer"],
     ["graphics designer", "Graphics Designer"],
     ["3d designer", "3D Designer"],
     ["fashion designer", "Fashion Designer"],
     ["interior designer", "Interior Designer"],
+    ["creative designer", "Creative Designer"],
+    ["supply chain analyst", "Supply Chain Analyst"],
+    ["supervisor", "Supervisor"],
+    ["medical officer", "Medical Officer"],
+    ["chemist", "Chemist"],
+    ["operator", "Operator"],
+    ["sub assistant engineer", "Sub Assistant Engineer"],
+    ["sub asst. engineer", "Sub Asst. Engineer"],
+
     ["jr. executive", "Jr. Executive"],
     ["jr. merchandiser", "Jr. Merchandiser"],
-    ["data management officer", "Data Management Officer (DMO)"],
-    ["dmo", "Data Management Officer (DMO)"],
+    ["jr. supervisor", "Jr. Supervisor"],
+    ["jr. operator", "Jr. Operator"],
+
+    ["data management officer", "Data Management Officer"],
+    ["dmo", "Data Management Officer"],
     ["pattern master", "Pattern Master"],
+    ["data entry operator", "Data Entry Operator"],
+    ["computer operator", "Computer Operator"],
+    ["store keeper", "Store Keeper"],
+    ["jr. operator (store)", "Jr. Operator (Store)"],
+
+    ["intern", "Intern"],
     ["messenger", "Messenger"],
     ["office assistant", "Office Assistant"],
     ["driver", "Driver"],
-    ["delivery man", "Delivery Man"],
-    ["intern", "Intern"]
+    ["delivery man", "Delivery Man"]
 ]);
 
 function normalizeDesignation(designation) {
@@ -543,9 +637,12 @@ function getPhoto(employee) {
         ? storedPhotoPath
         : cloudinaryPrefix + encodeURIComponent(employeeNo) + ".jpg";
 
+    const cacheBustedPhotoUrl = new URL(photoUrl);
+    cacheBustedPhotoUrl.searchParams.set("v", Date.now().toString());
+
     return `
         <img
-            src="${photoUrl}"
+            src="${cacheBustedPhotoUrl.toString()}"
             alt="Employee photo"
             class="employee-photo"
             loading="lazy"
@@ -731,8 +828,8 @@ async function showFavoriteEmployees() {
     favoriteEmployeeList.innerHTML = "<p>Loading favorite employees...</p>";
 
     const sources = [
-        { key: "headoffice", title: "Employees (Head Office)", view: "employee_directory_public" },
-        { key: "factory", title: "Employees (Factory)", view: "employee_directory_factory_public" }
+        { key: "headoffice", title: "❤️ Favorite Employees (Head Office)", view: "employee_directory_public" },
+        { key: "factory", title: "❤️ Favorite Employees (Factory)", view: "employee_directory_factory_public" }
     ];
 
     favoriteEmployeeList.innerHTML = "";
@@ -1035,6 +1132,85 @@ async function loadPrivateEmployeeDetails(employeeNo) {
 }
 
 
+
+let salarySummaryRequestId = 0;
+
+async function loadEmployeeSalarySummary(employeeNo) {
+    const requestId = ++salarySummaryRequestId;
+    const summary = document.getElementById("employeeSalarySummary");
+    if (!summary) return;
+
+    summary.hidden = true;
+
+    ["employeeSalaryTotal", "employeeSalaryBank", "employeeSalaryCash"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = "-";
+    });
+
+    const monthElement = document.getElementById("employeeSalaryMonth");
+    if (monthElement) monthElement.textContent = "";
+
+    if (!accessToken || !employeeNo) return;
+
+    try {
+        if (!(await verifyEmployeeAdminAccess())) return;
+
+        if (
+            requestId !== salarySummaryRequestId ||
+            String(employeeDetails.dataset.employeeNo) !== String(employeeNo)
+        ) return;
+
+        const params = new URLSearchParams({
+            select: "salary_month,bank_payable_salary,cash_payable_salary",
+            employee_no: "eq." + employeeNo,
+            order: "salary_month.desc",
+            limit: "1"
+        });
+
+        const response = await fetch(
+            SUPABASE_URL + "/rest/v1/salary_records?" + params.toString(),
+            { headers: apiHeaders() }
+        );
+
+        if (!response.ok) throw new Error("Unable to load salary summary.");
+
+        const rows = await response.json();
+
+        if (
+            requestId !== salarySummaryRequestId ||
+            String(employeeDetails.dataset.employeeNo) !== String(employeeNo) ||
+            !rows.length
+        ) return;
+
+        const record = rows[0];
+        const bank = Number(record.bank_payable_salary || 0);
+        const cash = Number(record.cash_payable_salary || 0);
+
+        if (!Number.isFinite(bank) || !Number.isFinite(cash)) return;
+
+        const format = amount => "৳ " + amount.toLocaleString("en-BD", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+        document.getElementById("employeeSalaryTotal").textContent = format(bank + cash);
+        document.getElementById("employeeSalaryBank").textContent = format(bank);
+        document.getElementById("employeeSalaryCash").textContent = format(cash);
+
+        if (monthElement && record.salary_month) {
+            const parts = String(record.salary_month).split("-");
+            monthElement.textContent = parts.length === 2
+                ? "Salary Month: " + parts[1] + "-" + parts[0]
+                : "Salary Month: " + record.salary_month;
+        }
+
+        summary.hidden = false;
+    } catch (error) {
+        console.error("Unable to load employee salary summary.");
+    }
+}
+
+
 async function setupDetailsEdit(employee, source, previousPage) {
     const employeeNo = String(employee.employee_no || "");
     const adminUid = "f0fcbd2e-003e-4fc2-bc2e-51b13c5f0814";
@@ -1062,10 +1238,13 @@ async function setupDetailsEdit(employee, source, previousPage) {
     }
 
     try {
-        if (!(await verifyAdmin()) || !isCurrentEmployee()) return;
+        if (!(await verifyEmployeeManagementAccess()) || !isCurrentEmployee()) return;
+        const isAdmin = await verifyEmployeeAdminAccess();
 
         const params = new URLSearchParams({
-            select: "employee_no,employee_name,designation,company,department,phone_official,personal_no,email_official,pabx_number,blood_group,joining_date,birthday_text,date_of_birth,nid,tin_no,bank_name,account_no",
+            select: isAdmin
+                ? "employee_no,employee_name,designation,company,department,phone_official,personal_no,email_official,pabx_number,blood_group,joining_date,birthday_text,date_of_birth,nid,tin_no,bank_name,account_no"
+                : "employee_no,employee_name,designation,company,department,phone_official,email_official,pabx_number,blood_group,joining_date,birthday_text,date_of_birth",
             employee_no: "eq." + employeeNo,
             limit: "1"
         });
@@ -1097,12 +1276,19 @@ async function setupDetailsEdit(employee, source, previousPage) {
         editButton.className = "details-edit-button";
         editButton.textContent = "✎ Edit Employee";
 
-        const deleteButton = document.createElement("button");
-        deleteButton.type = "button";
-        deleteButton.className = "details-delete-button";
-        deleteButton.textContent = "Delete Employee";
-        toolbar.append(editButton, deleteButton);
-        if (previousPage === "adminEdit") deleteButton.hidden = true;
+        const standalonePage = Boolean(
+            document.body.dataset.employeeStandaloneSource
+        );
+        let deleteButton = null;
+        toolbar.appendChild(editButton);
+        if (!standalonePage && isAdmin) {
+            deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "details-delete-button";
+            deleteButton.textContent = "Delete Employee";
+            toolbar.appendChild(deleteButton);
+            if (previousPage === "adminEdit") deleteButton.hidden = true;
+        }
 
         const form = document.createElement("form");
         form.className = "details-edit-form";
@@ -1131,6 +1317,9 @@ async function setupDetailsEdit(employee, source, previousPage) {
             ["account_no", "Account No.", "text"]
         ];
 
+        const privateFields = new Set([
+            "personal_no", "nid", "tin_no", "bank_name", "account_no"
+        ]);
         const inputs = {};
 
         fields.forEach(([key, labelText, type]) => {
@@ -1141,7 +1330,10 @@ async function setupDetailsEdit(employee, source, previousPage) {
             const input = document.createElement("input");
             input.type = type;
             input.name = key;
-            input.value = record[key] == null ? "" : String(record[key]);
+            input.value = !isAdmin && privateFields.has(key)
+                ? ""
+                : (record[key] == null ? "" : String(record[key]));
+            if (!isAdmin && privateFields.has(key)) input.readOnly = true;
 
             if (type === "date" && input.value) {
                 input.value = input.value.slice(0, 10);
@@ -1191,7 +1383,7 @@ async function setupDetailsEdit(employee, source, previousPage) {
             status.textContent = "";
         });
 
-        deleteButton.addEventListener("click", async () => {
+        if (deleteButton) deleteButton.addEventListener("click", async () => {
             if (deleteButton.disabled || !isCurrentEmployee()) return;
 
             const employeeName =
@@ -1269,16 +1461,18 @@ async function setupDetailsEdit(employee, source, previousPage) {
 
             saveButton.disabled = true;
             saveButton.textContent = "Updating...";
-            status.textContent = "Verifying administrator access...";
+            status.textContent = "Verifying employee management access...";
 
             try {
-                if (!(await verifyAdmin())) {
-                    throw new Error("Administrator login is required.");
+                if (!(await verifyEmployeeManagementAccess())) {
+                    throw new Error("Authorized Employee Management account required.");
                 }
                 if (!isCurrentEmployee()) return;
 
+                const canEditPrivateFields = await verifyEmployeeAdminAccess();
                 const payload = {};
                 fields.forEach(([key, labelText, type]) => {
+                    if (!canEditPrivateFields && privateFields.has(key)) return;
                     const value = inputs[key].value.trim();
                     payload[key] = type === "date" ? (value || null) : value;
                 });
@@ -1333,10 +1527,12 @@ async function setupDetailsEdit(employee, source, previousPage) {
 }
 
 let detailsPreviousPage = "list";
+let detailsPreviousScrollY = 0;
 
 function showDetails(employee, previousPage = "list") {
 
     detailsPreviousPage = previousPage;
+    if (previousPage === "allEmployees") detailsPreviousScrollY = window.scrollY;
 
     listPage.style.display =
         "none";
@@ -1489,8 +1685,14 @@ function showDetails(employee, previousPage = "list") {
 
         </div>
 
+        <div id="employeeSalarySummary" class="details-card employee-salary-summary" hidden>
+            <h3>Salary Summary</h3>
+            <div class="detail-row"><span>Total Salary</span><strong id="employeeSalaryTotal">-</strong></div>
+            <div class="detail-row"><span>Bank</span><strong id="employeeSalaryBank">-</strong></div>
+            <div class="detail-row"><span>Cash</span><strong id="employeeSalaryCash">-</strong></div>
+            <p id="employeeSalaryMonth"></p>
+        </div>
     `;
-
 
     const qrContainer = document.getElementById("employeeQRCode");
 
@@ -1512,6 +1714,7 @@ function showDetails(employee, previousPage = "list") {
     }
 
     loadPrivateEmployeeDetails(employee.employee_no);
+    loadEmployeeSalarySummary(employee.employee_no);
     setupDetailsEdit(employee, employeeDetails.dataset.source, previousPage);
 }
 
@@ -1617,10 +1820,14 @@ async function loadEmployeeSelect() {
     employeeSelect.replaceChildren(new Option("Select employee", ""));
 
     try {
-        const sources = [
+        const allSources = [
             { key: "headoffice", label: "Head Office", view: "employee_directory_public" },
             { key: "factory", label: "Factory", view: "employee_directory_factory_public" }
         ];
+        const standaloneSource = document.body.dataset.employeeStandaloneSource;
+        const sources = standaloneSource
+            ? allSources.filter(source => source.key === standaloneSource)
+            : allSources;
 
         const results = await Promise.all(sources.map(async source => {
             const response = await fetch(
@@ -1687,6 +1894,13 @@ async function loadEmployeeSelect() {
 
 const editExistingEmployeeSource =
     document.getElementById("editExistingEmployeeSource");
+const employeeStandaloneSource =
+    document.body.dataset.employeeStandaloneSource || "";
+
+if (employeeStandaloneSource && editExistingEmployeeSource) {
+    editExistingEmployeeSource.value = employeeStandaloneSource;
+    editExistingEmployeeSource.disabled = true;
+}
 const editExistingEmployeeInput =
     document.getElementById("editExistingEmployeeInput");
 const editExistingEmployeeSearch =
@@ -1760,7 +1974,7 @@ function selectExistingEmployee(employee) {
 
 async function searchExistingEmployee() {
     const requestId = ++editExistingEmployeeRequest;
-    const source = editExistingEmployeeSource.value;
+    const source = employeeStandaloneSource || editExistingEmployeeSource.value;
     const query = editExistingEmployeeInput.value.trim().toLocaleLowerCase();
 
     editExistingEmployeeSelected = null;
@@ -1837,16 +2051,16 @@ editExistingEmployeeInput?.addEventListener("keydown", event => {
     }
 });
 
-editExistingEmployeeOpen?.addEventListener("click", () => {
+editExistingEmployeeOpen?.addEventListener("click", async () => {
     const employee = editExistingEmployeeSelected;
 
-    if (!employee || !accessToken) {
+    if (!employee || !(await verifyEmployeeManagementAccess())) {
         editExistingEmployeeStatus.textContent =
-            "Administrator login is required.";
+            "Authorized Employee Management account required.";
         return;
     }
 
-    currentEmployeeSource = editExistingEmployeeSource.value;
+    currentEmployeeSource = employeeStandaloneSource || editExistingEmployeeSource.value;
     const editPage = document.getElementById("editExistingEmployeePage");
     if (editPage) editPage.style.display = "none";
     showDetails(employee, "adminEdit");
@@ -2025,10 +2239,11 @@ forgotPasswordButton.addEventListener(
 
 
 const EMPLOYEE_ADMIN_UID = "f0fcbd2e-003e-4fc2-bc2e-51b13c5f0814";
+const EMPLOYEE_EDITOR_UID = "0e6a7207-5ccd-4e3b-9531-59639d765b0a";
+let employeeAccessRole = null;
 
-async function verifyEmployeeAdminAccess() {
-    if (!accessToken) return false;
-
+async function getEmployeeAccessRole() {
+    if (!accessToken) return null;
     try {
         const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
             headers: {
@@ -2036,25 +2251,36 @@ async function verifyEmployeeAdminAccess() {
                 Authorization: "Bearer " + accessToken
             }
         });
-
-        if (!response.ok) return false;
-
+        if (!response.ok) return null;
         const user = await response.json();
-        return user.id === EMPLOYEE_ADMIN_UID;
+        if (user.id === EMPLOYEE_ADMIN_UID) return "admin";
+        if (user.id === EMPLOYEE_EDITOR_UID) return "editor";
+        return null;
     } catch (error) {
-        console.error("Admin verification failed:", error);
-        return false;
+        console.error("Employee access verification failed:", error);
+        return null;
     }
+}
+
+async function verifyEmployeeAdminAccess() {
+    return (await getEmployeeAccessRole()) === "admin";
+}
+
+async function verifyEmployeeManagementAccess() {
+    return Boolean(await getEmployeeAccessRole());
 }
 
 function setEmployeeAdminPanelVisible(allowed) {
     const panel = document.getElementById("employeeAddAdminOnly");
-
-    // The Add Employee cards are moved into separate feature pages.
-    // Keep the old wrapper hidden; Admin UID verification remains unchanged.
     if (panel) panel.style.display = "none";
 
-    if (!allowed) {
+    const isAdmin = Boolean(allowed && employeeAccessRole === "admin");
+    const isEditor = Boolean(allowed && employeeAccessRole === "editor");
+
+    const editMenuButton = document.getElementById("editExistingEmployeeMenuButton");
+    if (editMenuButton) editMenuButton.hidden = !allowed || (!isAdmin && !isEditor);
+
+    if (!allowed || (!isAdmin && !isEditor)) {
         [
             "addHeadOfficeEmployeePage",
             "addFactoryEmployeePage",
@@ -2064,12 +2290,88 @@ function setEmployeeAdminPanelVisible(allowed) {
             const page = document.getElementById(id);
             if (page) page.style.display = "none";
         });
-    }
+}
 }
 
 /* =========================
    RESTORE SAVED ADMIN SESSION
 ========================= */
+
+
+function resetDashboardIdentity() {
+    const portal = document.getElementById("corporatePortalLabel");
+    const profile = document.getElementById("dashboardAdminProfile");
+    const photo = document.getElementById("dashboardAdminPhoto");
+    const name = document.getElementById("dashboardAdminName");
+
+    if (portal) portal.style.display = "";
+    if (profile) profile.style.display = "none";
+    if (photo) photo.innerHTML = "";
+    if (name) name.textContent = "";
+}
+
+async function loadDashboardAdminProfile() {
+    resetDashboardIdentity();
+    if (!accessToken) return;
+
+    try {
+        const authResponse = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+            headers: {
+                "apikey": SUPABASE_KEY,
+                "Authorization": "Bearer " + accessToken
+            }
+        });
+
+        if (!authResponse.ok) return;
+
+        const authUser = await authResponse.json();
+        const email = String(authUser.email || "").trim();
+        if (!email) return;
+
+        for (const view of [
+            "employee_directory_public",
+            "employee_directory_factory_public"
+        ]) {
+            const params = new URLSearchParams({
+                select: "employee_no,employee_name,email_official,photo_path",
+                email_official: `ilike.${email}`,
+                limit: "1"
+            });
+
+            const response = await fetch(
+                `${SUPABASE_URL}/rest/v1/${view}?${params.toString()}`,
+                {
+                    headers: {
+                        "apikey": SUPABASE_KEY,
+                        "Authorization": "Bearer " + SUPABASE_KEY
+                    }
+                }
+            );
+
+            if (!response.ok) continue;
+
+            const rows = await response.json();
+            if (!Array.isArray(rows) || !rows.length) continue;
+
+            const employee = rows[0];
+            if (!employee.employee_name) return;
+
+            const photo = document.getElementById("dashboardAdminPhoto");
+            const name = document.getElementById("dashboardAdminName");
+            const portal = document.getElementById("corporatePortalLabel");
+            const profile = document.getElementById("dashboardAdminProfile");
+
+            if (photo) photo.innerHTML = getPhoto(employee);
+            if (name) name.textContent = employee.employee_name;
+            if (portal) portal.style.display = "none";
+            if (profile) profile.style.display = "inline-flex";
+            return;
+        }
+    } catch (error) {
+        console.error("Dashboard profile load failed:", error);
+        resetDashboardIdentity();
+    }
+}
 
 async function restoreSavedAdminSession() {
 
@@ -2086,6 +2388,7 @@ async function restoreSavedAdminSession() {
             JSON.parse(savedSession);
 
         if (!session.access_token) {
+            employeeAccessRole = null;
             localStorage.removeItem(
                 "dekko_admin_session"
             );
@@ -2106,6 +2409,7 @@ async function restoreSavedAdminSession() {
             );
 
         if (!response.ok) {
+            employeeAccessRole = null;
             localStorage.removeItem(
                 "dekko_admin_session"
             );
@@ -2114,7 +2418,8 @@ async function restoreSavedAdminSession() {
 
         const sessionUser = await response.json();
 
-        if (sessionUser.id !== EMPLOYEE_ADMIN_UID) {
+        if (![EMPLOYEE_ADMIN_UID, EMPLOYEE_EDITOR_UID].includes(sessionUser.id)) {
+            employeeAccessRole = null;
             localStorage.removeItem("dekko_admin_session");
             accessToken = null;
             setEmployeeAdminPanelVisible(false);
@@ -2122,6 +2427,7 @@ async function restoreSavedAdminSession() {
         }
 
         accessToken = session.access_token;
+        employeeAccessRole = sessionUser.id === EMPLOYEE_ADMIN_UID ? "admin" : "editor";
         setEmployeeAdminPanelVisible(true);
 
         loginPage.style.display =
@@ -2130,6 +2436,7 @@ async function restoreSavedAdminSession() {
         adminPage.style.display = "none";
         listPage.style.display = "block";
         updateDashboardAdminState();
+        await loadDashboardAdminProfile();
 
         uploadStatus.textContent = "";
         loadEmployeeSelect();
@@ -2139,6 +2446,7 @@ async function restoreSavedAdminSession() {
         );
 
     } catch (error) {
+            employeeAccessRole = null;
 
         console.error(
             "Session restore failed:",
@@ -2173,7 +2481,18 @@ async function restoreSavedAdminSession() {
     }
 
     function openFeaturePage(id) {
-        if (!accessToken) return;
+        if (!accessToken || !employeeAccessRole) return;
+
+        const editorAllowedPages = [
+            "addHeadOfficeEmployeePage",
+            "addFactoryEmployeePage",
+            "employeePhotoUploadPage",
+            "editExistingEmployeePage"
+        ];
+
+        if (employeeAccessRole === "editor" && !editorAllowedPages.includes(id)) return;
+        if (employeeAccessRole !== "admin" && employeeAccessRole !== "editor") return;
+
         hideFeaturePages();
         adminPage.style.display = "none";
         document.getElementById("createEmployeeMenuPage").style.display = "none";
@@ -2196,6 +2515,8 @@ async function restoreSavedAdminSession() {
                 typeof frameWindow.refreshSignatureAdminAccess === "function") {
                 frameWindow.refreshSignatureAdminAccess();
             }
+
+
         } catch (error) {
             console.warn("Signature Editor access refresh failed:", error);
         }
@@ -2217,7 +2538,7 @@ async function restoreSavedAdminSession() {
     function openEmailSignatureDivision(file) {
         signatureChooser.style.display = "none";
         signatureFrameWrap.style.display = "block";
-        signatureBackButton.textContent = "← Back to Divisions";
+        signatureBackButton.textContent = "← Back";
         signatureFrame.src = file;
         window.scrollTo(0, 0);
     }
@@ -2236,6 +2557,10 @@ async function restoreSavedAdminSession() {
 
     document.getElementById("emailSignatureFactoryButton")?.addEventListener("click", () => {
         openEmailSignatureDivision("email-signature-factory.html");
+    });
+
+    document.getElementById("emailSignatureNiraanButton")?.addEventListener("click", () => {
+        openEmailSignatureDivision("email-signature-niraan.html");
     });
 
     signatureBackButton?.addEventListener("click", () => {
@@ -2269,7 +2594,7 @@ async function restoreSavedAdminSession() {
     if (oldWrapper) oldWrapper.style.display = "none";
 
     document.getElementById("createNewEmployeeButton")?.addEventListener("click", () => {
-        if (!accessToken) {
+        if (!accessToken || !employeeAccessRole) {
             updateDashboardAdminState();
             return;
         }
@@ -2369,7 +2694,7 @@ async function restoreSavedAdminSession() {
         const thead = document.createElement("thead");
         const headerRow = document.createElement("tr");
 
-        ["Sl.", "Department", "Name", "Designation", "PABX No."].forEach(label => {
+        ["Sl.", "Department", "Name", "Designation", "PABX"].forEach(label => {
             const th = document.createElement("th");
             th.textContent = label;
             headerRow.appendChild(th);
@@ -2627,11 +2952,13 @@ loginButton.addEventListener(
 
             accessToken = data.access_token;
 
-            if (!(await verifyEmployeeAdminAccess())) {
+            employeeAccessRole = await getEmployeeAccessRole();
+            if (!employeeAccessRole) {
                 accessToken = null;
+                employeeAccessRole = null;
                 localStorage.removeItem("dekko_admin_session");
                 setEmployeeAdminPanelVisible(false);
-                throw new Error("This account is not authorized. Only the designated Admin can access this panel.");
+                throw new Error("This account is not authorized to access the Employee Management panel.");
             }
 
             setEmployeeAdminPanelVisible(true);
@@ -2668,6 +2995,7 @@ loginButton.addEventListener(
             document.getElementById("createEmployeeMenuPage").style.display = "none";
             listPage.style.display = "block";
             setEmployeeAdminPanelVisible(true);
+            await loadDashboardAdminProfile();
             updateDashboardAdminState();
 
             uploadStatus.textContent = "";
@@ -2723,6 +3051,8 @@ adminBackButton.addEventListener("click", function() {
 
 logoutButton.addEventListener("click", function() {
     accessToken = null;
+    employeeAccessRole = null;
+    resetDashboardIdentity();
     localStorage.removeItem("dekko_admin_session");
 
     [
@@ -2744,40 +3074,238 @@ logoutButton.addEventListener("click", function() {
     uploadStatus.textContent = "";
 });
 
-uploadPhotoButton.addEventListener("click", async function() {
+const photoCropEditor = document.getElementById("photoCropEditor");
+const photoCropCanvas = document.getElementById("photoCropCanvas");
+const photoCropZoom = document.getElementById("photoCropZoom");
+const photoCropCancel = document.getElementById("photoCropCancel");
+const photoCropConfirm = document.getElementById("photoCropConfirm");
+
+let cropImage = null;
+let cropScale = 1;
+let cropBaseScale = 1;
+let cropOffsetX = 0;
+let cropOffsetY = 0;
+let cropPointer = null;
+let cropStartX = 0;
+let cropStartY = 0;
+let cropStartOffsetX = 0;
+let cropStartOffsetY = 0;
+
+const squareCropEnabled = Boolean(
+    photoCropEditor &&
+    photoCropCanvas &&
+    photoCropZoom &&
+    photoCropCancel &&
+    photoCropConfirm
+);
+
+if (squareCropEnabled) {
+    uploadPhotoButton.hidden = true;
+
+    const cropContext = photoCropCanvas.getContext("2d");
+    const cropSize = photoCropCanvas.width;
+
+    function drawPhotoCrop() {
+        if (!cropImage) return;
+
+        const scale = cropBaseScale * cropScale;
+        const width = cropImage.naturalWidth * scale;
+        const height = cropImage.naturalHeight * scale;
+
+        const minX = cropSize - width;
+        const minY = cropSize - height;
+
+        cropOffsetX = Math.min(0, Math.max(minX, cropOffsetX));
+        cropOffsetY = Math.min(0, Math.max(minY, cropOffsetY));
+
+        cropContext.clearRect(0, 0, cropSize, cropSize);
+        cropContext.fillStyle = "#e2e8f0";
+        cropContext.fillRect(0, 0, cropSize, cropSize);
+        cropContext.drawImage(
+            cropImage,
+            cropOffsetX,
+            cropOffsetY,
+            width,
+            height
+        );
+    }
+
+    function openPhotoCrop(file) {
+        const imageUrl = URL.createObjectURL(file);
+        const image = new Image();
+
+        image.onload = function() {
+            if (cropImage?.src?.startsWith("blob:")) {
+                URL.revokeObjectURL(cropImage.src);
+            }
+
+            cropImage = image;
+            cropBaseScale = Math.max(
+                cropSize / image.naturalWidth,
+                cropSize / image.naturalHeight
+            );
+            cropScale = 1;
+            cropOffsetX = (cropSize - image.naturalWidth * cropBaseScale) / 2;
+            cropOffsetY = (cropSize - image.naturalHeight * cropBaseScale) / 2;
+            photoCropZoom.value = "1";
+            photoCropEditor.hidden = false;
+            drawPhotoCrop();
+            uploadStatus.textContent = "Adjust the photo, then confirm to upload.";
+        };
+
+        image.onerror = function() {
+            URL.revokeObjectURL(imageUrl);
+            uploadStatus.textContent = "Could not open this image. Please choose another photo.";
+            photoInput.value = "";
+        };
+
+        image.src = imageUrl;
+    }
+
+    photoCropCanvas.addEventListener("pointerdown", function(event) {
+        if (!cropImage) return;
+
+        cropPointer = event.pointerId;
+        cropStartX = event.clientX;
+        cropStartY = event.clientY;
+        cropStartOffsetX = cropOffsetX;
+        cropStartOffsetY = cropOffsetY;
+        photoCropCanvas.setPointerCapture(event.pointerId);
+    });
+
+    photoCropCanvas.addEventListener("pointermove", function(event) {
+        if (cropPointer !== event.pointerId || !cropImage) return;
+
+        const rect = photoCropCanvas.getBoundingClientRect();
+        const scaleX = cropSize / rect.width;
+        const scaleY = cropSize / rect.height;
+
+        cropOffsetX = cropStartOffsetX + (event.clientX - cropStartX) * scaleX;
+        cropOffsetY = cropStartOffsetY + (event.clientY - cropStartY) * scaleY;
+        drawPhotoCrop();
+    });
+
+    function stopCropDrag(event) {
+        if (cropPointer === event.pointerId) cropPointer = null;
+    }
+
+    photoCropCanvas.addEventListener("pointerup", stopCropDrag);
+    photoCropCanvas.addEventListener("pointercancel", stopCropDrag);
+    photoCropCanvas.addEventListener("lostpointercapture", stopCropDrag);
+
+    photoCropZoom.addEventListener("input", function() {
+        if (!cropImage) return;
+
+        const oldScale = cropBaseScale * cropScale;
+        const centerX = cropSize / 2;
+        const centerY = cropSize / 2;
+        const imageX = (centerX - cropOffsetX) / oldScale;
+        const imageY = (centerY - cropOffsetY) / oldScale;
+
+        cropScale = Number(photoCropZoom.value);
+        const newScale = cropBaseScale * cropScale;
+
+        cropOffsetX = centerX - imageX * newScale;
+        cropOffsetY = centerY - imageY * newScale;
+        drawPhotoCrop();
+    });
+
+    photoCropCancel.addEventListener("click", function() {
+        if (cropImage?.src?.startsWith("blob:")) {
+            URL.revokeObjectURL(cropImage.src);
+        }
+        cropImage = null;
+        cropPointer = null;
+        photoCropEditor.hidden = true;
+        photoInput.value = "";
+        uploadStatus.textContent = "Photo selection cancelled. No upload was made.";
+    });
+
+    photoCropConfirm.addEventListener("click", async function() {
+        if (!cropImage) {
+            uploadStatus.textContent = "Please select a photo first.";
+            return;
+        }
+
+        photoCropConfirm.disabled = true;
+        uploadStatus.textContent = "Preparing cropped photo...";
+
+        try {
+            const blob = await new Promise((resolve, reject) => {
+                photoCropCanvas.toBlob(
+                    result => result ? resolve(result) : reject(new Error("Could not create cropped photo.")),
+                    "image/jpeg",
+                    0.92
+                );
+            });
+
+            const selected = employeeSelect.selectedOptions[0];
+            const source = selected?.dataset.source;
+            const employeeNo = selected?.dataset.employeeNo;
+
+            if (!source || !employeeNo) {
+                throw new Error("Please select an employee before uploading.");
+            }
+
+            const standaloneSource = document.body.dataset.employeeStandaloneSource;
+            if (standaloneSource && source !== standaloneSource) {
+                throw new Error("This page can only upload photos for its own employee category.");
+            }
+
+            if (!accessToken) {
+                throw new Error("Please log in first.");
+            }
+
+            const croppedFile = new File(
+                [blob],
+                `${employeeNo}_cropped.jpg`,
+                { type: "image/jpeg" }
+            );
+
+            await uploadEmployeePhoto(croppedFile, source, employeeNo);
+            if (uploadStatus.textContent.startsWith("Photo uploaded successfully")) {
+                photoCropEditor.hidden = true;
+                if (cropImage?.src?.startsWith("blob:")) {
+                    URL.revokeObjectURL(cropImage.src);
+                }
+                cropImage = null;
+            }
+        } catch (error) {
+            console.error("Photo crop/upload error:", error);
+            uploadStatus.textContent = "Upload failed: " + (error?.message || "Unexpected error.");
+        } finally {
+            photoCropConfirm.disabled = false;
+        }
+    });
+
+    photoInput.addEventListener("change", function() {
+        const file = photoInput.files?.[0];
+        if (!file) return;
+
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+            uploadStatus.textContent = "Please choose a JPG, PNG, or WebP image.";
+            photoInput.value = "";
+            return;
+        }
+
+        if (file.size < 1 || file.size > 10 * 1024 * 1024) {
+            uploadStatus.textContent = "Photo size must be 10 MB or less.";
+            photoInput.value = "";
+            return;
+        }
+
+        openPhotoCrop(file);
+    });
+}
+
+async function uploadEmployeePhoto(file, source, employeeNo) {
     if (!accessToken) {
-        uploadStatus.textContent = "Please login first.";
-        return;
-    }
-
-    const selected = employeeSelect.selectedOptions[0];
-    const source = selected?.dataset.source;
-    const employeeNo = selected?.dataset.employeeNo;
-    const file = photoInput.files?.[0];
-
-    if (!source || !employeeNo) {
-        uploadStatus.textContent = "Please select an employee.";
-        return;
-    }
-
-    if (!file) {
-        uploadStatus.textContent = "Please choose a photo file first.";
-        photoInput.focus();
-        return;
-    }
-
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-        uploadStatus.textContent = "Please choose a JPG, PNG, or WebP image.";
-        return;
-    }
-
-    if (file.size < 1 || file.size > 10 * 1024 * 1024) {
-        uploadStatus.textContent = "Photo size must be 10 MB or less.";
-        return;
+        throw new Error("Please log in first.");
     }
 
     uploadPhotoButton.disabled = true;
-    uploadStatus.textContent = "Uploading photo...";
+    if (photoCropConfirm) photoCropConfirm.disabled = true;
+    uploadStatus.textContent = "Uploading cropped photo...";
 
     try {
         const form = new FormData();
@@ -2817,18 +3345,54 @@ uploadPhotoButton.addEventListener("click", async function() {
         await loadEmployees(source);
         await loadEmployeeSelect();
         employeeSelect.value = `${source}::${employeeNo}`;
-    } catch (error) {
-        console.error("Photo upload error:", error);
-        uploadStatus.textContent =
-            "Upload failed: " + (error?.message || "Unexpected error.");
     } finally {
         uploadPhotoButton.disabled = false;
+        if (photoCropConfirm) photoCropConfirm.disabled = false;
     }
-});
-photoInput.addEventListener("change", function() {
-    const file = photoInput.files?.[0];
-    if (file) uploadStatus.textContent = "Selected file: " + file.name;
-});
+}
+
+if (!squareCropEnabled) {
+    uploadPhotoButton.addEventListener("click", async function() {
+        const selected = employeeSelect.selectedOptions[0];
+        const source = selected?.dataset.source;
+        const employeeNo = selected?.dataset.employeeNo;
+        const file = photoInput.files?.[0];
+
+        if (!source || !employeeNo) {
+            uploadStatus.textContent = "Please select an employee.";
+            return;
+        }
+
+        if (!file) {
+            uploadStatus.textContent = "Please choose a photo file first.";
+            photoInput.focus();
+            return;
+        }
+
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+            uploadStatus.textContent = "Please choose a JPG, PNG, or WebP image.";
+            return;
+        }
+
+        if (file.size < 1 || file.size > 10 * 1024 * 1024) {
+            uploadStatus.textContent = "Photo size must be 10 MB or less.";
+            return;
+        }
+
+        try {
+            await uploadEmployeePhoto(file, source, employeeNo);
+        } catch (error) {
+            console.error("Photo upload error:", error);
+            uploadStatus.textContent =
+                "Upload failed: " + (error?.message || "Unexpected error.");
+        }
+    });
+
+    photoInput.addEventListener("change", function() {
+        const file = photoInput.files?.[0];
+        if (file) uploadStatus.textContent = "Selected file: " + file.name;
+    });
+}
 
 /* =========================
    BACK BUTTON
@@ -2894,7 +3458,6 @@ backButton.addEventListener(
             allEmployeesPage.style.display =
                 "block";
 
-            showEmployees(employees);
 
         } else {
 
@@ -2915,7 +3478,7 @@ backButton.addEventListener(
         }
 
         window.scrollTo({
-            top: 0,
+            top: detailsPreviousPage === "allEmployees" ? detailsPreviousScrollY : 0,
             behavior: "smooth"
         });
 
@@ -3254,6 +3817,12 @@ function renderHomeBirthdayCelebrations() {
 
 let selectedBirthdayMonth = null;
 let selectedBirthdayEmployees = [];
+let birthdayEmployees = [];
+let birthdaySourceName = "";
+let birthdayLoadRequestId = 0;
+
+const headOfficeBirthdayButton = document.getElementById("headOfficeBirthdayButton");
+const factoryBirthdayButton = document.getElementById("factoryBirthdayButton");
 
 const birthdayExportActions = document.getElementById("birthdayExportActions");
 const birthdayPrintButton = document.getElementById("birthdayPrintButton");
@@ -3265,6 +3834,77 @@ const birthdayMonthNames = [
     "July", "August", "September", "October", "November", "December"
 ];
 
+async function loadBirthdayEmployees(source) {
+    const isFactory = source === "factory";
+    const viewName = isFactory
+        ? "employee_directory_factory_public"
+        : "employee_directory_public";
+    const requestId = ++birthdayLoadRequestId;
+
+    birthdaySourceName = isFactory ? "Factory" : "Head Office";
+    headOfficeBirthdayButton?.classList.toggle("active", !isFactory);
+    factoryBirthdayButton?.classList.toggle("active", isFactory);
+
+    selectedBirthdayMonth = null;
+    selectedBirthdayEmployees = [];
+    birthdayEmployees = [];
+
+    if (birthdayExportActions) birthdayExportActions.style.display = "none";
+    if (birthdayMonths) {
+        birthdayMonths.style.display = "none";
+        birthdayMonths.querySelectorAll("button").forEach(button =>
+            button.classList.remove("active")
+        );
+    }
+
+    if (birthdayEmployeeList) {
+        birthdayEmployeeList.innerHTML =
+            '<p class="birthday-instruction">Loading ' + birthdaySourceName + ' birthdays...</p>';
+    }
+
+    try {
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/${viewName}?select=employee_name,designation,department,birthday_text`,
+            {
+                headers: {
+                    apikey: SUPABASE_KEY,
+                    Authorization: `Bearer ${SUPABASE_KEY}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Birthday list could not load (" + response.status + ").");
+        }
+
+        const data = await response.json();
+        if (requestId !== birthdayLoadRequestId) return;
+
+        birthdayEmployees = Array.isArray(data) ? data : [];
+
+        if (birthdayMonths) birthdayMonths.style.display = "grid";
+
+        if (birthdayEmployeeList) {
+            birthdayEmployeeList.innerHTML =
+                '<p class="birthday-instruction">Select a month to view ' +
+                birthdaySourceName + ' birthdays.</p>';
+        }
+    } catch (error) {
+        if (requestId !== birthdayLoadRequestId) return;
+        if (birthdayEmployeeList) {
+            birthdayEmployeeList.innerHTML =
+                '<p class="no-birthday">' + error.message + '</p>';
+        }
+    }
+}
+
+headOfficeBirthdayButton?.addEventListener("click", () =>
+    loadBirthdayEmployees("headoffice")
+);
+factoryBirthdayButton?.addEventListener("click", () =>
+    loadBirthdayEmployees("factory")
+);
+
 function showBirthdayEmployees(month) {
     if (!birthdayEmployeeList) return;
 
@@ -3272,7 +3912,7 @@ function showBirthdayEmployees(month) {
     const monthNumber = String(month).padStart(2, "0");
     const monthName = birthdayMonthNames[selectedBirthdayMonth - 1] || "";
 
-    selectedBirthdayEmployees = employees
+    selectedBirthdayEmployees = birthdayEmployees
         .filter(employee => {
             const birthday = String(employee.birthday_text || "").trim();
             return /^\d{1,2}-\d{1,2}$/.test(birthday) &&
@@ -3299,7 +3939,7 @@ function showBirthdayEmployees(month) {
 
     birthdayEmployeeList.innerHTML = `
         <div class="birthday-table-wrapper">
-            <h2 class="birthday-export-heading">Birthday List - ${monthName}</h2>
+            <h2 class="birthday-export-heading">Birthday List - ${birthdaySourceName} - ${monthName}</h2>
             <table class="birthday-table">
                 <thead>
                     <tr>
@@ -3354,12 +3994,12 @@ function exportBirthdayExcel() {
             </style>
         </head>
         <body>
-            <h2>Birthday List - ${monthName}</h2>
+            <h2>Birthday List - ${birthdaySourceName} - ${monthName}</h2>
             ${table.outerHTML}
         </body>
         </html>`;
 
-    const fileName = `Birthday_List_${monthName}.xls`;
+    const fileName = `Birthday_List_${birthdaySourceName.replace(/\s+/g, "_")}_${monthName}.xls`;
 
     if (
         window.AndroidBirthdayExport &&
@@ -3418,12 +4058,24 @@ function openBirthdayPage() {
     detailsPage.style.display = "none";
     birthdayPage.style.display = "block";
 
+    ++birthdayLoadRequestId;
     selectedBirthdayMonth = null;
     selectedBirthdayEmployees = [];
-    if (birthdayExportActions) birthdayExportActions.style.display = "none";
+    birthdayEmployees = [];
+    birthdaySourceName = "";
 
-    birthdayEmployeeList.innerHTML =
-        '<p class="birthday-instruction">Select a month to view birthdays.</p>';
+    factoryBirthdayButton?.classList.remove("active");
+    headOfficeBirthdayButton?.classList.add("active");
+
+    if (birthdayExportActions) birthdayExportActions.style.display = "none";
+    if (birthdayMonths) {
+        birthdayMonths.style.display = "none";
+        birthdayMonths.querySelectorAll("button").forEach(button =>
+            button.classList.remove("active")
+        );
+    }
+
+    loadBirthdayEmployees("headoffice");
 }
 
 if (birthdayButton) {
@@ -3534,28 +4186,45 @@ function setupEmployeeForm(config) {
 
     if (!button || !form || !saveButton || !editButton || !status) return;
 
+    const privateFieldSuffixes = ["PersonalNo", "Nid", "Tin", "BankName", "AccountNo"];
+    function applyPrivateFieldAccess(isAdmin) {
+        privateFieldSuffixes.forEach(suffix => {
+            const input = field(suffix);
+            if (!input) return;
+            input.readOnly = !isAdmin;
+            if (!isAdmin) input.value = "";
+        });
+    }
+
     let editingEmployeeNo = null;
     let lastSavedEmployee = null;
 
     button.addEventListener("click", async function() {
-        if (!(await verifyEmployeeAdminAccess())) {
+        if (!(await verifyEmployeeManagementAccess())) {
             setEmployeeAdminPanelVisible(false);
-            alert("Only the designated Admin can add or edit employees.");
+            alert("Authorized Employee Management account required.");
             return;
         }
 
         setEmployeeAdminPanelVisible(true);
         const opening = form.style.display === "none";
+        if (opening && editingEmployeeNo === null) {
+            privateFieldSuffixes.forEach(suffix => {
+                const input = field(suffix);
+                if (input) input.readOnly = false;
+            });
+        }
         form.style.display = opening ? "block" : "none";
         button.textContent = opening ? config.closeLabel : config.openLabel;
     });
 
     editButton.addEventListener("click", async function() {
-        if (!(await verifyEmployeeAdminAccess())) {
+        if (!(await verifyEmployeeManagementAccess())) {
             setEmployeeAdminPanelVisible(false);
-            alert("Only the designated Admin can add or edit employees.");
+            alert("Authorized Employee Management account required.");
             return;
         }
+        const isAdmin = await verifyEmployeeAdminAccess();
         if (!lastSavedEmployee) return;
 
         const employee = lastSavedEmployee;
@@ -3583,6 +4252,7 @@ function setupEmployeeForm(config) {
             if (input) input.value = value == null ? "" : String(value);
         });
 
+        applyPrivateFieldAccess(isAdmin);
         editingEmployeeNo = String(employee.employee_no);
         saveButton.textContent = "Update Employee";
         status.textContent = "Edit the details, then select Update Employee to save changes.";
@@ -3592,9 +4262,9 @@ function setupEmployeeForm(config) {
     });
 
     saveButton.addEventListener("click", async function() {
-        if (!(await verifyEmployeeAdminAccess())) {
+        if (!(await verifyEmployeeManagementAccess())) {
             setEmployeeAdminPanelVisible(false);
-            alert("Only the designated Admin can add or edit employees.");
+            alert("Authorized Employee Management account required.");
             return;
         }
 
@@ -3620,6 +4290,7 @@ function setupEmployeeForm(config) {
         }
 
         const isEditing = editingEmployeeNo !== null;
+        const isAdmin = await verifyEmployeeAdminAccess();
         const payload = {
             employee_name: employeeName,
             designation: read("Designation"),
@@ -3638,6 +4309,14 @@ function setupEmployeeForm(config) {
             bank_name: read("BankName"),
             account_no: read("AccountNo")
         };
+
+        if (isEditing && !isAdmin) {
+            delete payload.personal_no;
+            delete payload.nid;
+            delete payload.tin_no;
+            delete payload.bank_name;
+            delete payload.account_no;
+        }
 
         saveButton.disabled = true;
         saveButton.textContent = isEditing ? "Updating..." : "Saving...";
@@ -4684,6 +5363,7 @@ setupEmployeeForm({
         const slipEmployee = $("paySlipEmployee");
         const monthInput = $("salaryMonth");
         const slipMonth = $("paySlipMonth");
+        const slipPaymentMethod = $("paySlipPaymentMethod");
         const saveStatus = $("salarySaveStatus");
         const slipResult = $("paySlipResult");
         const slipSearchInput = $("paySlipEmployeeSearch");
@@ -4825,7 +5505,9 @@ setupEmployeeForm({
             String(now.getMonth() + 1).padStart(2, "0")
         ].join("-");
 
-        const previousMonthDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+        const previousMonthDate = new Date();
+        previousMonthDate.setDate(1);
+        previousMonthDate.setMonth(previousMonthDate.getMonth() - 1);
         const previousMonth = [
             previousMonthDate.getFullYear(),
             String(previousMonthDate.getMonth() + 1).padStart(2, "0")
@@ -4841,8 +5523,8 @@ setupEmployeeForm({
         if (paySlipYearSelect && paySlipMonthGrid && slipMonth) {
             const currentYear = new Date().getFullYear();
             const monthNames = [
-                "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+                "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
             ];
 
             for (let year = 2011; year <= currentYear + 10; year++) {
@@ -5090,8 +5772,17 @@ if (slipEmployee) {
             });
         }
 
+        function formatSalaryAmount(value) {
+            const n = Number(String(value).replace(/,/g, ""));
+            if (!Number.isFinite(n)) return "";
+            return new Intl.NumberFormat("en-IN", {
+                maximumFractionDigits: 2
+            }).format(n);
+        }
+
         function getAmount(id) {
-            const n = Number($(id).value);
+            const raw = String($(id).value).replace(/,/g, "").trim();
+            const n = raw === "" ? 0 : Number(raw);
             if (!Number.isFinite(n) || n < 0) {
                 throw new Error("Enter valid non-negative salary amounts.");
             }
@@ -5177,16 +5868,16 @@ if (slipEmployee) {
                     (sum, id) => sum + getAmount(id), 0
                 );
 
-                $("basicSalary").value = basic.toFixed(2);
-                $("houseRentAllowance").value = houseRent.toFixed(2);
-                $("medicalAllowance").value = medical.toFixed(2);
-                $("conveyanceAllowance").value = conveyance.toFixed(2);
+                $("basicSalary").value = formatSalaryAmount(basic);
+                $("houseRentAllowance").value = formatSalaryAmount(houseRent);
+                $("medicalAllowance").value = formatSalaryAmount(medical);
+                $("conveyanceAllowance").value = formatSalaryAmount(conveyance);
 
                 $("salaryAllowances").value =
                     (houseRent + medical + conveyance + others).toFixed(2);
                 $("salaryDeductions").value = deductions.toFixed(2);
                 const netPay = payable + others - deductions;
-                $("salaryNetPreview").textContent = netPay.toFixed(2);
+                $("salaryNetPreview").textContent = formatSalaryAmount(netPay);
                 $("salaryNetWordsPreview").textContent =
                     "(" + salaryAmountInWords(netPay) + ")";
             } catch (_) {
@@ -5195,8 +5886,30 @@ if (slipEmployee) {
             }
         }
 
-        ["payableSalary", "othersAllowance", ...deductionIds].forEach(id => {
-            if ($(id)) $(id).addEventListener("input", updateNet);
+        const salaryAmountIds = [
+            "payableSalary", "basicSalary", "houseRentAllowance",
+            "medicalAllowance", "conveyanceAllowance", "othersAllowance",
+            "bankPayableSalary", "cashPayableSalary",
+            ...deductionIds
+        ];
+
+        salaryAmountIds.forEach(id => {
+            const field = $(id);
+            if (!field) return;
+
+            field.addEventListener("focus", function () {
+                field.value = field.value.replace(/,/g, "");
+            });
+
+            field.addEventListener("blur", function () {
+                if (field.value.trim() !== "") {
+                    field.value = formatSalaryAmount(field.value);
+                }
+            });
+
+            if (!field.readOnly) {
+                field.addEventListener("input", updateNet);
+            }
         });
 
         const salaryHolidayYearCache = new Map();
@@ -5480,7 +6193,7 @@ if (slipEmployee) {
                     }
 
                     const query = new URLSearchParams({
-                        select: "employee_no,salary_month,payable_salary,others_allowance,absent_amount,income_tax,lunch_bill,excess_mobile_bill,loan_repayment,other_deductions,working_days,present_days,leave_days,absent_days,payment_method,remarks",
+                        select: "employee_no,salary_month,payable_salary,others_allowance,bank_payable_salary,cash_payable_salary,absent_amount,income_tax,lunch_bill,excess_mobile_bill,loan_repayment,other_deductions,working_days,present_days,leave_days,absent_days,payment_method,remarks",
                         employee_no: "eq." + employeeNo,
                         salary_month: "eq." + month,
                         limit: "1"
@@ -5519,6 +6232,8 @@ if (slipEmployee) {
                     updatePresentDays();
                     setValue("payableSalary", record.payable_salary ?? 0);
                     setValue("othersAllowance", record.others_allowance ?? 0);
+                    setValue("bankPayableSalary", record.bank_payable_salary ?? 0);
+                    setValue("cashPayableSalary", record.cash_payable_salary ?? 0);
                     setValue("absentAmount", record.absent_amount ?? 0);
                     setValue("incomeTax", record.income_tax ?? 0);
                     setValue("lunchBill", record.lunch_bill ?? 0);
@@ -5526,6 +6241,7 @@ if (slipEmployee) {
                     setValue("loanRepayment", record.loan_repayment ?? 0);
                     setValue("otherDeductions", record.other_deductions ?? 0);
                     setValue("salaryPublishStatus", record.payment_method || "BANK");
+                    syncSalaryPaymentOptions();
                     setValue("salaryRemarks", record.remarks || "");
 
                     editingEmployeeNo = record.employee_no;
@@ -5553,6 +6269,7 @@ if (slipEmployee) {
                         const field = $(id);
                         if (field) field.value = value;
                     });
+                    syncSalaryPaymentOptions();
                     updateNet();
                 }
 
@@ -5646,6 +6363,8 @@ if (slipEmployee) {
                         leave_days: leaveDays,
                         absent_days: absentDays,
                         payable_salary: payableSalary,
+                        bank_payable_salary: getAmount("bankPayableSalary"),
+                        cash_payable_salary: getAmount("cashPayableSalary"),
                         basic_salary: basic,
                         house_rent_allowance: houseRent,
                         medical_allowance: medical,
@@ -5662,6 +6381,7 @@ if (slipEmployee) {
                         other_deductions: otherDeductionsAmount,
                         allowances: allowances,
                         deductions: deductions,
+                        net_pay: netPay,
                         payment_method: $("salaryPublishStatus").value,
                         remarks: $("salaryRemarks").value.trim(),
                         status: "Published"
@@ -5716,7 +6436,10 @@ if (slipEmployee) {
 
                     const employeeNo = slipEmployee.value;
                     const month = slipMonth.value;
-
+                    const paymentMethod = slipPaymentMethod.value;
+                    if (!["BANK", "CASH"].includes(paymentMethod)) {
+                        throw new Error("Select BANK or CASH.");
+                    }
                     if (!employeeNumbers.has(employeeNo)) throw new Error("Select an employee.");
                     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
                         throw new Error("Select a valid month.");
@@ -5725,7 +6448,8 @@ if (slipEmployee) {
                     const query = new URLSearchParams({
                         select: "employee_no,salary_month,payable_salary,basic_salary,allowances,deductions,net_pay,status,payment_method,house_rent_allowance,medical_allowance,conveyance_allowance,special_allowance,others_allowance,employee_provident_fund,income_tax,health_insurance,absent_amount,lunch_bill,excess_mobile_bill,loan_repayment,other_deductions,working_days,present_days,leave_days,absent_days,remarks",
                         employee_no: "eq." + employeeNo,
-                        salary_month: "eq." + month
+                        salary_month: "eq." + month,
+                        payment_method: "eq." + paymentMethod
                     });
 
                     const response = await fetch(
@@ -5764,6 +6488,12 @@ if (slipEmployee) {
                             minimumFractionDigits: 2,
                             maximumFractionDigits: 2
                         });
+                    const formatPayslipValue = value => {
+                        const text = String(value ?? "—").trim();
+                        return /^[1-9]$/.test(text)
+                            ? text.padStart(2, "0")
+                            : value;
+                    };
 
                     const getEmployeeValue = (...keys) => {
                         for (const key of keys) {
@@ -5924,7 +6654,7 @@ if (slipEmployee) {
                         if (!showEmpty && (value === undefined || value === null || value === "" || value === "—")) return "";
                         return `<div class="payslip-detail">
                             <span>${safe(label)}</span>
-                            <strong>${safe(value)}</strong>
+                            <strong>${safe(formatPayslipValue(value))}</strong>
                         </div>`;
                     };
 
@@ -5935,7 +6665,7 @@ if (slipEmployee) {
                                     if (!showEmpty && (value === undefined || value === null || value === "" || value === "—")) return "";
                                     return `<tr>
                                         <th>${safe(label)}</th>
-                                        <td>${safe(value)}</td>
+                                        <td>${safe(formatPayslipValue(value))}</td>
                                     </tr>`;
                                 }).join("")}
                             </tbody>
@@ -5957,11 +6687,11 @@ if (slipEmployee) {
     <div class="payslip-period-row">
         <p>For the Month of ${safe(monthName)}</p>
         <span class="payslip-status-label">Payment Method:</span>
-<span class="payslip-status">${safe(record.payment_method || "BANK")}</span>
+<span class="payslip-status">${String(record.payment_method || "BANK").toUpperCase() === "CASH" ? "৳ " : "🏛️ "}${safe(record.payment_method || "BANK")}</span>
     </div>
 </div>
 <section class="payslip-section payslip-employee-section">
-                                <h4><span aria-hidden="true">👤</span> Employee Information</h4>
+                                <h4><span aria-hidden="true">👤</span> Employee &amp; Attendance Information</h4>
                                 <div class="payslip-info-tables-grid">
                                     ${infoTable([
                                         ["Employee ID", record.employee_no || employee.employee_no || "—"],
@@ -5984,7 +6714,11 @@ if (slipEmployee) {
 
                             <div class="payslip-components-grid">
 <section class="payslip-section">
-                                <h4><span aria-hidden="true">💰</span> Earning</h4>
+                                <h4><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1em" height="1em" style="vertical-align:-0.15em;display:inline-block;">
+<path d="M23 9 Q32 15 41 9 L46 19 Q58 29 54 45 Q51 59 32 59 Q13 59 10 45 Q6 29 18 19 Z" fill="#F5C542" stroke="#A87516" stroke-width="2.5"/>
+<path d="M23 9 Q32 15 41 9 L44 17 Q32 22 20 17 Z" fill="#D99D25" stroke="#A87516" stroke-width="2"/>
+<text x="32" y="43" text-anchor="middle" font-size="25" font-weight="bold" fill="#68430D">৳</text>
+</svg></span> Earning</h4>
                                 <table class="payslip-table">
                                     <thead>
                                         <tr><th>Particulars</th><th>Amount</th></tr>
@@ -6025,16 +6759,17 @@ if (slipEmployee) {
 
                                                         </div>
 
-                            ${record.remarks && String(record.remarks).trim() ? `<section class="payslip-remarks"><p><strong class="payslip-remarks-label">Remarks:</strong><span class="payslip-remarks-text">${safe(record.remarks)}</span></p></section>` : ""}
+                            ${`<section class="payslip-remarks"><p><strong class="payslip-remarks-label">Remarks:</strong><span class="payslip-remarks-text">${record.remarks && String(record.remarks).trim() ? safe(record.remarks) : "-"}</span></p></section>`}
 
-                            <section class="payslip-net">
-                                <span>NET PAY (BDT)</span>
-                                <strong>${Number(netPay) ? amount(netPay) : "-"}</strong>
-                            </section>
-
-                            <section class="payslip-words">
-                                <p><strong>Net Pay (In Words):</strong> ${Number(netPay) ? safe(amountInWords(netPay)) : "-"}</p>
-                            </section>
+<div class="payslip-net-summary">
+    <section class="payslip-net">
+        <span>NET PAY (BDT)</span>
+        <strong>${Number(netPay) ? amount(netPay) : "-"}</strong>
+    </section>
+    <section class="payslip-words">
+        <p><strong>Net Pay (In Words):</strong> ${Number(netPay) ? safe(amountInWords(netPay)) : "-"}</p>
+    </section>
+</div>
 
                             <footer class="payslip-footer">
     <p class="payslip-disclaimer">This is a system-generated payslip. For any query, please contact the HR Department.</p>
@@ -6055,7 +6790,46 @@ if (slipEmployee) {
                         throw new Error("Pay Slip page could not be opened.");
                     }
 
-                    pageContent.innerHTML = slipResult.innerHTML;
+                    const root = document.documentElement;
+                    const isAndroidPayslip = root.classList.contains("dekko-android-app");
+                    if (isAndroidPayslip) {
+                        const salarySheet = Array.from(document.styleSheets).find(sheet =>
+                            sheet.href && sheet.href.includes("salary-layout.css")
+                        );
+                        root.__androidPayslipMediaRules = [];
+                        if (salarySheet) {
+                            try {
+                                Array.from(salarySheet.cssRules).forEach(rule => {
+                                    if (rule.type === CSSRule.MEDIA_RULE &&
+                                        /max-width/i.test(rule.conditionText || rule.media.mediaText)) {
+                                        root.__androidPayslipMediaRules.push({
+                                            rule: rule,
+                                            media: rule.media.mediaText
+                                        });
+                                        rule.media.mediaText = "not all";
+                                    }
+                                });
+                            } catch (error) {
+                                console.error("Could not temporarily disable Payslip mobile rules:", error);
+                            }
+                        }
+
+                        page.classList.add("android-payslip-scaled");
+                        pageContent.innerHTML = `<div class="android-payslip-scale-frame">${slipResult.innerHTML}</div>`;
+
+                        const frame = pageContent.querySelector(".android-payslip-scale-frame");
+                        const updatePayslipScale = () => {
+                            if (!frame || !pageContent.isConnected) return;
+                            const scale = Math.min(1, pageContent.clientWidth / 780);
+                            frame.style.transform = `scale(${scale})`;
+                            pageContent.style.height = `${frame.offsetHeight * scale}px`;
+                        };
+                        root.__androidPayslipResizeHandler = updatePayslipScale;
+                        window.addEventListener("resize", updatePayslipScale);
+                        requestAnimationFrame(updatePayslipScale);
+                    } else {
+                        pageContent.innerHTML = slipResult.innerHTML;
+                    }
                     $("salaryManagement").style.display = "none";
 
                     const salaryBackButton = $("salaryBackButton");
@@ -6100,6 +6874,20 @@ if (slipEmployee) {
                 if (salaryBackButton) salaryBackButton.style.removeProperty("display");
                 if (salaryPageHeading) salaryPageHeading.style.removeProperty("display");
 
+                const root = document.documentElement;
+                if (root.__androidPayslipResizeHandler) {
+                    window.removeEventListener("resize", root.__androidPayslipResizeHandler);
+                    delete root.__androidPayslipResizeHandler;
+                }
+                if (root.__androidPayslipMediaRules) {
+                    root.__androidPayslipMediaRules.forEach(item => {
+                        item.rule.media.mediaText = item.media;
+                    });
+                    delete root.__androidPayslipMediaRules;
+                }
+                if (page) page.classList.remove("android-payslip-scaled");
+                const pageContent = $("paySlipPageContent");
+                if (pageContent) pageContent.style.height = "";
                 window.scrollTo({ top: 0, behavior: "smooth" });
             });
         }
@@ -7311,6 +8099,137 @@ function renderTree() {
         const roots = childrenByParent.get("root") || [];
         roots.forEach(node => tree.appendChild(renderNode(node, 0)));
 
+        function drawDepartmentHeadConnectors() {
+            const svgNS = "http://www.w3.org/2000/svg";
+
+            tree.querySelectorAll(".organogram-children").forEach((group, groupIndex) => {
+                group.querySelector(":scope > .organogram-dept-head-connectors")?.remove();
+
+                const heads = Array.from(group.querySelectorAll(":scope > .organogram-branch"))
+                    .map(branch => ({
+                        branch,
+                        card: branch.querySelector(
+                            ":scope > .organogram-person.organogram-role-department_head"
+                        )
+                    }))
+                    .filter(item => item.card);
+
+                if (heads.length < 2) return;
+
+                const parentCard = group.parentElement?.querySelector(
+                    ":scope > .organogram-person"
+                );
+                if (!parentCard) return;
+
+                const groupRect = group.getBoundingClientRect();
+                const parentRect = parentCard.getBoundingClientRect();
+                const width = Math.max(group.clientWidth, group.scrollWidth, 1);
+                const height = Math.max(group.clientHeight, group.scrollHeight, 1);
+
+                const svg = document.createElementNS(svgNS, "svg");
+                svg.setAttribute("class", "organogram-dept-head-connectors");
+                svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+                svg.setAttribute("width", width);
+                svg.setAttribute("height", height);
+
+                Object.assign(svg.style, {
+                    position: "absolute",
+                    left: "0",
+                    top: "0",
+                    width: `${width}px`,
+                    height: `${height}px`,
+                    overflow: "visible",
+                    pointerEvents: "none",
+                    zIndex: "0"
+                });
+
+                const defs = document.createElementNS(svgNS, "defs");
+                const marker = document.createElementNS(svgNS, "marker");
+                const markerId = `dept-head-parent-arrow-${groupIndex}`;
+
+                marker.setAttribute("id", markerId);
+                marker.setAttribute("markerWidth", "5");
+                marker.setAttribute("markerHeight", "5");
+                marker.setAttribute("refX", "5");
+                marker.setAttribute("refY", "2.5");
+                marker.setAttribute("orient", "auto");
+
+                const arrow = document.createElementNS(svgNS, "path");
+                arrow.setAttribute("d", "M0,0 L5,2.5 L0,5 Z");
+                arrow.setAttribute("fill", "#e6007e");
+                marker.appendChild(arrow);
+                defs.appendChild(marker);
+                svg.appendChild(defs);
+
+                const parentX = parentRect.left - groupRect.left + parentRect.width / 2;
+                const railX = Math.min(
+                    ...heads.map(item => {
+                        const staffGrid = item.branch.querySelector(
+                            ":scope > .organogram-staff .organogram-staff-grid"
+                        );
+                        const left = staffGrid
+                            ? staffGrid.getBoundingClientRect().left
+                            : item.card.getBoundingClientRect().left;
+                        return left - groupRect.left;
+                    })
+                ) - 24;
+
+                const targets = heads.slice(1).map(item => {
+                    const rect = item.card.getBoundingClientRect();
+                    return {
+                        x: rect.left - groupRect.left - 5,
+                        y: rect.top - groupRect.top + rect.height / 2
+                    };
+                });
+
+                if (targets.length) {
+                    const trunk = document.createElementNS(svgNS, "path");
+                    const lowestY = Math.max(...targets.map(target => target.y));
+
+                    trunk.setAttribute(
+                        "d",
+                        `M ${parentX} 0 V 9 H ${railX} V ${lowestY}`
+                    );
+                    trunk.setAttribute("fill", "none");
+                    trunk.setAttribute("stroke", "#e6007e");
+                    trunk.setAttribute("stroke-width", "1");
+                    trunk.setAttribute("stroke-linejoin", "round");
+                    svg.appendChild(trunk);
+
+                    targets.forEach(target => {
+                        const branch = document.createElementNS(svgNS, "path");
+                        branch.setAttribute(
+                            "d",
+                            `M ${railX} ${target.y} H ${target.x}`
+                        );
+                        branch.setAttribute("fill", "none");
+                        branch.setAttribute("stroke", "#e6007e");
+                        branch.setAttribute("stroke-width", "1");
+                        branch.setAttribute("marker-end", `url(#${markerId})`);
+                        svg.appendChild(branch);
+                    });
+                }
+
+                group.style.position = "relative";
+                group.insertBefore(svg, group.firstChild);
+                heads.forEach(item => { item.branch.style.zIndex = "1"; });
+            });
+        }
+
+        tree._drawDepartmentHeadConnectors = drawDepartmentHeadConnectors;
+
+        if (!tree.dataset.deptHeadArrowResizeBound) {
+            tree.dataset.deptHeadArrowResizeBound = "true";
+            window.addEventListener("resize", () => {
+                requestAnimationFrame(() => tree._drawDepartmentHeadConnectors?.());
+            }, { passive: true });
+        }
+
+        requestAnimationFrame(drawDepartmentHeadConnectors);
+        if (document.fonts?.ready) {
+            document.fonts.ready.then(drawDepartmentHeadConnectors);
+        }
+
         if (!roots.length) {
             setStatus("No top-level position found. Check the saved reporting relationships.");
         } else {
@@ -7746,11 +8665,11 @@ function renderTree() {
     }
 
     $("organogramZoomIn").addEventListener("click", function () {
-        setOrganogramZoom((parseFloat(tree.style.zoom) || 1) + 0.1);
+        setOrganogramZoom((parseFloat(tree.style.zoom) || 1) + 0.05);
     });
 
     $("organogramZoomOut").addEventListener("click", function () {
-        setOrganogramZoom((parseFloat(tree.style.zoom) || 1) - 0.1);
+        setOrganogramZoom((parseFloat(tree.style.zoom) || 1) - 0.05);
     });
 
     $("organogramZoomReset").addEventListener("click", function () {
