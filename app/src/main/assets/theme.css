@@ -947,6 +947,20 @@ html body #paySlipPage #paySlipPagePrintButton {
     }
 }
 
+/* FIX: Corporate HR Portal badge visibility in Light Mode */
+html:not([data-theme="dark"]) body #dashboardTopActions > .welcome-badge {
+    background: #17609a !important;
+    color: #ffffff !important;
+    border: 1px solid #17609a !important;
+}
+
+/* Match the Dark Mode Admin Login button height */
+html[data-theme="dark"] body #dashboardTopActions > .welcome-badge {
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+}
+
 
 /* DARK MODE: PABX SL LEFT BORDER FIX */
 html[data-theme="dark"] .employee-pabx-table th:first-child,
@@ -1003,7 +1017,6 @@ html body #loginBackButton,
 html body #resetBackButton,
 html body #adminBackButton,
 html body #salaryBackButton,
-html body #paySlipPageBackButton,
 html body #createEmployeeMenuBackButton,
 html body #employeePabxListPage > #employeePabxListBackButton,
 html body .create-employee-feature-page:not(#employeePabxListPage) > .create-employee-back-button {
@@ -1578,7 +1591,7 @@ html[data-theme="dark"] body :is(
     #homeBirthdaySection
 ):not(#holidayCalendarPage):not(#holidayCalendarPage *) :is(
     h1, h2, h3, h4, h5, h6, p, span, label,
-    strong, small, b, em, li, td, th
+    strong, small, b, em, li, td
 ) {
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
@@ -1731,13 +1744,647 @@ html[data-theme="dark"] body #holidayCalendarPage .holiday-calendar-summary .hol
     -webkit-text-fill-color: #ffffff !important;
 }
 
-/* ANDROID ONLY: HIDE ALL BACK BUTTONS ON EVERY PAGE */
-html.dekko-android-app body button[id*="back" i],
-html.dekko-android-app body a[id*="back" i],
-html.dekko-android-app body [class*="back-button" i],
-html.dekko-android-app body [aria-label*="back" i],
-html.dekko-android-app body [title="Back" i] {
-    display: none !important;
+
+/* E-mail Signature container height: 1000px */
+html body #emailSignaturePage {
+    height: 1000px !important;
+}
+
+
+/* E-mail Signature iframe height: 1000px */
+html body #emailSignatureFrame {
+    height: 1000px !important;
+    min-height: 1000px !important;
+    max-height: none !important;
+}
+
+
+
+/* ADMIN LOGIN: PURE BLACK DARK MODE */
+html[data-theme="dark"] body #loginPage {
+    background: #000000 !important;
+    color: #ffffff !important;
+    min-height: 100vh !important;
+}
+
+html[data-theme="dark"] body #loginPage h1,
+html[data-theme="dark"] body #loginPage .admin-card,
+html[data-theme="dark"] body #loginPage .admin-card label {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #loginPage .admin-card {
+    background: #000000 !important;
+    border: 1px solid #555555 !important;
+}
+
+html[data-theme="dark"] body #loginPage .admin-card input:not([type="checkbox"]) {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #666666 !important;
+}
+
+html[data-theme="dark"] body #loginPage .admin-card input::placeholder {
+    color: #bbbbbb !important;
+}
+
+
+
+/* CORPORATE BADGE AND DARK MODE BUTTON: PURE BLACK */
+html[data-theme="dark"] body #dashboardTopActions > .welcome-badge,
+html[data-theme="dark"] body #dashboardTopActions > #dekkoThemeToggle {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid #555555 !important;
+    box-shadow: none !important;
+}
+
+
+
+/* CORPORATE HR PORTAL: OVERRIDE LIGHT BACKGROUND IN DARK MODE */
+html[data-theme="dark"] body #welcomeContainer > #dashboardTopActions > .welcome-badge {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid #555555 !important;
+    box-shadow: none !important;
+}
+
+/* HOLIDAY CALENDAR: REDUCE EXCESS TOP SPACE */
+html body #holidayCalendarPage {
+    margin-top: 5px !important;
+    padding-top: 8px !important;
+}
+
+html body #holidayCalendarPage .holiday-calendar-header {
+    margin-top: 0 !important;
+    margin-bottom: 10px !important;
+    gap: 8px !important;
+}
+
+/* HOLIDAY CALENDAR: FIX BACK BUTTON OVERLAP */
+html body #holidayCalendarPage {
+    margin-top: 15px !important;
+}
+
+html body #holidayCalendarPage .holiday-calendar-header {
+    gap: 14px !important;
+}
+
+/* HOLIDAY CALENDAR: PREVENT BACK BUTTON OVERLAP */
+html body #holidayCalendarPage #holidayCalendarBackButton {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    align-self: flex-start !important;
+    margin: 0 0 8px 0 !important;
+    z-index: auto !important;
+}
+
+html body #holidayCalendarPage .holiday-calendar-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+}
+
+/* HOLIDAY CALENDAR: COMPACT HEADER SPACING */
+html body #holidayCalendarPage .holiday-calendar-heading {
+    margin: 0 !important;
+    gap: 12px !important;
+}
+
+html body #holidayCalendarPage .holiday-calendar-header {
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+}
+
+html body #holidayCalendarPage .holiday-calendar-content {
+    margin-top: 0 !important;
+}
+
+/* DARK MODE: HOLIDAY EVENT DATE AND NAME READABILITY */
+html[data-theme="dark"] body #holidayCalendarPage .holiday-detail-list .holiday-calendar-event,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-detail-list .holiday-calendar-event strong,
+html[data-theme="dark"] body #holidayCalendarPage .holiday-detail-list .holiday-calendar-event p {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="dark"] body #holidayCalendarPage .holiday-detail-list .holiday-calendar-event {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: #666666 !important;
+}
+
+/* EMPLOYEE PABX LIST - DARK MODE BLACK CONTAINER */
+html[data-theme="dark"] body #employeePabxListPage {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table {
+    background: #000000 !important;
+    border-color: #333333 !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #ffffff !important;
+    border-bottom: 0 !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table tbody td {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table tbody tr:nth-child(even) {
+    background: #000000 !important;
+}
+
+/* PABX DARK MODE: 1px white header cell stroke */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #ffffff !important;
+    border-bottom: 0 !important;
+}
+
+/* EMPLOYEE PABX LIST - DARK MODE SEARCH TEXT */
+html[data-theme="dark"] #employeePabxListPage .pabx-search-wrap label {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] #employeePabxListPage #employeePabxSearch {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="dark"] #employeePabxListPage #employeePabxSearch::placeholder {
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+/* DARK MODE: HOME PAGE FOUR DASHBOARD ICONS */
+html[data-theme="dark"] #allEmployeesButton .dashboard-icon,
+html[data-theme="dark"] #allFactoryEmployeesButton .dashboard-icon,
+html[data-theme="dark"] #organogramButton .dashboard-icon,
+html[data-theme="dark"] #holidayCalendarButton .holiday-today-icon {
+    background: #263238 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid #64748b !important;
+}
+
+html[data-theme="dark"] #allEmployeesButton .employee-group-icon,
+html[data-theme="dark"] #allFactoryEmployeesButton .employee-group-icon,
+html[data-theme="dark"] #organogramButton .organogram-dashboard-icon {
+    color: #ffffff !important;
+    fill: currentColor !important;
+    stroke: currentColor !important;
+}
+
+html[data-theme="dark"] #holidayCalendarButton .holiday-today-icon #holidayTodayDate,
+html[data-theme="dark"] #holidayCalendarButton .holiday-today-icon #holidayTodayDate * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}\n\n/* DARK MODE: ORGANOGRAM BLACK CONTAINER AND CLEAR EMPLOYEE DATA */
+html[data-theme="dark"] #organogramPage,
+html[data-theme="dark"] #organogramPage .organogram-content,
+html[data-theme="dark"] #organogramPage .organogram-card,
+html[data-theme="dark"] #organogramPage #organogramTree {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+}
+
+html[data-theme="dark"] #organogramPage .organogram-toolbar h2,
+html[data-theme="dark"] #organogramPage .organogram-toolbar p,
+html[data-theme="dark"] #organogramPage .organogram-selector label,
+html[data-theme="dark"] #organogramPage .organogram-status {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] #organogramPage #organogramSelect {
+    background: #1a1a1a !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+}
+
+html[data-theme="dark"] #organogramTree .organogram-person {
+    background: #1a1a1a !important;
+    color: #ffffff !important;
+    border: 1px solid #555555 !important;
+    box-shadow: 0 4px 14px rgba(255,255,255,0.08) !important;
+}
+
+html[data-theme="dark"] #organogramTree .organogram-person strong {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] #organogramTree .organogram-person > span {
+    color: #7dd3fc !important;
+}
+
+html[data-theme="dark"] #organogramTree .organogram-person small {
+    color: #d1d5db !important;
+}
+
+/* ORGANOGRAM: LOGIN-AWARE STRUCTURE AND ADMIN LAYOUT */
+
+/* Dark Mode: entire Organogram page outside the tree stays black */
+html[data-theme="dark"] body #organogramPage {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+/* Desktop: no empty admin column when not editing */
+@media (min-width: 900px) {
+    #organogramPage .organogram-card {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas:
+            "toolbar"
+            "selector"
+            "status"
+            "zoom"
+            "tree"
+            "admin" !important;
+        align-items: start !important;
+        column-gap: 20px !important;
+    }
+
+    /* When the admin panel is open, place it on the right */
+    #organogramPage .organogram-card:has(#organogramAdminPanel[style*="display: block"]) {
+        grid-template-columns: minmax(0, 1fr) 320px !important;
+        grid-template-areas:
+            "toolbar toolbar"
+            "selector selector"
+            "status status"
+            "zoom zoom"
+            "tree admin" !important;
+    }
+
+    #organogramPage #organogramTree {
+        grid-area: tree !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+
+    #organogramPage #organogramAdminPanel {
+        grid-area: admin !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+}
+
+/* DARK MODE: ORGANOGRAM TEAM HEADING AND EMPLOYEE COUNT */
+html[data-theme="dark"] #organogramPage #organogramTree .organogram-staff h4 {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* DARK MODE: ORGANOGRAM STAFF CONTAINER AND TEAM HEADING FIX */
+html[data-theme="dark"] #organogramPage #organogramTree .organogram-staff {
+    background: #1a1a1a !important;
+    border: 1px solid #444444 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] #organogramPage #organogramTree .organogram-staff h4 {
+    display: block !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    margin: 0 0 14px !important;
+}
+
+/* DARK MODE: EDIT EMPLOYEE FORM TEXT VISIBILITY */
+html[data-theme="dark"] .details-edit-form {
+    background: #1a1a1a !important;
+    border-color: #444444 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .details-edit-form h3,
+html[data-theme="dark"] .details-edit-field {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="dark"] .details-edit-field input {
+    background: #262626 !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* PABX FINAL: Dark Mode white grid and text */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table th,
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table td {
+    border: 1px solid #ffffff !important;
+    color: #ffffff !important;
+}
+
+
+/* PABX: Force visible white horizontal row lines in Dark Mode */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table tbody tr > td {
+    border-top: 1px solid #ffffff !important;
+    border-bottom: 1px solid #ffffff !important;
+}
+
+/* PABX: Force vertical white column lines in Dark Mode */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table th,
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table td {
+    border-left: 1px solid #ffffff !important;
+    border-right: 1px solid #ffffff !important;
+}
+
+/* PABX FINAL TABLE GRID - DARK MODE */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table {
+    border: 1px solid #ffffff !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table th,
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table td {
+    border: 1px solid #ffffff !important;
+}
+
+/* PABX FINAL OVERRIDE: ALL DARK MODE CELL BORDERS WHITE 1PX */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th,
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table tbody td {
+    border: 1px solid #ffffff !important;
+}
+
+/* PABX: Visible 1px outer frame - Dark Mode */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table {
+    outline: 1px solid #ffffff !important;
+    outline-offset: -1px !important;
+}
+
+/* PABX: Dark Mode - White 1px borders */
+html[data-theme="dark"] body #employeePabxListPage #headOfficePabxButton,
+html[data-theme="dark"] body #employeePabxListPage #factoryPabxButton,
+html[data-theme="dark"] body #employeePabxListPage #employeePabxSearch,
+html[data-theme="dark"] body #employeePabxListPage #employeePabxSearchClear {
+    border: 1px solid #ffffff !important;
+}
+
+/* PABX DARK MODE: HIGH-CONTRAST 1PX WHITE BORDER */
+html[data-theme="dark"] body #employeePabxListPage #headOfficePabxButton,
+html[data-theme="dark"] body #employeePabxListPage #factoryPabxButton,
+html[data-theme="dark"] body #employeePabxListPage #employeePabxSearch,
+html[data-theme="dark"] body #employeePabxListPage #employeePabxSearchClear {
+    border: 1px solid #FFFFFF !important;
+    outline: 1px solid #FFFFFF !important;
+    outline-offset: -1px !important;
+}
+
+/* PABX: Match Back Button Deep Navy Blue */
+html body #employeePabxListPage #headOfficePabxButton,
+html body #employeePabxListPage #factoryPabxButton,
+html body #employeePabxListPage #employeePabxSearchClear {
+    background: #17365D !important;
+    background-color: #17365D !important;
+    background-image: none !important;
+    color: #ffffff !important;
+}
+
+html body #employeePabxListPage #headOfficePabxButton:hover,
+html body #employeePabxListPage #factoryPabxButton:hover,
+html body #employeePabxListPage #employeePabxSearchClear:hover {
+    background: #102847 !important;
+    color: #ffffff !important;
+}
+
+/* PABX Buttons - Deep Navy Blue */
+html body #employeePabxListPage #headOfficePabxButton,
+html body #employeePabxListPage #factoryPabxButton,
+html body #employeePabxListPage #employeePabxSearchClear {
+    background: #17365D !important;
+    background-color: #17365D !important;
+    background-image: none !important;
+    color: #ffffff !important;
+}
+
+html body #employeePabxListPage #headOfficePabxButton:hover,
+html body #employeePabxListPage #factoryPabxButton:hover,
+html body #employeePabxListPage #employeePabxSearchClear:hover {
+    background: #102847 !important;
+    color: #ffffff !important;
+}
+
+/* PABX HEADER - DARK MODE */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th {
+    background: #ffffff !important;
+    color: #17365D !important;
+}
+
+/* Keep outer border unchanged - Dark Mode */
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th:first-child {
+    border-left-color: #ffffff !important;
+}
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th:last-child {
+    border-right-color: #ffffff !important;
+}
+
+/* PABX FINAL HEADER DIVIDERS AND OUTER BORDER */
+
+html:not([data-theme="dark"]) body #employeePabxListPage .employee-pabx-table {
+    border: 1px solid #000000 !important;
+    outline: 1px solid #000000 !important;
+}
+
+html:not([data-theme="dark"]) body #employeePabxListPage .employee-pabx-table thead th {
+    background: #17365D !important;
+    color: #ffffff !important;
+    border: 1px solid #ffffff !important;
+}
+
+html:not([data-theme="dark"]) body #employeePabxListPage .employee-pabx-table thead th:first-child {
+    border-left: 1px solid #000000 !important;
+}
+
+html:not([data-theme="dark"]) body #employeePabxListPage .employee-pabx-table thead th:last-child {
+    border-right: 1px solid #000000 !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table {
+    border: 1px solid #ffffff !important;
+    outline: 1px solid #ffffff !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th {
+    background: #ffffff !important;
+    color: #17365D !important;
+    border: 1px solid #17365D !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th:first-child {
+    border-left: 1px solid #ffffff !important;
+}
+
+html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table thead th:last-child {
+    border-right: 1px solid #ffffff !important;
+}
+
+/* PABX: Only the selected source button is blue */
+html body #employeePabxListPage #headOfficePabxButton:not(.active),
+html body #employeePabxListPage #factoryPabxButton:not(.active) {
+    background: #f8fafc !important;
+    background-color: #f8fafc !important;
+    color: #334155 !important;
+}
+
+html body #employeePabxListPage #headOfficePabxButton.active,
+html body #employeePabxListPage #factoryPabxButton.active {
+    background: #17365D !important;
+    background-color: #17365D !important;
+    color: #ffffff !important;
+}
+
+html body #employeePabxListPage #headOfficePabxButton:not(.active):hover,
+html body #employeePabxListPage #factoryPabxButton:not(.active):hover {
+    background: #e2e8f0 !important;
+    color: #17365D !important;
+}
+
+/* BIRTHDAY TABLE: DARK MODE BLUE HEADER TEXT - FINAL OVERRIDE */
+html[data-theme="dark"] body #birthdayPage #birthdayEmployeeList .birthday-table-wrapper .birthday-table thead th {
+    color: #1976d2 !important;
+    -webkit-text-fill-color: #1976d2 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* BIRTHDAY DARK MODE: FORCE VISIBLE TABLE HEADER */
+html[data-theme="dark"] body #birthdayPage #birthdayEmployeeList .birthday-table-wrapper table.birthday-table thead tr th {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #1976d2 !important;
+    -webkit-text-fill-color: #1976d2 !important;
+    font-weight: 800 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* BIRTHDAY DARK MODE: SELECTED MONTH */
+html[data-theme="dark"] body #birthdayPage #birthdayMonths button {
+    background: #242424 !important;
+    background-color: #242424 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid #777777 !important;
+}
+
+html[data-theme="dark"] body #birthdayPage #birthdayMonths button.active {
+    background: #17365D !important;
+    background-color: #17365D !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 2px solid #64B5F6 !important;
+    font-weight: 800 !important;
+    box-shadow: 0 0 0 2px rgba(100, 181, 246, 0.25) !important;
+}
+
+/* E-mail Signature: remove fixed page and iframe height */
+html body #emailSignaturePage {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+html body #emailSignatureFrame {
+    height: 1000px !important;
+    min-height: 1000px !important;
+    max-height: none !important;
+}
+
+/* FINAL OVERRIDE: E-mail Signature outer container border */
+html body #emailSignaturePage {
+    border: 2px solid #cbd5e1 !important;
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+}
+
+/* Remove border from main E-mail Signature page only */
+html body #emailSignaturePage {
+    border: none !important;
+    outline: none !important;
+}
+
+/* E-mail Signature: remove excess blank area below the editor */
+html body #emailSignatureFrameWrap {
+    height: auto !important;
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+html body #emailSignatureFrame {
+    height: 950px !important;
+    min-height: 0 !important;
+    max-height: 950px !important;
+    background: transparent !important;
+}
+
+html body #emailSignaturePage {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+@media (max-width: 600px) {
+    html body #emailSignatureFrame {
+        height: 1450px !important;
+        min-height: 1450px !important;
+        max-height: none !important;
+    }
+}
+
+
+/* Signature Editor: restore visible iframe height */
+
+html body #emailSignaturePage {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+html body #emailSignatureFrameWrap {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+html body #emailSignatureFrame {
+    display: block !important;
+    width: 100% !important;
+    height: 950px !important;
+    min-height: 950px !important;
+    max-height: none !important;
+}
+
+@media (max-width: 600px) {
+    html body #emailSignatureFrame {
+        height: 1450px !important;
+        min-height: 1450px !important;
+    }
 }
 
 /* SALARY PAGE DARK MODE READABILITY FIX */
@@ -2118,6 +2765,55 @@ html[data-theme="dark"] body #organogramPage .organogram-admin-row button {
     color: #ffffff !important;
 }
 
+/* FINAL FIX: CREATE EMPLOYEE FEATURE PAGE BACK BUTTONS */
+html body #addHeadOfficeEmployeePage:not(#employeePabxListPage) > .create-employee-back-button,
+html body #addFactoryEmployeePage:not(#employeePabxListPage) > .create-employee-back-button,
+html body #employeePhotoUploadPage:not(#employeePabxListPage) > .create-employee-back-button,
+html body #editExistingEmployeePage:not(#employeePabxListPage) > .create-employee-back-button {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: inline-flex !important;
+    float: none !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    margin: 0 0 16px 0 !important;
+    padding: 0 16px !important;
+    transform: none !important;
+    background: #17365D !important;
+    background-color: #17365D !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 9px !important;
+    font: 700 13px Arial, sans-serif !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 7px rgba(15, 23, 42, .16) !important;
+    box-sizing: border-box !important;
+    z-index: 1 !important;
+}
+
+html body #addHeadOfficeEmployeePage > h1,
+html body #addFactoryEmployeePage > h1,
+html body #employeePhotoUploadPage > h1,
+html body #editExistingEmployeePage > h1 {
+    position: static !important;
+    display: block !important;
+    float: none !important;
+    clear: both !important;
+    width: 100% !important;
+    margin: 0 0 22px 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
 
 /* FINAL: DARK MODE BANK/CASH SELECTED STATE */
 html[data-theme="dark"] body #salaryEntryForm .salary-payment-options button.salary-payment-option.active,
@@ -2141,3 +2837,1369 @@ html[data-theme="dark"] body #salaryEntryForm .salary-payment-options button.sal
     border: 1px solid #64748b !important;
     box-shadow: none !important;
 }
+
+/* FINAL DARK MODE PAYSLIP COLORS — SCREEN AND PRINT */
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    color-scheme: light !important;
+}
+
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-heading h3 {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-info-table th,
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-info-table td,
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-table th,
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-table td {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-net {
+    background: #eef4fa !important;
+    background-color: #eef4fa !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-net span,
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-net strong {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* NET PAY: REMOVE ONLY THE BLUE HIGHLIGHT BEHIND THE AMOUNT */
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-net strong {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* PRINT: HIDE THE DARK OUTER CONTAINER, KEEP THE PAYSLIP WHITE */
+@media print {
+    html body #salaryPage,
+    html body #salaryPage #salaryManagement,
+    html body #salaryPage #paySlipPage,
+    html body #salaryPage #paySlipPageContent {
+        background: transparent !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+    }
+
+    html body #salaryPage #paySlipPage .professional-payslip {
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+}
+
+/* DARK MODE: REMOVE BLUE BACKGROUND FROM NET PAY LABEL ONLY */
+html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip .payslip-net span {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* DARK MODE PRINT: OVERRIDE BLACK PARENT CONTAINERS */
+@media print {
+    html[data-theme="dark"] body #salaryPage,
+    html[data-theme="dark"] body #salaryPage #salaryManagement,
+    html[data-theme="dark"] body #salaryPage #paySlipPage,
+    html[data-theme="dark"] body #salaryPage #paySlipPageContent {
+        background: transparent !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] body #salaryPage #paySlipPage .professional-payslip {
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+}
+
+/* SALARY MANAGEMENT - PROFESSIONAL DESIGN */
+
+#salaryPage {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px;
+    box-sizing: border-box;
+}
+
+#salaryPage #salaryPageHeading {
+    color: #17365D !important;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+    margin: 14px 0 25px;
+}
+
+#salaryManagement {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+#salaryManagement > .admin-card {
+    background: #ffffff;
+    border: 1px solid #e3e9f0;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(25, 45, 75, 0.06);
+    box-sizing: border-box;
+    width: 100%;
+}
+
+#salaryManagement > .admin-card > h2 {
+    color: #17365D;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e8edf3;
+}
+
+#salaryManagement > .admin-card label {
+    display: block;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 12px 0 7px;
+}
+
+#salaryManagement input:not([type="hidden"]),
+#salaryManagement select,
+#salaryManagement textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d7e0e9;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #263445;
+    font-size: 14px;
+    padding: 10px 12px;
+}
+
+#salaryManagement > .admin-card:first-child input,
+#salaryManagement > .admin-card:first-child select {
+    min-height: 44px;
+}
+
+#salaryManagement .payslip-month-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0 18px;
+}
+
+#salaryManagement .payslip-month-grid button {
+    min-height: 42px;
+    border: 1px solid #dce5ee;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 700;
+}
+
+#salaryManagement #viewPaySlipButton,
+#salaryManagement #printPaySlipButton {
+    min-height: 44px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #17365D;
+    color: #ffffff;
+    font-weight: 750;
+}
+
+#salaryEntryForm {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+#salaryEntryForm > .salary-entry-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #e5ebf2;
+    border-radius: 12px;
+}
+
+#salaryEntryForm .salary-entry-field {
+    min-width: 0;
+}
+
+#salaryEntryForm .salary-entry-details-grid input,
+#salaryEntryForm .salary-entry-field input {
+    width: 100%;
+    min-height: 42px;
+}
+
+#salaryEntryForm input[readonly] {
+    background: #f1f5f9;
+}
+
+#salaryEntryForm > .salary-components-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+#salaryEntryForm .salary-component-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 20px;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+#salaryEntryForm .salary-earnings {
+    background: #f0faf3;
+    border: 1px solid #ccebd5;
+}
+
+#salaryEntryForm .salary-deductions {
+    background: #fff3f2;
+    border: 1px solid #f3d5d1;
+}
+
+#salaryEntryForm .salary-component-group h3 {
+    margin: 0 0 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #dce5df;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+#salaryEntryForm .salary-earnings h3 {
+    color: #15803d;
+}
+
+#salaryEntryForm .salary-deductions h3 {
+    color: #c03935;
+}
+
+#salaryEntryForm .salary-component-group input {
+    width: 100%;
+    min-height: 41px;
+    background: #ffffff;
+}
+
+#salaryEntryForm > .salary-entry-remarks {
+    width: 100%;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e5ebf2;
+    border-radius: 11px;
+    box-sizing: border-box;
+}
+
+#salaryEntryForm > .salary-entry-remarks textarea {
+    width: 100%;
+    min-height: 75px;
+}
+
+#salaryEntryForm > .salary-payment-status {
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e5ebf2;
+    border-radius: 11px;
+}
+
+#salaryEntryForm .salary-payment-options {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+#salaryEntryForm .salary-payment-option {
+    min-width: 105px;
+    min-height: 42px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-weight: 750;
+}
+
+#salaryEntryForm .salary-payment-option.active {
+    background: #17365D;
+    border-color: #17365D;
+    color: #ffffff;
+}
+
+#salaryEntryForm > p {
+    padding: 18px;
+    margin: 0;
+    border: 1px solid #b8e3c6;
+    border-radius: 11px;
+    background: #effaf2;
+    color: #166534;
+    font-weight: 700;
+}
+
+#salaryEntryForm > p strong {
+    color: #15803d;
+    font-size: 28px;
+    font-weight: 850;
+}
+
+#salaryEntryForm > .salary-edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#salaryEntryForm > .salary-edit-actions button {
+    min-height: 44px;
+    padding: 10px 21px;
+    border: none;
+    border-radius: 8px;
+    background: #17365D;
+    color: #ffffff;
+    font-weight: 750;
+}
+
+@media (max-width: 700px) {
+    #salaryPage {
+        padding: 10px;
+    }
+
+    #salaryManagement {
+        gap: 16px;
+    }
+
+    #salaryManagement > .admin-card {
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    #salaryManagement > .admin-card > h2 {
+        font-size: 19px;
+    }
+
+    #salaryEntryForm > .salary-entry-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 12px;
+    }
+
+    #salaryEntryForm > .salary-components-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    #salaryEntryForm .salary-component-group {
+        padding: 15px;
+    }
+
+    #salaryManagement .payslip-month-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #salaryEntryForm > .salary-edit-actions button {
+        flex: 1 1 40%;
+    }
+}
+
+@media (max-width: 380px) {
+    #salaryEntryForm > .salary-entry-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #salaryManagement .payslip-month-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* FINAL SALARY MANAGEMENT DESIGN OVERRIDE */
+html body #salaryPage {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 18px !important;
+    box-sizing: border-box !important;
+}
+
+html body #salaryPage #salaryPageHeading {
+    color: #17365D !important;
+    font-size: clamp(25px, 3vw, 34px) !important;
+    font-weight: 800 !important;
+    margin: 14px 0 25px !important;
+}
+
+html body #salaryPage #salaryManagement {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+    width: 100% !important;
+}
+
+html body #salaryPage #salaryManagement > .admin-card {
+    width: 100% !important;
+    padding: 25px !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    border: 1px solid #e3e9f0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 5px 20px rgba(25,45,75,.06) !important;
+    box-sizing: border-box !important;
+}
+
+html body #salaryPage #salaryManagement > .admin-card > h2 {
+    color: #17365D !important;
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    margin: 0 0 22px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1px solid #e8edf3 !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 16px !important;
+    padding: 18px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e5ebf2 !important;
+    border-radius: 12px !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-components-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 20px !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-component-group {
+    padding: 20px !important;
+    gap: 8px !important;
+    border-radius: 12px !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-earnings {
+    background: #f0faf3 !important;
+    border: 1px solid #ccebd5 !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-deductions {
+    background: #fff3f2 !important;
+    border: 1px solid #f3d5d1 !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-component-group h3 {
+    margin: 0 0 12px !important;
+    font-size: 19px !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-component-group label {
+    margin: 12px 0 7px !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-component-group input {
+    width: 100% !important;
+    min-height: 41px !important;
+    margin-bottom: 0 !important;
+    padding: 10px 12px !important;
+    text-align: right !important;
+    box-sizing: border-box !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-remarks,
+html body #salaryPage #salaryEntryForm > .salary-payment-status {
+    padding: 16px !important;
+    border-radius: 11px !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-edit-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-edit-actions button {
+    min-height: 44px !important;
+    padding: 10px 21px !important;
+    border-radius: 8px !important;
+}
+
+@media (max-width: 700px) {
+    html body #salaryPage {
+        padding: 10px !important;
+    }
+
+    html body #salaryPage #salaryManagement {
+        gap: 16px !important;
+    }
+
+    html body #salaryPage #salaryManagement > .admin-card {
+        padding: 15px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm > .salary-entry-details-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+        gap: 12px !important;
+        padding: 12px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm > .salary-components-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm .salary-component-group {
+        padding: 15px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    html body #salaryPage #salaryEntryForm > .salary-entry-details-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* END FINAL SALARY MANAGEMENT DESIGN OVERRIDE */
+
+
+
+/* SALARY MANAGEMENT FILTER ROW AND COMPACT COMPONENT CARDS */
+html body #salaryPage #salaryManagement > .admin-card:first-child .payslip-filter-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.5fr) minmax(100px, .7fr) minmax(145px, .9fr) !important;
+    gap: 10px !important;
+    align-items: end !important;
+    margin-bottom: 12px !important;
+}
+
+html body #salaryPage .payslip-filter-field {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+}
+
+html body #salaryPage .payslip-filter-field label {
+    margin: 0 !important;
+}
+
+html body #salaryPage .payslip-filter-field input,
+html body #salaryPage .payslip-filter-field select {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    box-sizing: border-box !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-components-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    align-items: start !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-component-group {
+    padding: 11px !important;
+    gap: 4px !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-earnings {
+    background: #f0faf3 !important;
+    border: 1px solid #ccebd5 !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-deductions {
+    background: #fff3f2 !important;
+    border: 1px solid #f3d5d1 !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-component-group h3 {
+    margin: 0 0 7px !important;
+    padding-bottom: 7px !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-component-group label {
+    margin: 5px 0 3px !important;
+    line-height: 1.25 !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-component-group input {
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 6px 8px !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-payment-options {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+}
+
+@media (max-width: 700px) {
+    html body #salaryPage #salaryManagement > .admin-card:first-child .payslip-filter-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm > .salary-components-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm .salary-component-group {
+        padding: 8px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm .salary-component-group label {
+        font-size: 12px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm .salary-component-group input {
+        min-height: 32px !important;
+        padding: 5px 6px !important;
+        font-size: 12px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    html body #salaryPage #salaryManagement > .admin-card:first-child .payslip-filter-row {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* END SALARY MANAGEMENT FILTER ROW AND COMPACT COMPONENT CARDS */
+
+
+
+/* ROCKET MOBILE WALLET PAYMENT METHOD */
+html body #salaryPage #salaryEntryForm .salary-payment-options {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    gap: 7px !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-payment-option {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    padding: 6px 4px !important;
+    font-size: 12px !important;
+}
+
+html body #salaryPage #salaryEntryForm .rocket-payment-logo {
+    display: inline-block !important;
+    width: 29px !important;
+    height: 22px !important;
+    object-fit: contain !important;
+    flex: 0 0 auto !important;
+    vertical-align: middle !important;
+}
+
+html body #paySlipPage .payslip-status .rocket-payslip-logo {
+    display: inline-block !important;
+    width: 43px !important;
+    height: 29px !important;
+    object-fit: contain !important;
+    vertical-align: middle !important;
+    margin-right: 5px !important;
+}
+
+@media (max-width: 380px) {
+    html body #salaryPage #salaryEntryForm .salary-payment-options {
+        gap: 4px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm .salary-payment-option {
+        gap: 3px !important;
+        padding: 5px 2px !important;
+        font-size: 10px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm .rocket-payment-logo {
+        width: 23px !important;
+        height: 19px !important;
+    }
+}
+
+
+
+/* ROCKET PAYMENT BUTTON AND PAYSLIP LOGO SIZE FIX */
+html body #salaryPage #salaryEntryForm .salary-payment-options {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    width: 100% !important;
+    overflow: hidden !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-payment-option {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 6px 3px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-payment-option .rocket-payment-logo {
+    display: block !important;
+    width: 19px !important;
+    min-width: 19px !important;
+    max-width: 19px !important;
+    height: 14px !important;
+    min-height: 14px !important;
+    max-height: 14px !important;
+    object-fit: contain !important;
+    flex: 0 0 19px !important;
+    margin: 0 !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-payment-option span {
+    display: inline-block !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    font-size: 11px !important;
+}
+
+html body #paySlipPage .payslip-status img.rocket-payslip-logo {
+    display: inline-block !important;
+    width: 22px !important;
+    min-width: 22px !important;
+    max-width: 22px !important;
+    height: 15px !important;
+    min-height: 15px !important;
+    max-height: 15px !important;
+    object-fit: contain !important;
+    vertical-align: middle !important;
+    margin: 0 4px 0 0 !important;
+}
+
+@media (max-width: 380px) {
+    html body #salaryPage #salaryEntryForm .salary-payment-options {
+        gap: 4px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm .salary-payment-option {
+        gap: 2px !important;
+        padding: 5px 2px !important;
+        font-size: 10px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm .salary-payment-option span {
+        font-size: 10px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm .salary-payment-option .rocket-payment-logo {
+        width: 16px !important;
+        min-width: 16px !important;
+        max-width: 16px !important;
+        height: 12px !important;
+        min-height: 12px !important;
+        max-height: 12px !important;
+        flex-basis: 16px !important;
+    }
+}
+
+
+/* FINAL ROCKET SIZE AND THREE BUTTONS ONE LINE */
+html body #salaryPage #salaryEntryForm .salary-payment-options {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    width: 100% !important;
+    overflow: hidden !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-payment-option {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 6px 2px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    font-size: 10px !important;
+}
+
+html body #salaryPage #salaryEntryForm .rocket-payment-logo {
+    width: 12px !important;
+    min-width: 12px !important;
+    max-width: 12px !important;
+    height: 9px !important;
+    object-fit: contain !important;
+    flex: 0 0 12px !important;
+}
+
+html body #salaryPage #salaryEntryForm .rocket-payment-option span {
+    font-size: 10px !important;
+    white-space: nowrap !important;
+}
+
+.rocket-payslip-logo {
+    width: 14px !important;
+    min-width: 14px !important;
+    max-width: 14px !important;
+    height: 10px !important;
+    min-height: 10px !important;
+    max-height: 10px !important;
+    object-fit: contain !important;
+    vertical-align: middle !important;
+    margin-right: 3px !important;
+}
+
+
+
+/* PAYSLIP PAGE: RESTORE NORMAL BACK BUTTON POSITION */
+html body #paySlipPage .payslip-page-actions {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px 16px !important;
+    margin: 0 0 16px 0 !important;
+}
+
+html body #paySlipPage .payslip-page-actions > #paySlipPageBackButton {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    flex: 0 0 auto !important;
+    width: 120px !important;
+    min-width: 120px !important;
+    max-width: 120px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    margin: 0 !important;
+    z-index: 1 !important;
+}
+
+html body #paySlipPage .payslip-page-actions > button:not(#paySlipPageBackButton) {
+    position: static !important;
+    transform: none !important;
+    flex: 0 1 auto !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 600px) {
+    html body #paySlipPage .payslip-page-actions {
+        gap: 8px !important;
+        padding: 10px 8px !important;
+    }
+
+    html body #paySlipPage .payslip-page-actions > #paySlipPageBackButton {
+        width: 105px !important;
+        min-width: 105px !important;
+        max-width: 105px !important;
+    }
+}
+
+/* PAYSLIP: NORMAL CONTAINER WITH CENTERED ACTION BUTTONS */
+html body #paySlipPage {
+    position: relative !important;
+    inset: auto !important;
+    z-index: auto !important;
+    width: 100% !important;
+    max-width: 1200px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+
+html body #paySlipPage .payslip-page-actions {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+
+html body #paySlipPage .payslip-page-actions > button {
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+    flex: 0 1 auto !important;
+}
+
+/* FINAL SEPARATE PAYSLIP PAGE CONTAINER */
+html body #paySlipPage {
+    position: relative !important;
+    inset: auto !important;
+    z-index: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 24px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+}
+
+html body #paySlipPage .payslip-print-container {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 24px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 12px !important;
+    background: var(--card-bg, #ffffff) !important;
+}
+
+html body #paySlipPage .payslip-page-actions {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 40px !important;
+    width: 100% !important;
+    margin: 0 auto 20px !important;
+}
+
+html body #paySlipPage .payslip-page-actions > button {
+    position: static !important;
+    transform: none !important;
+    flex: 0 1 auto !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 600px) {
+    html body #paySlipPage { padding: 10px !important; }
+    html body #paySlipPage .payslip-print-container {
+        padding: 12px !important;
+    }
+}
+
+
+/* FIX: SALARY MANAGEMENT BACK BUTTON OVERLAP */
+html body #salaryPage #salaryBackButton {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: inline-flex !important;
+    margin: 0 0 16px 0 !important;
+    transform: none !important;
+    z-index: 1 !important;
+}
+
+html body #salaryPage #salaryPageHeading {
+    margin-top: 0 !important;
+}
+
+
+/* COMPACT MONTHLY PAY SLIP AND MANUAL SALARY ENTRY */
+html body #salaryPage #salaryManagement {
+    gap: 12px !important;
+}
+
+html body #salaryPage #salaryManagement > .admin-card {
+    padding: 18px !important;
+}
+
+html body #salaryPage #salaryManagement > .admin-card > h2 {
+    margin-bottom: 12px !important;
+    padding-bottom: 8px !important;
+}
+
+html body #salaryPage #salaryEntryForm {
+    gap: 14px !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-details-grid {
+    padding: 12px !important;
+    gap: 12px !important;
+}
+
+@media (max-width: 700px) {
+    html body #salaryPage #salaryManagement {
+        gap: 10px !important;
+    }
+
+    html body #salaryPage #salaryManagement > .admin-card {
+        padding: 12px !important;
+    }
+
+    html body #salaryPage #salaryManagement > .admin-card > h2 {
+        margin-bottom: 10px !important;
+        padding-bottom: 7px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm {
+        gap: 12px !important;
+    }
+}
+
+
+/* MANUAL SALARY ENTRY - SCREENSHOT STYLE */
+html body #salaryPage #salaryEntryForm > .salary-entry-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px 16px !important;
+    padding: 18px !important;
+    background: #fff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-details-grid > .salary-entry-field {
+    min-width: 0 !important;
+    padding: 10px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-details-grid > .salary-entry-field:first-child {
+    grid-column: 1 / span 2 !important;
+    grid-row: 1 !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-details-grid > .salary-entry-field:nth-child(2) {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-details-grid > .salary-entry-field:nth-child(3) {
+    grid-column: 3 / span 2 !important;
+    grid-row: 1 !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-details-grid > .salary-entry-field:nth-child(4) {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-details-grid > .salary-entry-field:nth-child(5) {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-details-grid > .salary-entry-field:nth-child(6) {
+    grid-column: 4 !important;
+    grid-row: 2 !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-details-grid label {
+    display: block !important;
+    margin: 0 0 7px !important;
+    font-weight: 650 !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-details-grid input {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-components-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    align-items: stretch !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-component-group {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(110px, 32%) !important;
+    align-items: center !important;
+    column-gap: 12px !important;
+    row-gap: 9px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 12px !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-component-group h3 {
+    grid-column: 1 / -1 !important;
+    margin: 0 0 2px !important;
+    padding: 17px 18px !important;
+    border-bottom: 1px solid currentColor !important;
+    font-size: 19px !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-earnings h3 {
+    color: #15803d !important;
+    background: #eaf8ef !important;
+    border-color: #ccebd5 !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-deductions h3 {
+    color: #c03935 !important;
+    background: #fff0ef !important;
+    border-color: #f3d5d1 !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-component-group label {
+    margin: 0 !important;
+    padding: 3px 0 3px 18px !important;
+    line-height: 1.35 !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-component-group input {
+    width: calc(100% - 18px) !important;
+    min-height: 42px !important;
+    margin: 0 18px 0 0 !important;
+    padding: 8px 12px !important;
+    text-align: right !important;
+    box-sizing: border-box !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-remarks,
+html body #salaryPage #salaryEntryForm > .salary-payment-status {
+    border-radius: 12px !important;
+}
+
+@media (max-width: 700px) {
+    html body #salaryPage #salaryEntryForm > .salary-entry-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        padding: 10px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm > .salary-entry-details-grid > .salary-entry-field:first-child {
+        grid-column: 1 / -1 !important;
+        grid-row: 1 !important;
+    }
+
+    html body #salaryPage #salaryEntryForm > .salary-entry-details-grid > .salary-entry-field:nth-child(3) {
+        grid-column: 1 / -1 !important;
+        grid-row: 2 !important;
+    }
+
+    html body #salaryPage #salaryEntryForm > .salary-entry-details-grid > .salary-entry-field:nth-child(2) {
+        grid-column: 1 !important;
+        grid-row: 3 !important;
+    }
+
+    html body #salaryPage #salaryEntryForm > .salary-entry-details-grid > .salary-entry-field:nth-child(4) {
+        grid-column: 2 !important;
+        grid-row: 3 !important;
+    }
+
+    html body #salaryPage #salaryEntryForm > .salary-entry-details-grid > .salary-entry-field:nth-child(5) {
+        grid-column: 1 !important;
+        grid-row: 4 !important;
+    }
+
+    html body #salaryPage #salaryEntryForm > .salary-entry-details-grid > .salary-entry-field:nth-child(6) {
+        grid-column: 2 !important;
+        grid-row: 4 !important;
+    }
+
+    html body #salaryPage #salaryEntryForm > .salary-components-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    html body #salaryPage #salaryEntryForm .salary-component-group {
+        grid-template-columns: minmax(0, 1fr) 112px !important;
+        column-gap: 7px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm .salary-component-group label {
+        padding-left: 10px !important;
+        font-size: 13px !important;
+    }
+
+    html body #salaryPage #salaryEntryForm .salary-component-group input {
+        width: calc(100% - 10px) !important;
+        margin-right: 10px !important;
+    }
+}
+/* END MANUAL SALARY ENTRY SCREENSHOT STYLE */
+
+
+/* SALARY BREAKDOWN TOTAL ROWS */
+.salary-breakdown-total {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-top: 1px solid #d1d5db;
+    border-radius: 0 0 8px 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+.salary-earnings .salary-breakdown-total {
+    background: #eaf7ee;
+    color: #166534;
+}
+.salary-deductions .salary-breakdown-total {
+    background: #fff0f0;
+    color: #b91c1c;
+}
+/* END SALARY BREAKDOWN TOTAL ROWS */
+
+
+
+/* SALARY BREAKDOWN FINAL DESIGN */
+html body #salaryPage #salaryEntryForm .salary-component-group {
+    background: #f8fafc !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-earnings h3 {
+    background: #dff3e5 !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-deductions h3 {
+    background: #ffe2df !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-component-group input {
+    width: calc(100% - 8px) !important;
+    margin-right: 8px !important;
+    padding-left: 30px !important;
+    background-color: #ffffff !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24'%3E%3Ctext x='3' y='18' font-size='18' fill='%23374151'%3E%E0%A7%B3%3C/text%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: 10px center !important;
+    background-size: 16px 16px !important;
+    box-sizing: border-box !important;
+}
+/* END SALARY BREAKDOWN FINAL DESIGN */
+
+
+/* SALARY REMARKS AND PAYMENT COMPACT HEIGHT */
+html body #salaryPage #salaryEntryForm > .salary-entry-remarks,
+html body #salaryPage #salaryEntryForm > .salary-payment-status {
+    padding: 10px 14px !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-remarks textarea {
+    min-height: 48px !important;
+    height: 48px !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-payment-options {
+    margin-top: 6px !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-payment-option {
+    min-height: 36px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+}
+/* END SALARY REMARKS AND PAYMENT COMPACT HEIGHT */
+
+
+
+/* SALARY OUTER BOX HEIGHT ONLY */
+html body #salaryPage #salaryEntryForm > .salary-entry-remarks,
+html body #salaryPage #salaryEntryForm > .salary-payment-status {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+}
+
+html body #salaryPage #salaryEntryForm > .salary-entry-remarks textarea {
+    min-height: 75px !important;
+    height: auto !important;
+}
+
+html body #salaryPage #salaryEntryForm .salary-payment-option {
+    min-height: 42px !important;
+}
+/* END SALARY OUTER BOX HEIGHT ONLY */
+
+
+
+/* MANUAL SALARY ENTRY NET PAY FONT SIZE */
+html body #salaryPage #salaryEntryForm p:has(> #salaryNetPreview) {
+    font-size: 18px !important;
+}
+
+html body #salaryPage #salaryEntryForm p:has(> #salaryNetPreview) #salaryNetPreview {
+    font-size: 21px !important;
+    font-weight: 700 !important;
+}
+/* END MANUAL SALARY ENTRY NET PAY FONT SIZE */
+
+
+
+/* PRINT: REMOVE OUTER PAYSLIP CONTAINER BOX */
+@media print {
+    html body #paySlipPage .payslip-print-container {
+        border: none !important;
+        outline: none !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+}
+/* END PRINT OUTER CONTAINER FIX */
+
+
+
+/* PAYSLIP AUTHORIZED SIGNATURE IMAGE */
+html body #paySlipPage .payslip-authorized-signature-image {
+    display: block !important;
+    width: 75px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    margin: 0 auto 4px !important;
+}
+/* END PAYSLIP AUTHORIZED SIGNATURE IMAGE */

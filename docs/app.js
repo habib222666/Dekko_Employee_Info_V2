@@ -5896,6 +5896,13 @@ if (slipEmployee) {
                     (sum, id) => sum + getAmount(id), 0
                 );
 
+                const totalEarnings = payable + others;
+
+                $("totalEarningsPreview").textContent =
+                    "৳ " + formatSalaryAmount(totalEarnings);
+                $("totalDeductionsPreview").textContent =
+                    "৳ " + formatSalaryAmount(deductions);
+
                 $("basicSalary").value = formatSalaryAmount(basic);
                 $("houseRentAllowance").value = formatSalaryAmount(houseRent);
                 $("medicalAllowance").value = formatSalaryAmount(medical);
@@ -6216,8 +6223,8 @@ if (slipEmployee) {
                     const employeeNo = employeeSelect.value;
                     const month = monthInput.value;
                     const paymentMethod = salaryPaymentStatus.value;
-                    if (!["BANK", "CASH"].includes(paymentMethod)) {
-                        throw new Error("Select BANK or CASH before editing.");
+                    if (!["BANK", "CASH", "MOBILE WALLET"].includes(paymentMethod)) {
+                        throw new Error("Select BANK, CASH, or MOBILE WALLET before editing.");
                     }
 
                     if (!employeeNumbers.has(employeeNo)) {
@@ -6331,8 +6338,8 @@ if (slipEmployee) {
                     const month = monthInput.value;
                     const paymentMethod = salaryPaymentStatus.value;
 
-                    if (!["BANK", "CASH"].includes(paymentMethod)) {
-                        throw new Error("Select BANK or CASH.");
+                    if (!["BANK", "CASH", "MOBILE WALLET"].includes(paymentMethod)) {
+                        throw new Error("Select BANK, CASH, or MOBILE WALLET.");
                     }
 
                     if (isEditingSalary &&
@@ -6479,8 +6486,8 @@ if (slipEmployee) {
                     const employeeNo = slipEmployee.value;
                     const month = slipMonth.value;
                     const paymentMethod = slipPaymentMethod.value;
-                    if (!["BANK", "CASH"].includes(paymentMethod)) {
-                        throw new Error("Select BANK or CASH.");
+                    if (!["BANK", "CASH", "MOBILE WALLET"].includes(paymentMethod)) {
+                        throw new Error("Select BANK, CASH, or MOBILE WALLET.");
                     }
 
                     if (!employeeNumbers.has(employeeNo)) throw new Error("Select an employee.");
@@ -6730,7 +6737,7 @@ if (slipEmployee) {
     <div class="payslip-period-row">
         <p>For the Month of ${safe(monthName)}</p>
         <span class="payslip-status-label">Payment Method:</span>
-<span class="payslip-status">${String(record.payment_method || "BANK").toUpperCase() === "CASH" ? "৳ " : "🏛️ "}${safe(record.payment_method || "BANK")}</span>
+<span class="payslip-status">${String(record.payment_method || "BANK").toUpperCase() === "MOBILE WALLET" ? '<img class="rocket-payslip-logo" src="assets/icons/rocket-logo.png" alt="Rocket"> ' : String(record.payment_method || "BANK").toUpperCase() === "CASH" ? "৳ " : "🏛️ "}${safe(record.payment_method || "BANK")}</span>
     </div>
 </div>
 <section class="payslip-section payslip-employee-section">
@@ -6817,6 +6824,9 @@ if (slipEmployee) {
                             <footer class="payslip-footer">
     <p class="payslip-disclaimer">This is a system-generated payslip. For any query, please contact the HR Department.</p>
     <div class="payslip-signature">
+        <img class="payslip-authorized-signature-image"
+             src="assets/logo/Authorized%20Signature.png"
+             alt="Authorized Signature">
         <div class="payslip-signature-line"></div>
         <strong>Authorized Signature</strong>
         <span>HR Department</span>
@@ -6874,6 +6884,7 @@ if (slipEmployee) {
                         pageContent.innerHTML = slipResult.innerHTML;
                     }
                     $("salaryManagement").style.display = "none";
+                    $("salaryPage").style.display = "none";
 
                     const salaryBackButton = $("salaryBackButton");
                     const salaryPageHeading = $("salaryPageHeading");

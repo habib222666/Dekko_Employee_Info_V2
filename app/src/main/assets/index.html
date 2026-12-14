@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LIVE TEST - Employee App</title>
-<link rel="stylesheet" href="style.css?v=20261206birthdaygap28">
+<link rel="stylesheet" href="style.css?v=20261214paymentfix2">
 <link rel="stylesheet" href="salary-layout.css?v=20261210printblacktextv1">
-<link rel="stylesheet" href="theme.css?v=20261210payslipdarkcolors3">
+<link rel="stylesheet" href="theme.css?v=20261214payslipseparate1">
 
 <style id="employeeSquareCropStyles">
 #photoCropEditor {
@@ -1036,8 +1036,10 @@ View Employee Details &amp; Edit
 
     <div id="salaryManagement" style="display:none;">
         <div class="admin-card">
-            <h2>Monthly Pay Slip</h2>
-            <label for="paySlipEmployeeSearch">Employee</label>
+            <h2>Monthly Pay Slip Generator</h2>
+            <div class="payslip-filter-row">
+  <div class="payslip-filter-field">
+<label for="paySlipEmployeeSearch">Employee</label>
             <div class="salary-entry-field payslip-employee-field">
                 <input type="text" id="paySlipEmployeeSearch"
                        placeholder="Type employee ID or name"
@@ -1051,20 +1053,28 @@ View Employee Details &amp; Edit
                 <option value="">Select employee</option>
             </select>
 
-            <label for="paySlipYear">Year</label>
+              </div>
+  <div class="payslip-filter-field">
+<label for="paySlipYear">Year</label>
             <select id="paySlipYear" aria-label="Pay slip year"></select>
 
-            <label>Salary Month</label>
+              </div>
+  <div class="payslip-filter-field">
+<label for="paySlipPaymentMethod">Payment Method</label>
+<select id="paySlipPaymentMethod" aria-label="Pay slip payment method">
+    <option value="BANK" selected>BANK</option>
+    <option value="CASH">CASH</option>
+    <option value="MOBILE WALLET">MOBILE WALLET</option>
+</select>  </div>
+</div>
+
+<label>Salary Month</label>
             <div id="paySlipMonthGrid" class="payslip-month-grid"
                  role="group" aria-label="Select salary month"></div>
             <input type="month" id="paySlipMonth" required
                    style="display:none;" aria-hidden="true" tabindex="-1">
 
-            <label for="paySlipPaymentMethod">Payment Method</label>
-<select id="paySlipPaymentMethod" aria-label="Pay slip payment method">
-    <option value="BANK" selected>BANK</option>
-    <option value="CASH">CASH</option>
-</select>
+            
 
 <button id="viewPaySlipButton" type="button">View Pay Slip</button>
             <button id="printPaySlipButton" type="button"
@@ -1073,7 +1083,7 @@ View Employee Details &amp; Edit
         </div>
 
         <div class="admin-card">
-            <h2>Manual Salary Entry</h2>
+            <h2>Manual Salary Entry &amp; Adjustment</h2>
 
             <form id="salaryEntryForm">
 
@@ -1122,7 +1132,7 @@ View Employee Details &amp; Edit
 
                 <div class="salary-components-grid">
     <section class="salary-component-group salary-earnings">
-        <h3>Earnings</h3>
+        <h3>+ Earnings Breakdown</h3>
 
         <label for="payableSalary">Payable Salary</label>
         <input type="text" inputmode="decimal" id="payableSalary" min="0" step="0.01" required value="0">
@@ -1146,10 +1156,15 @@ View Employee Details &amp; Edit
 
         <label for="cashPayableSalary">Cash Payable Salary</label>
         <input type="text" inputmode="decimal" id="cashPayableSalary" min="0" step="0.01" value="0">
+
+        <div class="salary-breakdown-total">
+            <strong>Total Earnings:</strong>
+            <strong id="totalEarningsPreview">৳ 0.00</strong>
+        </div>
     </section>
 
     <section class="salary-component-group salary-deductions">
-        <h3>Deductions</h3>
+        <h3>- Deductions Breakdown</h3>
 
         <label for="absentAmount">Absent Amount</label>
         <input type="text" inputmode="decimal" id="absentAmount" min="0" step="0.01" required value="0">
@@ -1168,6 +1183,11 @@ View Employee Details &amp; Edit
 
         <label for="otherDeductions">Other Deductions</label>
         <input type="text" inputmode="decimal" id="otherDeductions" min="0" step="0.01" required value="0">
+
+        <div class="salary-breakdown-total">
+            <strong>Total Deductions:</strong>
+            <strong id="totalDeductionsPreview">৳ 0.00</strong>
+        </div>
     </section>
 </div>
 
@@ -1191,12 +1211,14 @@ View Employee Details &amp; Edit
                 <div class="salary-payment-status">
                     <label>Payment Method</label>
                     <div class="salary-payment-options">
-                        <button type="button" class="salary-payment-option active" data-payment="BANK" aria-pressed="true">BANK</button>
-                        <button type="button" class="salary-payment-option" data-payment="CASH" aria-pressed="false">CASH</button>
+                        <button type="button" class="salary-payment-option active" data-payment="BANK" aria-pressed="true" title="Bank Transfer" aria-label="Bank Transfer"><svg class="payment-method-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18L12 3 3 9Z M5 10v8 M9 10v8 M15 10v8 M19 10v8 M3 20h18 M2 22h20"/></svg><span>Bank Transfer</span></button>
+                        <button type="button" class="salary-payment-option" data-payment="CASH" aria-pressed="false" title="Cash" aria-label="Cash"><svg class="payment-method-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9h.01M18 15h.01"/></svg><span>Cash</span></button>
+                        <button type="button" class="salary-payment-option" data-payment="MOBILE WALLET" aria-pressed="false" title="Mobile Banking" aria-label="Mobile Banking"><img class="rocket-payment-logo" src="assets/icons/rocket-logo.png" alt="Rocket"><span>Mobile Banking</span></button>
                     </div>
                     <select id="salaryPublishStatus" aria-hidden="true" tabindex="-1" style="display:none;">
                         <option value="BANK" selected>BANK</option>
                         <option value="CASH">CASH</option>
+    <option value="MOBILE WALLET">MOBILE WALLET</option>
                     </select>
                 </div>
 
@@ -1223,9 +1245,11 @@ View Employee Details &amp; Edit
 
 
 </div>
-    <div id="paySlipPage" style="display:none;">
+    </div>
+<div id="paySlipPage" style="display:none;">
 
-    <div class="payslip-page-actions">
+    <div class="payslip-print-container">
+<div class="payslip-page-actions">
         <button id="paySlipPageBackButton" type="button">← Back</button>
         <button id="paySlipPagePrintSingleButton" type="button" aria-label="Print / Save PDF (Single)" title="Print / Save PDF (Single)">
             <span class="payslip-action-icons" aria-hidden="true">
@@ -1247,7 +1271,6 @@ View Employee Details &amp; Edit
 
     <div id="paySlipPageContent"></div>
 </div>
-
 </div>
 
 
