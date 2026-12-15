@@ -12721,8 +12721,6 @@ html body #salaryPage #salaryEntryForm .salary-component-group h3 {
 }
 
 
-
-
 /* User Management inner header */
 #userManagementPage .user-management-header {
     background: #ffffff;
@@ -12818,3 +12816,819 @@ html body #salaryPage #salaryEntryForm .salary-component-group h3 {
 #departmentHeader #userManagementButton[hidden] {
     display: none !important;
 }
+
+
+
+/* USER MANAGEMENT DASHBOARD REDESIGN V1 */
+
+#userManagementPage {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    color: #243247;
+}
+
+#userManagementPage .user-management-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 24px 26px;
+    margin: 18px 0;
+    background: linear-gradient(120deg, #ffffff, #f5f8fd);
+    border: 1px solid #e0e8f2;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(23,54,93,.06);
+}
+
+#userManagementPage .user-management-header > .create-employee-back-button {
+    flex-shrink: 0;
+    margin: 0;
+    background: #17365D;
+    color: #fff;
+    border-radius: 9px;
+}
+
+#userManagementPage .user-management-title-area h1 {
+    margin: 0;
+    color: #17365D;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+#userManagementPage .user-management-title-area p {
+    margin: 7px 0 0;
+    color: #718096;
+    font-size: 14px;
+}
+
+#userManagementPage .user-management-portal-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #eaf1fb;
+    color: #315a8b;
+    font-size: 10px;
+    font-weight: 800;
+    vertical-align: middle;
+}
+
+#userManagementPage .user-management-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+}
+
+#userManagementPage .user-management-stat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 105px;
+    padding: 19px;
+    background: #fff;
+    border: 1px solid #e1e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(23,54,93,.045);
+}
+
+#userManagementPage .user-management-stat-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#userManagementPage .user-management-stat-card div span {
+    color: #718096;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .7px;
+}
+
+#userManagementPage .user-management-stat-card strong {
+    color: #17365D;
+    font-size: 29px;
+    line-height: 1;
+}
+
+#userManagementPage .user-management-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #edf3fb;
+    color: #315f99;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+#userManagementPage .user-management-stat-icon.active {
+    background: #e7f7ef;
+    color: #15945b;
+}
+
+#userManagementPage .user-management-stat-icon.inactive {
+    background: #fff0ed;
+    color: #d65b49;
+}
+
+#userManagementPage .user-management-stat-icon.admin {
+    background: #f1edff;
+    color: #7656c9;
+}
+
+#userManagementPage .user-management-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, .85fr);
+    align-items: start;
+    gap: 18px;
+}
+
+#userManagementPage .user-management-section {
+    min-width: 0;
+    padding: 22px;
+    margin: 0 0 18px;
+    background: #fff;
+    border: 1px solid #e1e8f0;
+    border-radius: 15px;
+    box-shadow: 0 4px 16px rgba(23,54,93,.05);
+}
+
+#userManagementPage .user-management-section h2 {
+    margin: 0;
+    color: #17365D;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+#userManagementPage .user-management-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+#userManagementPage .user-management-list-heading p,
+#userManagementPage .user-management-create-heading p {
+    margin: 6px 0 0;
+    color: #8290a3;
+    font-size: 12px;
+}
+
+#userManagementPage .user-management-status-filter {
+    display: flex;
+    gap: 3px;
+    padding: 4px;
+    background: #f1f4f8;
+    border-radius: 9px;
+}
+
+#userManagementPage .user-management-status-filter button {
+    padding: 7px 10px;
+    margin: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #66758a;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#userManagementPage .user-management-status-filter button.active {
+    background: #17365D;
+    color: #fff;
+}
+
+#userManagementPage .user-management-search-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 135px;
+    gap: 9px;
+    margin: 19px 0 14px;
+}
+
+#userManagementPage .user-management-section input:not([type="checkbox"]),
+#userManagementPage .user-management-section select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    margin: 0;
+    border: 1px solid #dce4ee;
+    border-radius: 8px;
+    background: #fbfcfe;
+    color: #26364b;
+    font-size: 13px;
+}
+
+#userManagementPage .user-management-section input:focus,
+#userManagementPage .user-management-section select:focus {
+    outline: none;
+    border-color: #648bbd;
+    box-shadow: 0 0 0 3px rgba(49,95,153,.1);
+}
+
+#userManagementPage .user-management-table-heading {
+    display: grid;
+    grid-template-columns: minmax(125px, 1.2fr) minmax(90px, .8fr) minmax(130px, 1.2fr) 105px;
+    gap: 10px;
+    padding: 12px 10px;
+    border-top: 1px solid #e9eef4;
+    border-bottom: 1px solid #e9eef4;
+    color: #8390a2;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .55px;
+}
+
+#userManagementList .managed-user-row {
+    display: grid;
+    grid-template-columns: minmax(125px, 1.2fr) minmax(90px, .8fr) minmax(130px, 1.2fr) 105px;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 10px;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid #edf1f5;
+    border-radius: 0;
+    overflow-wrap: anywhere;
+}
+
+#userManagementList .managed-user-row > strong {
+    color: #263b56;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#userManagementList .managed-user-row > p {
+    margin: 0;
+    color: #68788d;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+#userManagementList .managed-user-row > button {
+    padding: 7px 9px;
+    margin: 3px 2px 3px 0;
+    border: 1px solid #dce5f0;
+    border-radius: 7px;
+    background: #f3f7fc;
+    color: #244d7d;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+#userManagementList .managed-user-row > button:hover {
+    background: #e6effa;
+}
+
+#userManagementList .managed-user-row > small {
+    color: #718096;
+    font-size: 10px;
+}
+
+#userManagementPage .user-management-create {
+    padding: 22px;
+}
+
+#userManagementPage .user-management-create-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e9eef4;
+}
+
+#userManagementPage .user-management-create-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #eaf1fb;
+    color: #244f82;
+    font-size: 23px;
+}
+
+#userManagementPage .user-management-create form > label,
+#userManagementPage .user-management-password-label label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #3c4b60;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+#userManagementPage .user-management-create form > label span,
+#userManagementPage .user-management-password-label label span {
+    color: #d65b49;
+}
+
+#userManagementPage .user-management-password-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#userManagementPage #managedUserAutoPassword {
+    padding: 5px 8px;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: #315f99;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#userManagementPage .user-management-permissions-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 22px 0 10px;
+}
+
+#userManagementPage .user-management-permissions-heading h3 {
+    margin: 0;
+    color: #17365D;
+    font-size: 14px;
+}
+
+#userManagementPage .user-management-permissions-heading > span {
+    color: #8a97a8;
+    font-size: 10px;
+}
+
+#userManagementPage .user-management-permissions {
+    padding: 4px 12px;
+    border: 1px solid #e5ebf2;
+    border-radius: 10px;
+    background: #fbfcfe;
+}
+
+#userManagementPage .user-management-permissions label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 43px;
+    margin: 0;
+    border-bottom: 1px solid #edf1f5;
+    color: #526176;
+    font-size: 12px;
+}
+
+#userManagementPage .user-management-permissions label:last-child {
+    border-bottom: 0;
+}
+
+#userManagementPage .user-management-permissions .permission-icon {
+    width: 20px;
+    color: #5579a5;
+    text-align: center;
+    font-size: 15px;
+}
+
+#userManagementPage .user-management-permissions label input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-left: auto;
+    accent-color: #244f82;
+}
+
+#userManagementPage .user-management-create .user-management-submit {
+    width: 100%;
+    padding: 13px 16px;
+    margin: 19px 0 4px;
+    border: 0;
+    border-radius: 9px;
+    background: #17365D;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#userManagementPage .user-management-create .user-management-submit:hover {
+    background: #244f82;
+}
+
+#userManagementPage button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+#userManagementPage .user-management-edit-section {
+    margin-top: 18px;
+}
+
+#userManagementPage .user-management-edit-section[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 1050px) {
+    #userManagementPage .user-management-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #userManagementPage .user-management-create {
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 700px) {
+    #userManagementPage .user-management-header {
+        flex-direction: column;
+        gap: 14px;
+        padding: 17px;
+    }
+
+    #userManagementPage .user-management-title-area h1 {
+        font-size: 22px;
+    }
+
+    #userManagementPage .user-management-portal-badge {
+        margin: 7px 0 0;
+    }
+
+    #userManagementPage .user-management-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #userManagementPage .user-management-stat-card {
+        min-height: 88px;
+        padding: 13px;
+    }
+
+    #userManagementPage .user-management-stat-card strong {
+        font-size: 25px;
+    }
+
+    #userManagementPage .user-management-section {
+        padding: 15px;
+    }
+
+    #userManagementPage .user-management-list-heading {
+        flex-direction: column;
+    }
+
+    #userManagementPage .user-management-search-row {
+        grid-template-columns: 1fr;
+    }
+
+    #userManagementPage .user-management-table-heading {
+        display: none;
+    }
+
+    #userManagementList .managed-user-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 14px 4px;
+    }
+
+    #userManagementList .managed-user-row > button {
+        display: inline-block;
+        width: auto;
+    }
+}
+
+@media (max-width: 380px) {
+    #userManagementPage .user-management-status-filter {
+        flex-wrap: wrap;
+    }
+
+    #userManagementPage .user-management-stat-card {
+        padding: 10px;
+    }
+
+    #userManagementPage .user-management-stat-icon {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+
+/* USER MANAGEMENT ROW DESIGN V2 */
+#userManagementList .managed-user-row {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.65fr) minmax(125px, .85fr)
+        minmax(190px, 1.25fr) minmax(145px, auto);
+    align-items: center;
+    gap: 16px;
+    padding: 17px 12px;
+    border: 0;
+    border-bottom: 1px solid #e9eef4;
+    border-radius: 0;
+    background: transparent;
+}
+
+#userManagementList .managed-user-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+#userManagementList .managed-user-photo {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #eaf1fb;
+    color: #244f82;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+#userManagementList .managed-user-photo img,
+#userManagementList .managed-user-photo .employee-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+#userManagementList .managed-user-photo .employee-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #eaf1fb;
+    color: #60748d;
+    font-size: 9px;
+}
+
+#userManagementList .managed-user-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+#userManagementList .managed-user-identity strong {
+    color: #263b56;
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+#userManagementList .managed-user-employee-id {
+    color: #7b899b;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+#userManagementList .managed-user-role-status,
+#userManagementList .managed-user-permissions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+#userManagementList .managed-user-badge,
+#userManagementList .managed-user-permission {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    line-height: 1;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+#userManagementList .role-badge {
+    background: #edf3fb;
+    color: #315783;
+    text-transform: capitalize;
+}
+
+#userManagementList .active-badge {
+    background: #e8f7ee;
+    color: #18834b;
+}
+
+#userManagementList .inactive-badge {
+    background: #fff0ef;
+    color: #c0443d;
+}
+
+#userManagementList .permission-on {
+    background: #eaf5ee;
+    color: #287449;
+}
+
+#userManagementList .permission-off {
+    background: #f1f3f6;
+    color: #8792a1;
+}
+
+#userManagementList .managed-user-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+#userManagementList .managed-user-actions button {
+    margin: 0;
+    padding: 8px 11px;
+    border: 1px solid #dce5f0;
+    border-radius: 7px;
+    background: #f3f7fc;
+    color: #244d7d;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+#userManagementList .managed-user-actions .managed-user-disable-button {
+    background: #fff3f1;
+    border-color: #f3d9d5;
+    color: #b84b42;
+}
+
+#userManagementList .managed-user-actions .managed-user-enable-button {
+    background: #eaf7ef;
+    border-color: #d4ebdc;
+    color: #237a48;
+}
+
+@media (max-width: 1100px) {
+    #userManagementList .managed-user-row {
+        grid-template-columns: minmax(200px, 1.4fr) minmax(120px, .8fr);
+    }
+    #userManagementList .managed-user-permissions,
+    #userManagementList .managed-user-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    #userManagementList .managed-user-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 15px 4px;
+    }
+    #userManagementList .managed-user-permissions,
+    #userManagementList .managed-user-actions {
+        grid-column: auto;
+    }
+}
+
+/* USER MANAGEMENT ROW FONT SIZE COMPACT */
+#userManagementList .managed-user-identity strong {
+    font-size: 11px;
+}
+
+#userManagementList .managed-user-employee-id {
+    font-size: 9px;
+}
+
+#userManagementList .managed-user-badge,
+#userManagementList .managed-user-permission {
+    font-size: 9px;
+    padding: 5px 8px;
+}
+
+#userManagementList .managed-user-actions button {
+    font-size: 10px;
+}
+
+
+
+/* USER MANAGEMENT ACTION AND FORM WIDTH FIX */
+
+/* Give more space to Existing Users and reduce Create New User width */
+#userManagementPage .user-management-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(270px, .72fr);
+}
+
+/* Keep action buttons together at the right */
+#userManagementList .managed-user-row {
+    grid-template-columns:
+        minmax(190px, 1.5fr)
+        minmax(110px, .75fr)
+        minmax(160px, 1.15fr)
+        minmax(155px, auto);
+}
+
+#userManagementList .managed-user-actions {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    white-space: nowrap;
+}
+
+#userManagementList .managed-user-actions button {
+    flex: 0 0 auto;
+    padding: 7px 9px;
+    white-space: nowrap;
+}
+
+/* Protected label styled like the Edit button */
+#userManagementList .managed-user-protected-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 10px;
+    border: 1px solid #dce5f0;
+    border-radius: 7px;
+    background: #f3f7fc;
+    color: #244d7d;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+    #userManagementPage .user-management-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #userManagementList .managed-user-actions {
+        justify-content: flex-start;
+    }
+}
+
+
+/* USER MANAGEMENT SPACING AND ALIGNMENT REFINEMENT */
+
+/* Compact page header */
+#userManagementPage .user-management-header {
+    padding: 18px 22px;
+    margin: 10px 0;
+}
+
+/* Compact summary cards */
+#userManagementPage .user-management-stats {
+    gap: 12px;
+    margin: 10px 0 14px;
+}
+
+#userManagementPage .user-management-stat-card {
+    min-height: 78px;
+    padding: 13px 15px;
+}
+
+#userManagementPage .user-management-stat-card div {
+    gap: 6px;
+}
+
+#userManagementPage .user-management-stat-card strong {
+    font-size: 25px;
+}
+
+#userManagementPage .user-management-stat-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+}
+
+/* Reduce empty space between sections */
+#userManagementPage .user-management-layout {
+    gap: 12px;
+}
+
+#userManagementPage .user-management-section {
+    padding: 17px;
+    margin-bottom: 12px;
+}
+
+/* Match table headings exactly with user rows */
+#userManagementPage .user-management-table-heading {
+    grid-template-columns:
+        minmax(190px, 1.5fr)
+        minmax(110px, .75fr)
+        minmax(160px, 1.15fr)
+        minmax(155px, auto);
+    gap: 16px;
+    padding: 10px 12px;
+}
+
+@media (max-width: 1100px) {
+    #userManagementPage .user-management-table-heading {
+        display: none;
+    }
+}
+
+
+/* USER MANAGEMENT TABLE HEADING COLOR AND ACTIONS ALIGNMENT */
+
+#userManagementPage .user-management-table-heading {
+    color: #000000;
+}
+
+#userManagementPage .user-management-table-heading > * {
+    color: #000000;
+}
+
+#userManagementPage .user-management-table-heading > :last-child {
+    text-align: right;
+    justify-self: end;
+}
+
