@@ -4203,3 +4203,513 @@ html body #paySlipPage .payslip-authorized-signature-image {
     margin: 0 auto 4px !important;
 }
 /* END PAYSLIP AUTHORIZED SIGNATURE IMAGE */
+
+
+/* =========================================================
+   USER MANAGEMENT - DARK MODE COLOR FIX
+   Light Mode remains unchanged
+========================================================= */
+
+html[data-theme="dark"] body #userManagementPage {
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage .user-management-header,
+html[data-theme="dark"] body #userManagementPage .user-management-stat-card,
+html[data-theme="dark"] body #userManagementPage .user-management-section,
+html[data-theme="dark"] body #userManagementPage .user-management-card,
+html[data-theme="dark"] body #userManagementPage .user-management-panel {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage h1,
+html[data-theme="dark"] body #userManagementPage h2,
+html[data-theme="dark"] body #userManagementPage h3,
+html[data-theme="dark"] body #userManagementPage .user-management-title,
+html[data-theme="dark"] body #userManagementPage .user-management-stat-number {
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage p,
+html[data-theme="dark"] body #userManagementPage small,
+html[data-theme="dark"] body #userManagementPage label,
+html[data-theme="dark"] body #userManagementPage .user-management-subtitle {
+    color: #aebdce !important;
+}
+
+html[data-theme="dark"] body #userManagementPage .user-management-list,
+html[data-theme="dark"] body #userManagementPage #userManagementList {
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage input,
+html[data-theme="dark"] body #userManagementPage select,
+html[data-theme="dark"] body #userManagementPage textarea {
+    background: #0f172a !important;
+    background-color: #0f172a !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage input::placeholder,
+html[data-theme="dark"] body #userManagementPage textarea::placeholder {
+    color: #8292a7 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage select option {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage .user-management-filter,
+html[data-theme="dark"] body #userManagementPage .user-management-filter button {
+    background-color: #334155 !important;
+    color: #cbd5e1 !important;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage .user-management-filter button.active,
+html[data-theme="dark"] body #userManagementPage .user-management-filter button[aria-pressed="true"] {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border-color: #2563eb !important;
+}
+
+html[data-theme="dark"] body #userManagementPage .managed-user-row {
+    background: #172235 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage .managed-user-identity strong,
+html[data-theme="dark"] body #userManagementPage .managed-user-account,
+html[data-theme="dark"] body #userManagementPage .managed-user-row strong {
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage .managed-user-employee-id,
+html[data-theme="dark"] body #userManagementPage .managed-user-row p,
+html[data-theme="dark"] body #userManagementPage .managed-user-row small {
+    color: #aebdce !important;
+}
+
+/* Role badge */
+html[data-theme="dark"] body #userManagementPage .managed-user-badge.role-badge {
+    background: #263e5c !important;
+    color: #bfdbfe !important;
+}
+
+/* Active badge */
+html[data-theme="dark"] body #userManagementPage .managed-user-badge.active-badge {
+    background: #123d30 !important;
+    color: #86efac !important;
+}
+
+/* Inactive badge */
+html[data-theme="dark"] body #userManagementPage .managed-user-badge.inactive-badge {
+    background: #4a2529 !important;
+    color: #fca5a5 !important;
+}
+
+/* Permission badges */
+html[data-theme="dark"] body #userManagementPage .managed-user-permission.permission-on {
+    background: #123d30 !important;
+    color: #86efac !important;
+}
+
+html[data-theme="dark"] body #userManagementPage .managed-user-permission.permission-off {
+    background: #334155 !important;
+    color: #aebdce !important;
+}
+
+/* Permissions form panel */
+html[data-theme="dark"] body #userManagementPage .managed-user-permissions,
+html[data-theme="dark"] body #userManagementPage .user-permissions-panel {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage .managed-user-permissions label,
+html[data-theme="dark"] body #userManagementPage .user-permissions-panel label {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage .user-permissions-panel,
+html[data-theme="dark"] body #userManagementPage .managed-user-permission-item {
+    background: #172235 !important;
+    border-color: #334155 !important;
+}
+
+/* Fix table heading and divider colors */
+html[data-theme="dark"] body #userManagementPage th,
+html[data-theme="dark"] body #userManagementPage thead,
+html[data-theme="dark"] body #userManagementPage thead th {
+    background: #26364b !important;
+    color: #cbd5e1 !important;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage td {
+    color: #dbe5f0 !important;
+    border-color: #334155 !important;
+}
+
+/* Create user form text */
+html[data-theme="dark"] body #userManagementPage .create-user-form label,
+html[data-theme="dark"] body #userManagementPage .user-management-form label {
+    color: #cbd5e1 !important;
+}
+
+/* Keep primary submit buttons readable */
+html[data-theme="dark"] body #userManagementPage button[type="submit"] {
+    color: #ffffff !important;
+}
+
+/* END USER MANAGEMENT DARK MODE COLOR FIX */
+
+
+
+/* USER MANAGEMENT - WHITE HEADINGS AND SUMMARY LABELS */
+
+html[data-theme="dark"] body #userManagementPage .user-management-table-heading,
+html[data-theme="dark"] body #userManagementPage .user-management-table-heading span {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #userManagementPage .user-management-stat-card > div > span {
+    color: #ffffff !important;
+}
+
+/* Keep summary card icons unchanged */
+
+/* END USER MANAGEMENT WHITE TEXT FIX */
+
+
+
+/* SUMMARY CARD COUNT NUMBERS - WHITE */
+
+html[data-theme="dark"] body #userManagementPage .user-management-stat-card strong {
+    color: #ffffff !important;
+}
+
+/* END ACTION BUTTON AND COUNT COLOR FIX */
+
+
+
+/* USER MANAGEMENT - CREATE USER BLACK CONTAINER */
+
+html[data-theme="dark"] body #userManagementPage .user-management-create {
+    background: #000000 !important;
+}
+
+/* PERMISSIONS BOX - WHITE BACKGROUND, BLACK TEXT */
+
+html[data-theme="dark"] body #userManagementPage .user-management-create .user-management-permissions {
+    background: #ffffff !important;
+    border: 1px solid #dce3eb !important;
+}
+
+html[data-theme="dark"] body #userManagementPage .user-management-create .user-management-permissions label {
+    color: #000000 !important;
+    border-bottom-color: #e5e7eb !important;
+}
+
+html[data-theme="dark"] body #userManagementPage .user-management-create .user-management-permissions label > span:not(.permission-icon) {
+    color: #000000 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage .user-management-create .user-management-permissions .permission-icon {
+    color: #315f99 !important;
+}
+
+/* END CREATE USER PERMISSIONS COLOR FIX */
+
+
+
+/* USER MANAGEMENT - FORCE CREATE USER PANEL BLACK */
+
+html[data-theme="dark"] body #userManagementPage section.user-management-section.user-management-create {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    border-color: #334155 !important;
+}
+
+/* PERMISSIONS BOX - WHITE WITH BLACK TEXT */
+
+html[data-theme="dark"] body #userManagementPage section.user-management-create div.user-management-permissions {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1px solid #dce3eb !important;
+}
+
+html[data-theme="dark"] body #userManagementPage section.user-management-create div.user-management-permissions label,
+html[data-theme="dark"] body #userManagementPage section.user-management-create div.user-management-permissions label span:not(.permission-icon) {
+    color: #000000 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage section.user-management-create div.user-management-permissions label {
+    border-bottom-color: #e5e7eb !important;
+}
+
+html[data-theme="dark"] body #userManagementPage section.user-management-create div.user-management-permissions .permission-icon {
+    color: #315f99 !important;
+}
+
+/* END CREATE USER PANEL FIX */
+
+
+
+/* USER MANAGEMENT - FINAL CREATE USER DARK MODE */
+html[data-theme="dark"] body #userManagementPage section.user-management-section.user-management-create {
+    background: #000000 !important;
+    background-color: #000000 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage section.user-management-section.user-management-create .user-management-permissions {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1px solid #dce3eb !important;
+}
+
+html[data-theme="dark"] body #userManagementPage section.user-management-section.user-management-create .user-management-permissions label,
+html[data-theme="dark"] body #userManagementPage section.user-management-section.user-management-create .user-management-permissions label span:not(.permission-icon) {
+    color: #000000 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage section.user-management-section.user-management-create .user-management-permissions .permission-icon {
+    color: #315f99 !important;
+}
+/* END FINAL CREATE USER DARK MODE */
+
+/* USER MANAGEMENT - MAIN PAGE CONTAINER BLACK */
+html[data-theme="dark"] body #userManagementPage {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    border-radius: 18px !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+}
+
+/* USER MANAGEMENT - ACTION BUTTONS RESTORE LIGHT MODE COLORS */
+html[data-theme="dark"] body #userManagementPage #userManagementList .managed-user-actions button {
+    background: #f3f7fc !important;
+    border: 1px solid #dce5f0 !important;
+    color: #244d7d !important;
+}
+
+html[data-theme="dark"] body #userManagementPage #userManagementList .managed-user-actions .managed-user-disable-button {
+    background: #fff3f1 !important;
+    border-color: #f3d9d5 !important;
+    color: #b84b42 !important;
+}
+
+html[data-theme="dark"] body #userManagementPage #userManagementList .managed-user-actions .managed-user-enable-button {
+    background: #eaf7ef !important;
+    border-color: #d4ebdc !important;
+    color: #237a48 !important;
+}
+/* END USER MANAGEMENT MAIN CONTAINER AND ACTION BUTTON FIX */
+
+/* MANUAL SALARY ENTRY - DARK MODE */
+html[data-theme="dark"] body #salaryPage .admin-card:has(#salaryEntryForm) {
+    background: #111827 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm .salary-entry-details-grid {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm .salary-entry-field label,
+html[data-theme="dark"] body #salaryEntryForm .salary-component-group label,
+html[data-theme="dark"] body #salaryEntryForm .salary-entry-remarks label,
+html[data-theme="dark"] body #salaryEntryForm .salary-payment-status > label {
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm input:not([type="hidden"]),
+html[data-theme="dark"] body #salaryEntryForm textarea,
+html[data-theme="dark"] body #salaryEntryForm select {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #475569 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm input[readonly] {
+    background: #263449 !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm input::placeholder,
+html[data-theme="dark"] body #salaryEntryForm textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm .salary-earnings {
+    background: #102c22 !important;
+    border-color: #286448 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm .salary-deductions {
+    background: #321c22 !important;
+    border-color: #754047 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm .salary-earnings h3 {
+    color: #86efac !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm .salary-deductions h3 {
+    color: #fca5a5 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm .salary-component-group input {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm .salary-breakdown-total {
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm .salary-entry-remarks,
+html[data-theme="dark"] body #salaryEntryForm .salary-payment-status {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm .salary-payment-option {
+    background: #263449 !important;
+    color: #e2e8f0 !important;
+    border: 1px solid #64748b !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm .salary-payment-option.active,
+html[data-theme="dark"] body #salaryEntryForm .salary-payment-option[aria-pressed="true"] {
+    background: #166534 !important;
+    color: #ffffff !important;
+    border: 2px solid #86efac !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm > p {
+    background: #102c22 !important;
+    color: #e2e8f0 !important;
+    border-color: #286448 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm > p strong {
+    color: #86efac !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm > .salary-edit-actions button {
+    background: #244f82 !important;
+    color: #ffffff !important;
+    border: 1px solid #527aa8 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm > .salary-edit-actions button:hover {
+    background: #315f99 !important;
+}
+
+html[data-theme="dark"] body #salaryEntryForm > .salary-edit-actions #cancelSalaryEditButton {
+    background: #48272b !important;
+    border-color: #754047 !important;
+}
+
+
+/* MANUAL SALARY FORM - DARK MODE FINAL COLOR OVERRIDES */
+
+html[data-theme="dark"] body #salaryPage #salaryEntryForm > .salary-entry-details-grid,
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-entry-field {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-components-grid > .salary-component-group,
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-components-grid > .salary-component-group.salary-earnings {
+    background: #102c22 !important;
+    background-color: #102c22 !important;
+    border-color: #286448 !important;
+}
+
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-components-grid > .salary-component-group.salary-deductions {
+    background: #321c22 !important;
+    background-color: #321c22 !important;
+    border-color: #754047 !important;
+}
+
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-component-group label,
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-entry-field label {
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-component-group input,
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-entry-field input,
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-entry-field select,
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-entry-remarks textarea {
+    background: #0f172a !important;
+    background-color: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-breakdown-total {
+    background: #17372b !important;
+    color: #e2e8f0 !important;
+    border-color: #286448 !important;
+}
+
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-deductions .salary-breakdown-total {
+    background: #40242a !important;
+    border-color: #754047 !important;
+}
+
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-payment-status,
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-entry-remarks {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-payment-options {
+    background: #0f172a !important;
+    border: 1px solid #475569 !important;
+}
+
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-payment-option {
+    background: #263449 !important;
+    color: #e2e8f0 !important;
+    border-color: #64748b !important;
+}
+
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-payment-option.active,
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-payment-option[aria-pressed="true"] {
+    background: #166534 !important;
+    color: #ffffff !important;
+    border: 2px solid #86efac !important;
+}
+
+
+/* Earnings and Deductions headings - black in dark mode */
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-component-group h3 {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    padding: 14px 16px !important;
+    border-radius: 8px 8px 0 0 !important;
+}
+
+
+/* Payment method text - black in dark mode */
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-payment-option,
+html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-payment-option span {
+    color: #000000 !important;
+}
+
