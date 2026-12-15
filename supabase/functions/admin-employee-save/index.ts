@@ -54,7 +54,23 @@ export default {
       callerId === MAIN_ADMIN_UID && callerRole.role === "admin";
 
     if (!isMainAdmin && callerRole.role !== "editor") {
-      return Response.json({ error: "Only Main Admin or active Editor can save employees." }, { status: 403 });
+      return Response.json({ error: "Only Main Admin or Editor can save employees." }, { status: 403 });
+    }
+
+    if (!isMainAdmin) {
+      const { data: permission, error: permissionError } = await ctx.supabaseAdmin
+        .from("app_user_permissions")
+        .select("create_employee_access")
+        .eq("user_id", callerId)
+        .maybeSingle();
+
+      if (permissionError) {
+        return Response.json({ error: "Could not verify Create New Employee permission." }, { status: 500 });
+      }
+
+      if (permission?.create_employee_access !== true) {
+        return Response.json({ error: "Create New Employee access is disabled." }, { status: 403 });
+      }
     }
 
     let body: {

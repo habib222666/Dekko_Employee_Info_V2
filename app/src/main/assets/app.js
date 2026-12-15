@@ -8885,6 +8885,7 @@ function renderTree() {
     const editStatus = $("userManagementEditStatus");
 
     let users = [];
+    let userEmployeeDirectory = [];
 
     async function mainAdminVerified() {
         if (!accessToken) return false;
@@ -8954,45 +8955,216 @@ function renderTree() {
         return element;
     }
 
+    let activeUserFilter = "all";
+
+    function updateUserManagementStats() {
+        const total = users.length;
+        const active = users.filter(user => user.is_active === true).length;
+        const inactive = total - active;
+        const admins = users.filter(user =>
+            user.is_main_admin === true || user.role === "admin"
+        ).length;
+
+        $("userManagementTotalCount").textContent = total;
+        $("userManagementActiveCount").textContent = active;
+        $("userManagementInactiveCount").textContent = inactive;
+        $("userManagementAdminCount").textContent = admins;
+    }
+
+    function findUserEmployee(user) {
+        const email = String(user.email || "").trim().toLowerCase();
+        if (!email) return null;
+
+        return userEmployeeDirectory.find(employee =>
+            String(employee.email_official || "").trim().toLowerCase() === email
+        ) || null;
+    }
+
     function renderUsers() {
         list.replaceChildren();
+        updateUserManagementStats();
 
-        if (!users.length) {
-            addText(list, "p", "No managed users found.");
+        const search = ($("userManagementSearch")?.value || "").trim().toLowerCase();
+        const roleFilter = $("userManagementRoleFilter")?.value || "all";
+
+        const filteredUsers = users.filter(user => {
+            const matchesSearch = (user.email || "").toLowerCase().includes(search);
+            const matchesRole = roleFilter === "all" ||
+                (user.is_main_admin ? "admin" : user.role) === roleFilter;
+            const matchesStatus = activeUserFilter === "all" ||
+                (activeUserFilter === "active" && user.is_active === true) ||
+                (activeUserFilter === "inactive" && user.is_active !== true);
+
+            return matchesSearch && matchesRole && matchesStatus;
+        });
+
+        if (!filteredUsers.length) {
+            addText(list, "p", users.length
+                ? "No users match your search or filters."
+                : "No managed users found.");
             return;
         }
 
-        users.forEach(user => {
+        filteredUsers.forEach(user => {
+            const employee = findUserEmployee(user);
             const row = document.createElement("div");
             row.className = "managed-user-row";
 
-            addText(row, "strong", user.email || "No email");
-            addText(row, "p", `Role: ${user.role} | Status: ${user.is_active ? "Active" : "Inactive"}`);
+            // Employee photo, email and employee number
+            const accountCell = document.createElement("div");
+            accountCell.className = "managed-user-account";
+
+            const photo = document.createElement("div");
+            photo.className = "managed-user-photo";
+            if (employee) {
+                photo.innerHTML = getPhoto(employee);
+            } else {
+                const initials = String(user.email || "?")
+                    .split("@")[0]
+                    .split(/[._-]/)
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map(part => part.charAt(0).toUpperCase())
+                    .join("") || "?";
+                addText(photo, "span", initials);
+            }
+
+            const identity = document.createElement("div");
+            identity.className = "managed-user-identity";
+            addText(identity, "strong", user.email || "No email");
             addText(
-                row,
-                "p",
-                `Salary: ${user.permissions?.salary_access ? "Yes" : "No"} | Holiday: ${user.permissions?.holiday_access ? "Yes" : "No"} | Organogram: ${user.permissions?.organogram_access ? "Yes" : "No"} | Create New Employee: ${user.is_main_admin || user.permissions?.create_employee_access ? "Yes" : "No"}`
+                identity,
+                "small",
+                employee?.employee_no
+                    ? `EMP ID: ${employee.employee_no}`
+                    : "EMP ID: N/A",
+                "managed-user-employee-id"
             );
+
+            accountCell.append(photo, identity);
+            row.appendChild(accountCell);
+
+            // Role and account status
+            const roleCell = document.createElement("div");
+            roleCell.className = "managed-user-role-status";
+
+            const roleName = user.is_main_admin ? "Admin" :
+                String(user.role || "Viewer");
+            addText(roleCell, "span", roleName, "managed-user-badge role-badge");
+            addText(
+                roleCell,
+                "span",
+                user.is_active ? "Active" : "Inactive",
+                `managed-user-badge ${user.is_active ? "active-badge" : "inactive-badge"}`
+            );
+            row.appendChild(roleCell);
+
+            // Module permission badges
+            const permissionCell = document.createElement("div");
+            permissionCell.className = "managed-user-permissions";
+
+            const permissions = [
+                ["Salary", user.permissions?.salary_access === true],
+                ["Holiday", user.permissions?.holiday_access === true],
+                ["Organogram", user.permissions?.organogram_access === true],
+                ["Create Employee",
+                    user.is_main_admin || user.permissions?.create_employee_access === true]
+            ];
+
+            permissions.forEach(([label, enabled]) => {
+                addText(
+                    permissionCell,
+                    "span",
+                    label,
+                    `managed-user-permission ${enabled ? "permission-on" : "permission-off"}`
+                );
+            });
+
+            row.appendChild(permissionCell);
+
+            // Existing actions
+            const actionsCell = document.createElement("div");
+            actionsCell.className = "managed-user-actions";
 
             if (!user.is_main_admin) {
                 const editButton = document.createElement("button");
                 editButton.type = "button";
                 editButton.textContent = "Edit";
                 editButton.addEventListener("click", () => openEdit(user));
-                row.appendChild(editButton);
+                actionsCell.appendChild(editButton);
 
                 const statusButton = document.createElement("button");
                 statusButton.type = "button";
-                statusButton.textContent = user.is_active ? "Disable User" : "Enable User";
+                statusButton.textContent = user.is_active ? "Disable" : "Enable";
+                statusButton.className = user.is_active
+                    ? "managed-user-disable-button"
+                    : "managed-user-enable-button";
                 statusButton.addEventListener("click", () => changeUserStatus(user));
-                row.appendChild(statusButton);
+                actionsCell.appendChild(statusButton);
             } else {
-                addText(row, "small", "Main Admin account — protected.");
+                addText(actionsCell, "small", "Protected", "managed-user-protected-button");
             }
 
+            row.appendChild(actionsCell);
             list.appendChild(row);
         });
     }
+
+    $("userManagementSearch")?.addEventListener("input", renderUsers);
+    $("userManagementRoleFilter")?.addEventListener("change", renderUsers);
+
+    document.querySelectorAll("[data-user-filter]").forEach(button => {
+        button.addEventListener("click", () => {
+            activeUserFilter = button.dataset.userFilter || "all";
+
+            document.querySelectorAll("[data-user-filter]").forEach(item => {
+                item.classList.toggle("active", item === button);
+            });
+
+            renderUsers();
+        });
+    });
+
+
+    $("managedUserAutoPassword")?.addEventListener("click", () => {
+        const passwordInput = $("managedUserPassword");
+        if (!passwordInput || !window.crypto?.getRandomValues) {
+            createStatus.textContent = "Secure password generation is unavailable in this browser.";
+            return;
+        }
+
+        const groups = [
+            "ABCDEFGHJKLMNPQRSTUVWXYZ",
+            "abcdefghijkmnopqrstuvwxyz",
+            "23456789",
+            "!@#$%*+-_"
+        ];
+        const allChars = groups.join("");
+        const random = new Uint32Array(16);
+        window.crypto.getRandomValues(random);
+
+        const chars = groups.map((group, index) =>
+            group[random[index] % group.length]
+        );
+
+        for (let i = groups.length; i < 16; i++) {
+            chars.push(allChars[random[i] % allChars.length]);
+        }
+
+        for (let i = chars.length - 1; i > 0; i--) {
+            const j = random[i] % (i + 1);
+            [chars[i], chars[j]] = [chars[j], chars[i]];
+        }
+
+        passwordInput.value = chars.join("");
+        passwordInput.type = "text";
+        passwordInput.focus();
+        createStatus.textContent = "Secure temporary password generated. Copy it and share it safely.";
+    });
+
+    $("managedUserPassword")?.addEventListener("blur", event => {
+        event.target.type = "password";
+    });
 
     async function loadUsers() {
         listStatus.textContent = "Loading users...";
@@ -9001,6 +9173,38 @@ function renderTree() {
         try {
             const data = await callFunction("admin-manage-user", { action: "list" });
             users = Array.isArray(data.users) ? data.users : [];
+
+            userEmployeeDirectory = [];
+            const employeeViews = [
+                "employee_directory_public",
+                "employee_directory_factory_public"
+            ];
+
+            const employeeResults = await Promise.all(employeeViews.map(async view => {
+                try {
+                    const params = new URLSearchParams({
+                        select: "employee_no,employee_name,email_official,photo_path",
+                        limit: "1000"
+                    });
+                    const response = await fetch(
+                        `${SUPABASE_URL}/rest/v1/${view}?${params.toString()}`,
+                        {
+                            headers: {
+                                apikey: SUPABASE_KEY,
+                                Authorization: `Bearer ${SUPABASE_KEY}`
+                            }
+                        }
+                    );
+                    if (!response.ok) return [];
+                    const records = await response.json();
+                    return Array.isArray(records) ? records : [];
+                } catch (error) {
+                    console.warn("Employee directory lookup failed:", view, error);
+                    return [];
+                }
+            }));
+
+            userEmployeeDirectory = employeeResults.flat();
             renderUsers();
             listStatus.textContent = `${users.length} user account(s) found.`;
         } catch (error) {

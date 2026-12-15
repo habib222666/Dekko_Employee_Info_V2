@@ -976,64 +976,134 @@ View Employee Details &amp; Edit
 
 
 <div id="userManagementPage" class="create-employee-feature-page" style="display:none;">
+
     <div class="user-management-header">
         <button type="button" id="userManagementBackButton" class="create-employee-back-button">← Back</button>
-        <h1>User Management</h1>
+        <div class="user-management-title-area">
+            <h1>User Management <span class="user-management-portal-badge">Dekko Legacy Portal</span></h1>
+            <p>Manage user accounts, roles, and module access permissions</p>
+        </div>
     </div>
 
-    <section class="user-management-section">
-        <h2>Create New User</h2>
-        <form id="userManagementCreateForm">
-            <label for="managedUserEmail">Email Address</label>
-            <input type="email" id="managedUserEmail" required autocomplete="off">
+    <div class="user-management-stats">
+        <div class="user-management-stat-card">
+            <div><span>TOTAL ACCOUNTS</span><strong id="userManagementTotalCount">0</strong></div>
+            <span class="user-management-stat-icon">♧</span>
+        </div>
+        <div class="user-management-stat-card">
+            <div><span>ACTIVE USERS</span><strong id="userManagementActiveCount">0</strong></div>
+            <span class="user-management-stat-icon active">✓</span>
+        </div>
+        <div class="user-management-stat-card">
+            <div><span>INACTIVE USERS</span><strong id="userManagementInactiveCount">0</strong></div>
+            <span class="user-management-stat-icon inactive">×</span>
+        </div>
+        <div class="user-management-stat-card">
+            <div><span>ADMINISTRATORS</span><strong id="userManagementAdminCount">0</strong></div>
+            <span class="user-management-stat-icon admin">♢</span>
+        </div>
+    </div>
 
-            <label for="managedUserPassword">Initial Password</label>
-            <input type="password" id="managedUserPassword" required minlength="8" autocomplete="new-password">
+    <div class="user-management-layout">
 
-            <label for="managedUserRole">User Role</label>
-            <select id="managedUserRole" required>
-                <option value="editor">Editor</option>
-                <option value="viewer">Viewer</option>
-            </select>
+        <section class="user-management-section user-management-existing">
+            <div class="user-management-list-heading">
+                <div>
+                    <h2>Existing Users</h2>
+                    <p id="userManagementListStatus" role="status" aria-live="polite">Loading users...</p>
+                </div>
+                <div class="user-management-filters">
+                    <div class="user-management-status-filter">
+                        <button type="button" class="active" data-user-filter="all">All</button>
+                        <button type="button" data-user-filter="active">Active</button>
+                        <button type="button" data-user-filter="inactive">Inactive</button>
+                    </div>
+                </div>
+            </div>
 
-            <h3>Permissions</h3>
-            <label><input type="checkbox" id="newUserSalaryAccess"> Salary Access</label>
-            <label><input type="checkbox" id="newUserHolidayAccess"> Holiday Access</label>
-            <label><input type="checkbox" id="newUserOrganogramAccess" checked> Organogram Access</label>
-            <label><input type="checkbox" id="newUserCreateEmployeeAccess"> Create New Employee Access</label>
+            <div class="user-management-search-row">
+                <input type="search" id="userManagementSearch" placeholder="Search by email address..." aria-label="Search users">
+                <select id="userManagementRoleFilter" aria-label="Filter by role">
+                    <option value="all">All Roles</option>
+                    <option value="admin">Admin</option>
+                    <option value="editor">Editor</option>
+                    <option value="viewer">Viewer</option>
+                </select>
+            </div>
 
-            <button type="submit" id="createManagedUserButton">Create User</button>
-            <p id="userManagementCreateStatus" role="status" aria-live="polite"></p>
-        </form>
-    </section>
+            <div class="user-management-table-heading">
+                <span>USER ACCOUNT</span>
+                <span>ROLE &amp; STATUS</span>
+                <span>MODULE PERMISSIONS</span>
+                <span>ACTIONS</span>
+            </div>
 
-    <section class="user-management-section">
-        <h2>Existing Users</h2>
-        <p id="userManagementListStatus" role="status" aria-live="polite"></p>
-        <div id="userManagementList"></div>
-    </section>
+            <div id="userManagementList"></div>
+        </section>
 
-    <section class="user-management-section" id="managedUserEditSection" hidden>
+        <section class="user-management-section user-management-create">
+            <div class="user-management-create-heading">
+                <span class="user-management-create-icon">♙</span>
+                <div>
+                    <h2>Create New User</h2>
+                    <p>Provision credentials &amp; access rights</p>
+                </div>
+            </div>
+
+            <form id="userManagementCreateForm">
+                <label for="managedUserEmail">Email Address <span>*</span></label>
+                <input type="email" id="managedUserEmail" required autocomplete="off" placeholder="name.dal@dekkolegacy.com">
+
+                <div class="user-management-password-label">
+                    <label for="managedUserPassword">Initial Password <span>*</span></label>
+                    <button type="button" id="managedUserAutoPassword">✧ Auto-generate</button>
+                </div>
+                <input type="password" id="managedUserPassword" required minlength="8" autocomplete="new-password" placeholder="Enter temporary password">
+
+                <label for="managedUserRole">User Role</label>
+                <select id="managedUserRole" required>
+                    <option value="editor">Editor</option>
+                    <option value="viewer">Viewer</option>
+                </select>
+
+                <div class="user-management-permissions-heading">
+                    <h3>Permissions</h3>
+                    <span>Module Access</span>
+                </div>
+
+                <div class="user-management-permissions">
+                    <label><span class="permission-icon">▣</span><span>Salary Access</span><input type="checkbox" id="newUserSalaryAccess"></label>
+                    <label><span class="permission-icon">▦</span><span>Holiday Access</span><input type="checkbox" id="newUserHolidayAccess"></label>
+                    <label><span class="permission-icon">♧</span><span>Organogram Access</span><input type="checkbox" id="newUserOrganogramAccess" checked></label>
+                    <label><span class="permission-icon">♙</span><span>Create New Employee Access</span><input type="checkbox" id="newUserCreateEmployeeAccess"></label>
+                </div>
+
+                <button type="submit" id="createManagedUserButton" class="user-management-submit">⊕ Create User</button>
+                <p id="userManagementCreateStatus" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+    </div>
+
+    <section class="user-management-section user-management-edit-section" id="managedUserEditSection" hidden>
         <h2>Edit User</h2>
         <p id="managedUserEditEmail"></p>
         <input type="hidden" id="managedUserEditId">
-
         <label for="managedUserEditRole">User Role</label>
         <select id="managedUserEditRole">
             <option value="editor">Editor</option>
             <option value="viewer">Viewer</option>
         </select>
-
         <h3>Permissions</h3>
         <label><input type="checkbox" id="editUserSalaryAccess"> Salary Access</label>
         <label><input type="checkbox" id="editUserHolidayAccess"> Holiday Access</label>
         <label><input type="checkbox" id="editUserOrganogramAccess"> Organogram Access</label>
         <label><input type="checkbox" id="editUserCreateEmployeeAccess"> Create New Employee Access</label>
-
         <button type="button" id="saveManagedUserButton">Save Changes</button>
         <button type="button" id="cancelManagedUserEditButton">Cancel</button>
         <p id="userManagementEditStatus" role="status" aria-live="polite"></p>
     </section>
+
 </div>
 
 <div id="addHeadOfficeEmployeePage" class="create-employee-feature-page" style="display:none;">
