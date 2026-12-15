@@ -13640,3 +13640,12 @@ html body #salaryPage #salaryEntryForm .salary-component-group h3 {
         display: none !important;
     }
 }
+
+
+/* MOBILE: HIDE ROLE, STATUS AND ALL MODULE PERMISSION CONTENT */
+@media (max-width: 1100px) {
+    #userManagementList .managed-user-role-status,
+    #userManagementList .managed-user-permissions {
+        display: none !important;
+    }
+}
