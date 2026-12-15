@@ -12720,3 +12720,101 @@ html body #salaryPage #salaryEntryForm .salary-component-group h3 {
     margin-bottom: 8px !important;
 }
 
+
+
+
+/* User Management inner header */
+#userManagementPage .user-management-header {
+    background: #ffffff;
+    border: 1px solid #dbe3ed;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 18px 0;
+    box-shadow: 0 2px 8px rgba(23, 54, 93, 0.06);
+}
+
+#userManagementPage .user-management-header > .create-employee-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 20px;
+}
+
+#userManagementPage .user-management-header > h1 {
+    margin: 18px 0 4px;
+    padding: 0;
+    color: #17365D;
+    font-size: 23px;
+    font-weight: 800;
+    text-align: left;
+}
+
+@media (max-width: 600px) {
+    #userManagementPage .user-management-header {
+        padding: 14px;
+        margin: 12px 0;
+    }
+
+    #userManagementPage .user-management-header > h1 {
+        font-size: 20px;
+        margin-top: 18px;
+    }
+}
+
+/* User Management */
+#userManagementPage .user-management-section {
+    background: #ffffff;
+    border: 1px solid #dbe3ed;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 18px 0;
+    box-shadow: 0 2px 8px rgba(23, 54, 93, 0.06);
+}
+
+#userManagementPage .user-management-section h2 {
+    color: #17365D;
+    margin-top: 0;
+}
+
+#userManagementPage .user-management-section label {
+    display: block;
+    margin: 10px 0;
+}
+
+#userManagementPage .user-management-section input:not([type="checkbox"]),
+#userManagementPage .user-management-section select {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 5px 0 12px;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+#userManagementPage .user-management-section button {
+    background: #17365D;
+    color: #ffffff;
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 16px;
+    margin: 6px 5px 6px 0;
+    cursor: pointer;
+}
+
+#userManagementList .managed-user-row {
+    border: 1px solid #dbe3ed;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+#userManagementButton .dashboard-icon {
+    color: #17365D;
+}
+
+
+/* Keep Main Admin-only User Management card hidden despite dashboard flex rules */
+#departmentHeader #userManagementButton[hidden] {
+    display: none !important;
+}

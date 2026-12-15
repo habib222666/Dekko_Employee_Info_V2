@@ -130,6 +130,15 @@
 
         <button id="createNewEmployeeButton" type="button"><span class="dashboard-icon">➕<span class="dashboard-lock-icon" aria-label="Locked" title="Locked">🔒</span></span><span class="dashboard-label"><span class="dashboard-kicker">ADMIN ONLY</span><span class="dashboard-title">Create New Employee</span><span class="dashboard-subtitle">Add or Update Employee</span></span></button>
 
+        <button id="userManagementButton" type="button" hidden>
+            <span class="dashboard-icon">👥</span>
+            <span class="dashboard-label">
+                <span class="dashboard-kicker">MAIN ADMIN ONLY</span>
+                <span class="dashboard-title">User Management</span>
+                <span class="dashboard-subtitle">Create &amp; Manage Users</span>
+            </span>
+        </button>
+
         <button id="headOfficeLayoutButton" type="button">
             <span class="dashboard-icon">🏢</span>
             <span class="dashboard-label">
@@ -963,6 +972,68 @@ View Employee Details &amp; Edit
         <span>Edit Existing Employee</span>
     </button>
 </div>
+</div>
+
+
+<div id="userManagementPage" class="create-employee-feature-page" style="display:none;">
+    <div class="user-management-header">
+        <button type="button" id="userManagementBackButton" class="create-employee-back-button">← Back</button>
+        <h1>User Management</h1>
+    </div>
+
+    <section class="user-management-section">
+        <h2>Create New User</h2>
+        <form id="userManagementCreateForm">
+            <label for="managedUserEmail">Email Address</label>
+            <input type="email" id="managedUserEmail" required autocomplete="off">
+
+            <label for="managedUserPassword">Initial Password</label>
+            <input type="password" id="managedUserPassword" required minlength="8" autocomplete="new-password">
+
+            <label for="managedUserRole">User Role</label>
+            <select id="managedUserRole" required>
+                <option value="editor">Editor</option>
+                <option value="viewer">Viewer</option>
+            </select>
+
+            <h3>Permissions</h3>
+            <label><input type="checkbox" id="newUserSalaryAccess"> Salary Access</label>
+            <label><input type="checkbox" id="newUserHolidayAccess"> Holiday Access</label>
+            <label><input type="checkbox" id="newUserOrganogramAccess" checked> Organogram Access</label>
+            <label><input type="checkbox" id="newUserCreateEmployeeAccess"> Create New Employee Access</label>
+
+            <button type="submit" id="createManagedUserButton">Create User</button>
+            <p id="userManagementCreateStatus" role="status" aria-live="polite"></p>
+        </form>
+    </section>
+
+    <section class="user-management-section">
+        <h2>Existing Users</h2>
+        <p id="userManagementListStatus" role="status" aria-live="polite"></p>
+        <div id="userManagementList"></div>
+    </section>
+
+    <section class="user-management-section" id="managedUserEditSection" hidden>
+        <h2>Edit User</h2>
+        <p id="managedUserEditEmail"></p>
+        <input type="hidden" id="managedUserEditId">
+
+        <label for="managedUserEditRole">User Role</label>
+        <select id="managedUserEditRole">
+            <option value="editor">Editor</option>
+            <option value="viewer">Viewer</option>
+        </select>
+
+        <h3>Permissions</h3>
+        <label><input type="checkbox" id="editUserSalaryAccess"> Salary Access</label>
+        <label><input type="checkbox" id="editUserHolidayAccess"> Holiday Access</label>
+        <label><input type="checkbox" id="editUserOrganogramAccess"> Organogram Access</label>
+        <label><input type="checkbox" id="editUserCreateEmployeeAccess"> Create New Employee Access</label>
+
+        <button type="button" id="saveManagedUserButton">Save Changes</button>
+        <button type="button" id="cancelManagedUserEditButton">Cancel</button>
+        <p id="userManagementEditStatus" role="status" aria-live="polite"></p>
+    </section>
 </div>
 
 <div id="addHeadOfficeEmployeePage" class="create-employee-feature-page" style="display:none;">

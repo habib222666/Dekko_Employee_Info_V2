@@ -1062,6 +1062,7 @@ let privateDetailsRequestId = 0;
 
 async function loadPrivateEmployeeDetails(employeeNo) {
     const requestId = ++privateDetailsRequestId;
+
     const fields = {
         personal_no: "privatePersonalNo",
         date_of_birth: "privateDateOfBirth",
@@ -1077,46 +1078,33 @@ async function loadPrivateEmployeeDetails(employeeNo) {
     if (!accessToken || !employeeNo) return;
 
     try {
-        const authResponse = await fetch(SUPABASE_URL + "/auth/v1/user", {
-            headers: {
-                apikey: SUPABASE_KEY,
-                Authorization: "Bearer " + accessToken
-            }
-        });
-        if (!authResponse.ok) return;
-
-        const user = await authResponse.json();
-        if (
-            user.id !== "f0fcbd2e-003e-4fc2-bc2e-51b13c5f0814" ||
-            requestId !== privateDetailsRequestId
-        ) return;
-
-        const params = new URLSearchParams({
-            select: "employee_no,personal_no,date_of_birth,nid,tin_no",
-            employee_no: "eq." + employeeNo,
-            limit: "1"
-        });
-
-        const privateTable =
-            employeeDetails.dataset.source === "factory"
-                ? "all_employee_factory"
-                : "all_employee_headoffice";
+        const source = employeeDetails.dataset.source === "factory"
+            ? "factory"
+            : "headoffice";
 
         const response = await fetch(
-            SUPABASE_URL + "/rest/v1/" + privateTable + "?" + params.toString(),
+            `${SUPABASE_URL}/functions/v1/admin-employee-private`,
             {
+                method: "POST",
                 headers: {
                     apikey: SUPABASE_KEY,
-                    Authorization: "Bearer " + accessToken
-                }
+                    Authorization: `Bearer ${accessToken}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    source,
+                    employee_no: String(employeeNo)
+                })
             }
         );
+
         if (!response.ok || requestId !== privateDetailsRequestId) return;
 
-        const rows = await response.json();
-        const record = rows[0];
+        const result = await response.json();
+        const record = result.employee;
 
         if (
+            !result.success ||
             !record ||
             String(record.employee_no) !== String(employeeNo) ||
             String(employeeDetails.dataset.employeeNo) !== String(employeeNo)
@@ -1131,8 +1119,6 @@ async function loadPrivateEmployeeDetails(employeeNo) {
     }
 }
 
-
-
 let salarySummaryRequestId = 0;
 
 async function loadEmployeeSalarySummary(employeeNo) {
@@ -1141,7 +1127,6 @@ async function loadEmployeeSalarySummary(employeeNo) {
     if (!summary) return;
 
     summary.hidden = true;
-
     ["employeeSalaryTotal", "employeeSalaryBank", "employeeSalaryCash"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = "-";
@@ -1161,15 +1146,19 @@ async function loadEmployeeSalarySummary(employeeNo) {
         ) return;
 
         const params = new URLSearchParams({
-            select: "salary_month,bank_payable_salary,cash_payable_salary",
+            select: "salary_month,payable_salary,payment_method,others_allowance",
             employee_no: "eq." + employeeNo,
-            order: "salary_month.desc",
-            limit: "1"
+            order: "salary_month.desc"
         });
 
         const response = await fetch(
             SUPABASE_URL + "/rest/v1/salary_records?" + params.toString(),
-            { headers: apiHeaders() }
+            {
+                headers: {
+                    apikey: SUPABASE_KEY,
+                    Authorization: "Bearer " + accessToken
+                }
+            }
         );
 
         if (!response.ok) throw new Error("Unable to load salary summary.");
@@ -1178,45 +1167,69 @@ async function loadEmployeeSalarySummary(employeeNo) {
 
         if (
             requestId !== salarySummaryRequestId ||
-            String(employeeDetails.dataset.employeeNo) !== String(employeeNo) ||
-            !rows.length
+            String(employeeDetails.dataset.employeeNo) !== String(employeeNo)
         ) return;
 
-        const record = rows[0];
-        const bank = Number(record.bank_payable_salary || 0);
-        const cash = Number(record.cash_payable_salary || 0);
+        const latestSalaryMonth = rows.length ? rows[0].salary_month : null;
+        const latestMonthRows = latestSalaryMonth
+            ? rows.filter(record => record.salary_month === latestSalaryMonth)
+            : [];
 
-        if (!Number.isFinite(bank) || !Number.isFinite(cash)) return;
+        let total = 0;
+        let bank = 0;
+        let cash = 0;
+        let otherAllowance = 0;
+
+        latestMonthRows.forEach(record => {
+            const allowance = Number(record.others_allowance || 0);
+            if (Number.isFinite(allowance) && allowance > 0) {
+                otherAllowance += allowance;
+            }
+
+            const amount = Number(record.payable_salary || 0);
+            if (!Number.isFinite(amount) || amount < 0) return;
+
+            total += amount;
+            const method = String(record.payment_method || "").toUpperCase();
+            if (method === "BANK") bank += amount;
+            if (method === "CASH") cash += amount;
+        });
 
         const format = amount => "৳ " + amount.toLocaleString("en-BD", {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
         });
 
-        document.getElementById("employeeSalaryTotal").textContent = format(bank + cash);
+        document.getElementById("employeeSalaryTotal").textContent = format(total);
         document.getElementById("employeeSalaryBank").textContent = format(bank);
         document.getElementById("employeeSalaryCash").textContent = format(cash);
 
-        if (monthElement && record.salary_month) {
-            const parts = String(record.salary_month).split("-");
+        const otherAllowanceRow = document.getElementById("employeeSalaryOtherAllowanceRow");
+        const otherAllowanceElement = document.getElementById("employeeSalaryOtherAllowance");
+        if (otherAllowanceRow && otherAllowanceElement) {
+            otherAllowanceRow.hidden = otherAllowance <= 0;
+            otherAllowanceElement.textContent = format(otherAllowance);
+        }
+
+        if (monthElement && latestSalaryMonth) {
+            const parts = String(latestSalaryMonth).split("-");
             monthElement.textContent = parts.length === 2
                 ? "Salary Month: " + parts[1] + "-" + parts[0]
-                : "Salary Month: " + record.salary_month;
+                : "Salary Month: " + latestSalaryMonth;
         }
 
         summary.hidden = false;
     } catch (error) {
-        console.error("Unable to load employee salary summary.");
+        console.error("Unable to load employee salary summary:", error);
     }
 }
-
 
 async function setupDetailsEdit(employee, source, previousPage) {
     const employeeNo = String(employee.employee_no || "");
     const adminUid = "f0fcbd2e-003e-4fc2-bc2e-51b13c5f0814";
-    const table = source === "factory"
-        ? "all_employee_factory"
-        : "all_employee_headoffice";
+    const employeeView = source === "factory"
+        ? "employee_directory_factory_public"
+        : "employee_directory_public";
 
     if (!employeeNo || !accessToken) return;
 
@@ -1242,15 +1255,12 @@ async function setupDetailsEdit(employee, source, previousPage) {
         const isAdmin = await verifyEmployeeAdminAccess();
 
         const params = new URLSearchParams({
-            select: isAdmin
-                ? "employee_no,employee_name,designation,company,department,phone_official,personal_no,email_official,pabx_number,blood_group,joining_date,birthday_text,date_of_birth,nid,tin_no,bank_name,account_no"
-                : "employee_no,employee_name,designation,company,department,phone_official,email_official,pabx_number,blood_group,joining_date,birthday_text,date_of_birth",
+            select: "employee_no,employee_name,designation,company,department,phone_official,email_official,pabx_number,blood_group,joining_date,birthday_text",
             employee_no: "eq." + employeeNo,
             limit: "1"
         });
-
         const response = await fetch(
-            SUPABASE_URL + "/rest/v1/" + table + "?" + params.toString(),
+            SUPABASE_URL + "/rest/v1/" + employeeView + "?" + params.toString(),
             {
                 headers: {
                     apikey: SUPABASE_KEY,
@@ -1258,12 +1268,35 @@ async function setupDetailsEdit(employee, source, previousPage) {
                 }
             }
         );
-
         if (!response.ok) throw new Error("Employee information could not be loaded.");
-
         const rows = await response.json();
-        const record = rows[0];
+        let record = rows[0];
         if (!record || !isCurrentEmployee()) return;
+
+        if (isAdmin) {
+            const privateResponse = await fetch(
+                SUPABASE_URL + "/functions/v1/admin-employee-private",
+                {
+                    method: "POST",
+                    headers: {
+                        apikey: SUPABASE_KEY,
+                        Authorization: "Bearer " + accessToken,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        source,
+                        employee_no: employeeNo
+                    })
+                }
+            );
+            const privateResult = await privateResponse.json();
+            if (!privateResponse.ok || !privateResult.success || !privateResult.employee) {
+                throw new Error(privateResult.error || "Private employee details could not be loaded.");
+            }
+            record = { ...record, ...privateResult.employee };
+        }
+
+        if (!isCurrentEmployee()) return;
 
         const wrapper = document.createElement("section");
         wrapper.className = "details-edit-wrapper";
@@ -1275,6 +1308,7 @@ async function setupDetailsEdit(employee, source, previousPage) {
         editButton.type = "button";
         editButton.className = "details-edit-button";
         editButton.textContent = "✎ Edit Employee";
+        editButton.hidden = employeeAccessRole === "viewer";
 
         const standalonePage = Boolean(
             document.body.dataset.employeeStandaloneSource
@@ -1318,7 +1352,7 @@ async function setupDetailsEdit(employee, source, previousPage) {
         ];
 
         const privateFields = new Set([
-            "personal_no", "nid", "tin_no", "bank_name", "account_no"
+            "personal_no", "date_of_birth", "nid", "tin_no", "bank_name", "account_no"
         ]);
         const inputs = {};
 
@@ -1409,32 +1443,27 @@ async function setupDetailsEdit(employee, source, previousPage) {
                     throw new Error("Employee details changed. Please try again.");
                 }
 
-                const deleteUrl =
-                    SUPABASE_URL + "/rest/v1/" + table +
-                    "?employee_no=eq." + encodeURIComponent(employeeNo);
-
-                const deleteResponse = await fetch(deleteUrl, {
-                    method: "DELETE",
-                    headers: {
-                        apikey: SUPABASE_KEY,
-                        Authorization: "Bearer " + accessToken,
-                        Prefer: "return=representation"
+                const deleteResponse = await fetch(
+                    SUPABASE_URL + "/functions/v1/admin-employee-delete",
+                    {
+                        method: "POST",
+                        headers: {
+                            apikey: SUPABASE_KEY,
+                            Authorization: "Bearer " + accessToken,
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            source,
+                            employee_no: employeeNo
+                        })
                     }
-                });
+                );
 
-                const responseText = await deleteResponse.text();
+                const deleteResult = await deleteResponse.json();
 
-                if (!deleteResponse.ok) {
-                    throw new Error(responseText || "Supabase delete failed.");
-                }
-
-                const deletedRows = responseText
-                    ? JSON.parse(responseText)
-                    : [];
-
-                if (!Array.isArray(deletedRows) || deletedRows.length === 0) {
+                if (!deleteResponse.ok || !deleteResult.success) {
                     throw new Error(
-                        "No employee record was deleted. Check Supabase permissions."
+                        deleteResult.error || "Employee could not be deleted."
                     );
                 }
 
@@ -1467,6 +1496,9 @@ async function setupDetailsEdit(employee, source, previousPage) {
                 if (!(await verifyEmployeeManagementAccess())) {
                     throw new Error("Authorized Employee Management account required.");
                 }
+                if (employeeAccessRole === "viewer") {
+                    throw new Error("Viewer accounts cannot edit employee information.");
+                }
                 if (!isCurrentEmployee()) return;
 
                 const canEditPrivateFields = await verifyEmployeeAdminAccess();
@@ -1481,35 +1513,38 @@ async function setupDetailsEdit(employee, source, previousPage) {
                     throw new Error("Employee Name is required.");
                 }
 
-                const updateUrl =
-                    SUPABASE_URL + "/rest/v1/" + table +
-                    "?employee_no=eq." + encodeURIComponent(employeeNo);
+                const updateResponse = await fetch(
+                    SUPABASE_URL + "/functions/v1/admin-employee-save",
+                    {
+                        method: "POST",
+                        headers: {
+                            apikey: SUPABASE_KEY,
+                            Authorization: "Bearer " + accessToken,
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            action: "update",
+                            source,
+                            employee_no: employeeNo,
+                            employee: payload
+                        })
+                    }
+                );
 
-                const updateResponse = await fetch(updateUrl, {
-                    method: "PATCH",
-                    headers: {
-                        apikey: SUPABASE_KEY,
-                        Authorization: "Bearer " + accessToken,
-                        "Content-Type": "application/json",
-                        Prefer: "return=representation"
-                    },
-                    body: JSON.stringify(payload)
-                });
+                const updateResult = await updateResponse.json();
 
-                const responseText = await updateResponse.text();
-                if (!updateResponse.ok) {
-                    throw new Error(responseText || "Supabase update failed.");
+                if (!updateResponse.ok || !updateResult.success || !updateResult.employee) {
+                    throw new Error(
+                        updateResult.error || "Employee update failed."
+                    );
                 }
 
-                const updatedRows = responseText ? JSON.parse(responseText) : [];
-                if (!Array.isArray(updatedRows) || updatedRows.length === 0) {
-                    throw new Error("No employee record was updated. Check Supabase permissions.");
-                }
+                const updatedEmployee = updateResult.employee;
 
                 if (previousPage === "adminEdit") editExistingEmployeeCache[source] = null;
                 currentEmployeeSource = source;
                 showDetails(
-                    { ...employee, ...updatedRows[0] },
+                    { ...employee, ...updatedEmployee },
                     previousPage
                 );
             } catch (error) {
@@ -1690,6 +1725,7 @@ function showDetails(employee, previousPage = "list") {
             <div class="detail-row"><span>Total Salary</span><strong id="employeeSalaryTotal">-</strong></div>
             <div class="detail-row"><span>Bank</span><strong id="employeeSalaryBank">-</strong></div>
             <div class="detail-row"><span>Cash</span><strong id="employeeSalaryCash">-</strong></div>
+            <div class="detail-row" id="employeeSalaryOtherAllowanceRow" hidden><span>Other Allowance</span><strong id="employeeSalaryOtherAllowance">-</strong></div>
             <p id="employeeSalaryMonth"></p>
         </div>
     `;
@@ -2239,23 +2275,73 @@ forgotPasswordButton.addEventListener(
 
 
 const EMPLOYEE_ADMIN_UID = "f0fcbd2e-003e-4fc2-bc2e-51b13c5f0814";
-const EMPLOYEE_EDITOR_UID = "0e6a7207-5ccd-4e3b-9531-59639d765b0a";
 let employeeAccessRole = null;
+let employeeAccessPermissions = {
+    salary_access: false,
+    holiday_access: false,
+    organogram_access: false,
+    create_employee_access: false
+};
 
 async function getEmployeeAccessRole() {
     if (!accessToken) return null;
+
     try {
-        const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+        const authResponse = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
             headers: {
                 apikey: SUPABASE_KEY,
                 Authorization: "Bearer " + accessToken
             }
         });
-        if (!response.ok) return null;
-        const user = await response.json();
-        if (user.id === EMPLOYEE_ADMIN_UID) return "admin";
-        if (user.id === EMPLOYEE_EDITOR_UID) return "editor";
-        return null;
+        if (!authResponse.ok) return null;
+
+        const user = await authResponse.json();
+
+        const roleResponse = await fetch(
+            `${SUPABASE_URL}/rest/v1/app_user_roles?select=role,is_active&user_id=eq.${encodeURIComponent(user.id)}`,
+            {
+                headers: {
+                    apikey: SUPABASE_KEY,
+                    Authorization: "Bearer " + accessToken
+                }
+            }
+        );
+        if (!roleResponse.ok) return null;
+
+        const roles = await roleResponse.json();
+        const roleRecord = roles[0];
+
+        if (!roleRecord || roleRecord.is_active !== true) return null;
+        if (!["admin", "editor", "viewer"].includes(roleRecord.role)) return null;
+
+        const permissionResponse = await fetch(
+            `${SUPABASE_URL}/rest/v1/app_user_permissions?select=salary_access,holiday_access,organogram_access,create_employee_access&user_id=eq.${encodeURIComponent(user.id)}`,
+            {
+                headers: {
+                    apikey: SUPABASE_KEY,
+                    Authorization: "Bearer " + accessToken
+                }
+            }
+        );
+        if (!permissionResponse.ok) return null;
+
+        const permissionRows = await permissionResponse.json();
+        const permissions = permissionRows[0];
+
+        if (!permissions) return null;
+
+        if (roleRecord.role === "admin" && user.id !== EMPLOYEE_ADMIN_UID) {
+            return null;
+        }
+
+        employeeAccessPermissions = {
+            salary_access: permissions.salary_access === true,
+            holiday_access: permissions.holiday_access === true,
+            organogram_access: permissions.organogram_access === true,
+            create_employee_access: permissions.create_employee_access === true
+        };
+
+        return roleRecord.role;
     } catch (error) {
         console.error("Employee access verification failed:", error);
         return null;
@@ -2267,7 +2353,13 @@ async function verifyEmployeeAdminAccess() {
 }
 
 async function verifyEmployeeManagementAccess() {
-    return Boolean(await getEmployeeAccessRole());
+    const role = await getEmployeeAccessRole();
+    return ["admin", "editor", "viewer"].includes(role);
+}
+
+function verifyEmployeePermission(permission) {
+    if (employeeAccessRole === "admin") return true;
+    return employeeAccessPermissions[permission] === true;
 }
 
 function setEmployeeAdminPanelVisible(allowed) {
@@ -2276,21 +2368,34 @@ function setEmployeeAdminPanelVisible(allowed) {
 
     const isAdmin = Boolean(allowed && employeeAccessRole === "admin");
     const isEditor = Boolean(allowed && employeeAccessRole === "editor");
+    const userManagementButton = document.getElementById("userManagementButton");
+    if (userManagementButton) userManagementButton.hidden = !isAdmin;
+    if (!isAdmin) {
+        const userManagementPage = document.getElementById("userManagementPage");
+        if (userManagementPage) userManagementPage.style.display = "none";
+    }
+
+
+    const createEmployeeButton = document.getElementById("createNewEmployeeButton");
+    if (createEmployeeButton) {
+        createEmployeeButton.hidden = !isAdmin &&
+            !(isEditor && employeeAccessPermissions.create_employee_access);
+    }
 
     const editMenuButton = document.getElementById("editExistingEmployeeMenuButton");
-    if (editMenuButton) editMenuButton.hidden = !allowed || (!isAdmin && !isEditor);
+    if (editMenuButton) editMenuButton.hidden = !isAdmin && !isEditor;
 
-    if (!allowed || (!isAdmin && !isEditor)) {
+    if (!isAdmin && !isEditor) {
         [
             "addHeadOfficeEmployeePage",
             "addFactoryEmployeePage",
             "employeePhotoUploadPage",
-            "editExistingEmployeePage",
+            "editExistingEmployeePage"
         ].forEach(id => {
             const page = document.getElementById(id);
             if (page) page.style.display = "none";
         });
-}
+    }
 }
 
 /* =========================
@@ -2416,18 +2521,16 @@ async function restoreSavedAdminSession() {
             return;
         }
 
-        const sessionUser = await response.json();
+        accessToken = session.access_token;
+        employeeAccessRole = await getEmployeeAccessRole();
 
-        if (![EMPLOYEE_ADMIN_UID, EMPLOYEE_EDITOR_UID].includes(sessionUser.id)) {
+        if (!employeeAccessRole) {
             employeeAccessRole = null;
-            localStorage.removeItem("dekko_admin_session");
             accessToken = null;
+            localStorage.removeItem("dekko_admin_session");
             setEmployeeAdminPanelVisible(false);
             return;
         }
-
-        accessToken = session.access_token;
-        employeeAccessRole = sessionUser.id === EMPLOYEE_ADMIN_UID ? "admin" : "editor";
         setEmployeeAdminPanelVisible(true);
 
         loginPage.style.display =
@@ -2470,7 +2573,8 @@ async function restoreSavedAdminSession() {
         "employeePhotoUploadPage",
         "editExistingEmployeePage",
         "employeePabxListPage",
-        "emailSignaturePage"
+        "emailSignaturePage",
+        "userManagementPage"
     ];
 
     function hideFeaturePages() {
@@ -2490,7 +2594,8 @@ async function restoreSavedAdminSession() {
             "editExistingEmployeePage"
         ];
 
-        if (employeeAccessRole === "editor" && !editorAllowedPages.includes(id)) return;
+        if (employeeAccessRole === "editor" &&
+            (!employeeAccessPermissions.create_employee_access || !editorAllowedPages.includes(id))) return;
         if (employeeAccessRole !== "admin" && employeeAccessRole !== "editor") return;
 
         hideFeaturePages();
@@ -2594,6 +2699,8 @@ async function restoreSavedAdminSession() {
     if (oldWrapper) oldWrapper.style.display = "none";
 
     document.getElementById("createNewEmployeeButton")?.addEventListener("click", () => {
+        if (employeeAccessRole !== "admin" &&
+            !(employeeAccessRole === "editor" && employeeAccessPermissions.create_employee_access)) return;
         if (!accessToken || !employeeAccessRole) {
             updateDashboardAdminState();
             return;
@@ -4310,8 +4417,9 @@ function setupEmployeeForm(config) {
             account_no: read("AccountNo")
         };
 
-        if (isEditing && !isAdmin) {
+        if (!isAdmin) {
             delete payload.personal_no;
+            delete payload.date_of_birth;
             delete payload.nid;
             delete payload.tin_no;
             delete payload.bank_name;
@@ -4323,24 +4431,25 @@ function setupEmployeeForm(config) {
         status.textContent = isEditing ? "Updating employee..." : "Saving employee...";
 
         try {
-            const table = config.source === "factory"
-                ? "all_employee_factory"
-                : "all_employee_headoffice";
-            const url = isEditing
-                ? `${SUPABASE_URL}/rest/v1/${table}?employee_no=eq.${encodeURIComponent(editingEmployeeNo)}`
-                : `${SUPABASE_URL}/rest/v1/${table}`;
-
-            const response = await fetch(url, {
-                method: isEditing ? "PATCH" : "POST",
-                headers: {
-                    apikey: SUPABASE_KEY,
-                    Authorization: `Bearer ${accessToken}`,
-                    "Content-Type": "application/json",
-                    Prefer: "return=representation"
-                },
-                body: JSON.stringify(payload)
-            });
-
+            const response = await fetch(
+                `${SUPABASE_URL}/functions/v1/admin-employee-save`,
+                {
+                    method: "POST",
+                    headers: {
+                        apikey: SUPABASE_KEY,
+                        Authorization: `Bearer ${accessToken}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        action: isEditing ? "update" : "create",
+                        source: config.source,
+                        employee_no: isEditing ? editingEmployeeNo : employeeNo,
+                        employee: Object.fromEntries(
+                            Object.entries(payload).filter(([key]) => key !== "employee_no")
+                        )
+                    })
+                }
+            );
             const responseText = await response.text();
             let data = null;
             try {
@@ -4356,7 +4465,7 @@ function setupEmployeeForm(config) {
                 );
             }
 
-            const saved = Array.isArray(data) ? data[0] : data;
+            const saved = data?.employee;
             lastSavedEmployee = saved && saved.employee_no
                 ? saved
                 : { ...payload };
@@ -5613,7 +5722,7 @@ setupEmployeeForm({
         async function loadEmployees() {
             const response = await fetch(
                 SUPABASE_URL +
-                "/rest/v1/all_employee_headoffice?select=employee_no,employee_name,department,designation,joining_date,birthday,date_of_birth,nid,tin_no,bank_name,account_no&order=employee_name.asc",
+                "/rest/v1/employee_directory_public?select=employee_no,employee_name,department,designation,joining_date,birthday&order=employee_name.asc",
                 { headers: apiHeaders() }
             );
 
@@ -5896,7 +6005,6 @@ if (slipEmployee) {
         const salaryAmountIds = [
             "payableSalary", "basicSalary", "houseRentAllowance",
             "medicalAllowance", "conveyanceAllowance", "othersAllowance",
-            "bankPayableSalary", "cashPayableSalary",
             ...deductionIds
         ];
 
@@ -6116,7 +6224,7 @@ if (slipEmployee) {
         async function saveRecords(records) {
             const response = await fetch(
                 SUPABASE_URL +
-                "/rest/v1/salary_records?on_conflict=employee_no,salary_month",
+                "/rest/v1/salary_records?on_conflict=employee_no,salary_month,payment_method",
                 {
                     method: "POST",
                     headers: {
@@ -6137,6 +6245,7 @@ if (slipEmployee) {
         let isEditingSalary = false;
         let editingEmployeeNo = "";
         let editingMonth = "";
+        let editingPaymentMethod = "";
         let originalSalaryFormValues = null;
 
         const editSalaryButton = $("editSalaryButton");
@@ -6180,6 +6289,9 @@ if (slipEmployee) {
             if (editSalaryButton) {
                 editSalaryButton.disabled = enabled;
             }
+            salaryPaymentOptions.forEach(button => {
+                button.disabled = enabled;
+            });
         }
 
         if (editSalaryButton) {
@@ -6191,6 +6303,10 @@ if (slipEmployee) {
 
                     const employeeNo = employeeSelect.value;
                     const month = monthInput.value;
+                    const paymentMethod = salaryPaymentStatus.value;
+                    if (!["BANK", "CASH", "MOBILE WALLET"].includes(paymentMethod)) {
+                        throw new Error("Select BANK, CASH, or MOBILE WALLET before editing.");
+                    }
 
                     if (!employeeNumbers.has(employeeNo)) {
                         throw new Error("Select an employee first.");
@@ -6200,9 +6316,10 @@ if (slipEmployee) {
                     }
 
                     const query = new URLSearchParams({
-                        select: "employee_no,salary_month,payable_salary,others_allowance,bank_payable_salary,cash_payable_salary,absent_amount,income_tax,lunch_bill,excess_mobile_bill,loan_repayment,other_deductions,working_days,present_days,leave_days,absent_days,payment_method,remarks",
+                        select: "employee_no,salary_month,payable_salary,others_allowance,absent_amount,income_tax,lunch_bill,excess_mobile_bill,loan_repayment,other_deductions,working_days,present_days,leave_days,absent_days,payment_method,remarks",
                         employee_no: "eq." + employeeNo,
                         salary_month: "eq." + month,
+                        payment_method: "eq." + paymentMethod,
                         limit: "1"
                     });
 
@@ -6220,7 +6337,7 @@ if (slipEmployee) {
                     const rows = await response.json();
                     if (!rows.length) {
                         throw new Error(
-                            "No saved salary found for this employee and month."
+                            "No " + paymentMethod + " salary found for this employee and month."
                         );
                     }
 
@@ -6239,8 +6356,6 @@ if (slipEmployee) {
                     updatePresentDays();
                     setValue("payableSalary", record.payable_salary ?? 0);
                     setValue("othersAllowance", record.others_allowance ?? 0);
-                    setValue("bankPayableSalary", record.bank_payable_salary ?? 0);
-                    setValue("cashPayableSalary", record.cash_payable_salary ?? 0);
                     setValue("absentAmount", record.absent_amount ?? 0);
                     setValue("incomeTax", record.income_tax ?? 0);
                     setValue("lunchBill", record.lunch_bill ?? 0);
@@ -6253,6 +6368,7 @@ if (slipEmployee) {
 
                     editingEmployeeNo = record.employee_no;
                     editingMonth = record.salary_month;
+                    editingPaymentMethod = record.payment_method || "BANK";
                     updateNet();
 
                     const salaryForm = $("salaryEntryForm");
@@ -6284,6 +6400,7 @@ if (slipEmployee) {
                 setSalaryEditMode(false);
                 editingEmployeeNo = "";
                 editingMonth = "";
+                editingPaymentMethod = "";
                 saveStatus.textContent =
                     "Edit cancelled. Original saved salary restored.";
             });
@@ -6300,11 +6417,18 @@ if (slipEmployee) {
 
                     const employeeNo = employeeSelect.value;
                     const month = monthInput.value;
+                    const paymentMethod = salaryPaymentStatus.value;
+
+                    if (!["BANK", "CASH", "MOBILE WALLET"].includes(paymentMethod)) {
+                        throw new Error("Select BANK, CASH, or MOBILE WALLET.");
+                    }
 
                     if (isEditingSalary &&
-                        (employeeNo !== editingEmployeeNo || month !== editingMonth)) {
+                        (employeeNo !== editingEmployeeNo ||
+                         month !== editingMonth ||
+                         paymentMethod !== editingPaymentMethod)) {
                         throw new Error(
-                            "Employee or month changed during editing. Cancel edit and load the correct salary again."
+                            "Employee, month, or payment method changed during editing. Cancel edit and load the correct salary again."
                         );
                     }
                     await updateWorkingDaysForMonth(month);
@@ -6370,8 +6494,6 @@ if (slipEmployee) {
                         leave_days: leaveDays,
                         absent_days: absentDays,
                         payable_salary: payableSalary,
-                        bank_payable_salary: getAmount("bankPayableSalary"),
-                        cash_payable_salary: getAmount("cashPayableSalary"),
                         basic_salary: basic,
                         house_rent_allowance: houseRent,
                         medical_allowance: medical,
@@ -6389,7 +6511,7 @@ if (slipEmployee) {
                         allowances: allowances,
                         deductions: deductions,
                         net_pay: netPay,
-                        payment_method: $("salaryPublishStatus").value,
+                        payment_method: paymentMethod,
                         remarks: $("salaryRemarks").value.trim(),
                         status: "Published"
                     }]);
@@ -6401,6 +6523,7 @@ if (slipEmployee) {
                     originalSalaryFormValues = null;
                     editingEmployeeNo = "";
                     editingMonth = "";
+                    editingPaymentMethod = "";
                 } catch (error) {
                     saveStatus.textContent = error.message;
                 }
@@ -6447,6 +6570,7 @@ if (slipEmployee) {
                     if (!["BANK", "CASH", "MOBILE WALLET"].includes(paymentMethod)) {
                         throw new Error("Select BANK, CASH, or MOBILE WALLET.");
                     }
+
                     if (!employeeNumbers.has(employeeNo)) throw new Error("Select an employee.");
                     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
                         throw new Error("Select a valid month.");
@@ -6472,12 +6596,23 @@ if (slipEmployee) {
                     slipResult.replaceChildren();
 
                     if (!rows.length) {
-                        slipResult.textContent = "No salary record found for this employee/month.";
+                        slipResult.textContent = "No " + paymentMethod + " salary record found for this employee/month.";
                         return;
                     }
 
                     const record = rows[0];
-                    const employee = employeeInfo.get(employeeNo) || {};
+                    const employee = { ...(employeeInfo.get(employeeNo) || {}) };
+                    const privateResponse = await fetch(`${SUPABASE_URL}/functions/v1/admin-employee-private`, {
+                        method: "POST",
+                        headers: apiHeaders(),
+                        body: JSON.stringify({ source: "headoffice", employee_no: String(employeeNo) })
+                    });
+                    const privateResult = await privateResponse.json();
+                    if (!privateResponse.ok || !privateResult.success || !privateResult.employee) {
+                        throw new Error(privateResult.error || "Could not load employee bank details.");
+                    }
+                    employee.bank_name = privateResult.employee.bank_name || "";
+                    employee.account_no = privateResult.employee.account_no || "";
 
                     const safe = value => String(value ?? "—").replace(
                         /[&<>"']/g,
@@ -8731,4 +8866,266 @@ function renderTree() {
     });
 
     updateFormForType();
+})();
+
+
+
+/* MAIN ADMIN USER MANAGEMENT */
+(function setupMainAdminUserManagement() {
+    const $ = id => document.getElementById(id);
+    const page = $("userManagementPage");
+    const dashboardButton = $("userManagementButton");
+    if (!page || !dashboardButton) return;
+
+    const list = $("userManagementList");
+    const listStatus = $("userManagementListStatus");
+    const createForm = $("userManagementCreateForm");
+    const createStatus = $("userManagementCreateStatus");
+    const editSection = $("managedUserEditSection");
+    const editStatus = $("userManagementEditStatus");
+
+    let users = [];
+
+    async function mainAdminVerified() {
+        if (!accessToken) return false;
+        try {
+            const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+                headers: {
+                    apikey: SUPABASE_KEY,
+                    Authorization: `Bearer ${accessToken}`
+                }
+            });
+            if (!response.ok) return false;
+            const user = await response.json();
+            return user.id === EMPLOYEE_ADMIN_UID;
+        } catch (error) {
+            console.error("Main Admin verification failed:", error);
+            return false;
+        }
+    }
+
+    async function callFunction(name, payload) {
+        if (!(await mainAdminVerified())) {
+            throw new Error("Main Admin access required. Please log in again.");
+        }
+
+        const response = await fetch(`${SUPABASE_URL}/functions/v1/${name}`, {
+            method: "POST",
+            headers: {
+                apikey: SUPABASE_KEY,
+                Authorization: `Bearer ${accessToken}`,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        let data = {};
+        try {
+            data = await response.json();
+        } catch (_) {}
+
+        if (!response.ok || data.success === false) {
+            const diagnostic = data.diagnostic
+                ? JSON.stringify(data.diagnostic)
+                : "";
+            throw new Error(
+                [data.error || data.msg || `Request failed (${response.status}).`, diagnostic]
+                    .filter(Boolean)
+                    .join(" | ")
+            );
+        }
+        return data;
+    }
+
+    function permissionValues(prefix) {
+        return {
+            salary_access: $(prefix + "SalaryAccess").checked,
+            holiday_access: $(prefix + "HolidayAccess").checked,
+            organogram_access: $(prefix + "OrganogramAccess").checked,
+            create_employee_access: $(prefix + "CreateEmployeeAccess").checked
+        };
+    }
+
+    function addText(parent, tag, value, className) {
+        const element = document.createElement(tag);
+        element.textContent = value;
+        if (className) element.className = className;
+        parent.appendChild(element);
+        return element;
+    }
+
+    function renderUsers() {
+        list.replaceChildren();
+
+        if (!users.length) {
+            addText(list, "p", "No managed users found.");
+            return;
+        }
+
+        users.forEach(user => {
+            const row = document.createElement("div");
+            row.className = "managed-user-row";
+
+            addText(row, "strong", user.email || "No email");
+            addText(row, "p", `Role: ${user.role} | Status: ${user.is_active ? "Active" : "Inactive"}`);
+            addText(
+                row,
+                "p",
+                `Salary: ${user.permissions?.salary_access ? "Yes" : "No"} | Holiday: ${user.permissions?.holiday_access ? "Yes" : "No"} | Organogram: ${user.permissions?.organogram_access ? "Yes" : "No"} | Create New Employee: ${user.is_main_admin || user.permissions?.create_employee_access ? "Yes" : "No"}`
+            );
+
+            if (!user.is_main_admin) {
+                const editButton = document.createElement("button");
+                editButton.type = "button";
+                editButton.textContent = "Edit";
+                editButton.addEventListener("click", () => openEdit(user));
+                row.appendChild(editButton);
+
+                const statusButton = document.createElement("button");
+                statusButton.type = "button";
+                statusButton.textContent = user.is_active ? "Disable User" : "Enable User";
+                statusButton.addEventListener("click", () => changeUserStatus(user));
+                row.appendChild(statusButton);
+            } else {
+                addText(row, "small", "Main Admin account — protected.");
+            }
+
+            list.appendChild(row);
+        });
+    }
+
+    async function loadUsers() {
+        listStatus.textContent = "Loading users...";
+        list.replaceChildren();
+
+        try {
+            const data = await callFunction("admin-manage-user", { action: "list" });
+            users = Array.isArray(data.users) ? data.users : [];
+            renderUsers();
+            listStatus.textContent = `${users.length} user account(s) found.`;
+        } catch (error) {
+            listStatus.textContent = error.message;
+        }
+    }
+
+    function openEdit(user) {
+        if (user.is_main_admin) return;
+
+        $("managedUserEditId").value = user.id;
+        $("managedUserEditEmail").textContent = user.email;
+        $("managedUserEditRole").value = user.role;
+        $("editUserSalaryAccess").checked = user.permissions?.salary_access === true;
+        $("editUserHolidayAccess").checked = user.permissions?.holiday_access === true;
+        $("editUserOrganogramAccess").checked = user.permissions?.organogram_access === true;
+        $("editUserCreateEmployeeAccess").checked = user.permissions?.create_employee_access === true;
+        editStatus.textContent = "";
+        editSection.hidden = false;
+        editSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function changeUserStatus(user) {
+        const action = user.is_active ? "disable" : "enable";
+        if (!window.confirm(`${action} this user account?`)) return;
+
+        listStatus.textContent = "Updating user status...";
+        try {
+            await callFunction("admin-manage-user", {
+                action: "update",
+                user_id: user.id,
+                is_active: !user.is_active
+            });
+            listStatus.textContent = "User status updated successfully.";
+            await loadUsers();
+        } catch (error) {
+            listStatus.textContent = error.message;
+        }
+    }
+
+    dashboardButton.addEventListener("click", async () => {
+        if (!(await mainAdminVerified())) {
+            alert("Main Admin access required.");
+            return;
+        }
+
+        if (typeof hideFeaturePages === "function") {
+            // Other feature pages are closed by their normal navigation.
+        }
+
+        document.querySelectorAll(".create-employee-feature-page").forEach(item => {
+            item.style.display = "none";
+        });
+        $("createEmployeeMenuPage").style.display = "none";
+        $("emailSignaturePage")?.style.setProperty("display", "none");
+        $("employeePabxListPage")?.style.setProperty("display", "none");
+        adminPage.style.display = "none";
+        listPage.style.display = "none";
+        page.style.display = "block";
+        editSection.hidden = true;
+        window.scrollTo(0, 0);
+        await loadUsers();
+    });
+
+    $("userManagementBackButton").addEventListener("click", () => {
+        page.style.display = "none";
+        listPage.style.display = "block";
+        window.scrollTo(0, 0);
+    });
+
+    createForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        createStatus.textContent = "Creating user...";
+
+        const button = $("createManagedUserButton");
+        button.disabled = true;
+
+        try {
+            await callFunction("admin-create-user", {
+                email: $("managedUserEmail").value.trim(),
+                password: $("managedUserPassword").value,
+                role: $("managedUserRole").value,
+                permissions: permissionValues("newUser")
+            });
+
+            createForm.reset();
+            $("newUserOrganogramAccess").checked = true;
+            $("newUserCreateEmployeeAccess").checked = false;
+            createStatus.textContent = "User created successfully.";
+            await loadUsers();
+        } catch (error) {
+            createStatus.textContent = error.message;
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    $("saveManagedUserButton").addEventListener("click", async () => {
+        const userId = $("managedUserEditId").value;
+        if (!userId) return;
+
+        editStatus.textContent = "Saving changes...";
+        const button = $("saveManagedUserButton");
+        button.disabled = true;
+
+        try {
+            await callFunction("admin-manage-user", {
+                action: "update",
+                user_id: userId,
+                role: $("managedUserEditRole").value,
+                permissions: permissionValues("editUser")
+            });
+
+            editStatus.textContent = "User updated successfully.";
+            editSection.hidden = true;
+            await loadUsers();
+        } catch (error) {
+            editStatus.textContent = error.message;
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    $("cancelManagedUserEditButton").addEventListener("click", () => {
+        editSection.hidden = true;
+        editStatus.textContent = "";
+    });
 })();

@@ -1,0 +1,808 @@
+/* ==========================================================
+   DEKKO PREMIUM CORPORATE PAYSLIP
+   Navy Blue | Gold | White
+   Separate replacement stylesheet — legacy CSS untouched
+   ========================================================== */
+
+:root {
+    --new-slip-navy: #142b4a;
+    --new-slip-navy-deep: #0b1d34;
+    --new-slip-gold: #c49a45;
+    --new-slip-gold-light: #f5edda;
+    --new-slip-ink: #253247;
+    --new-slip-muted: #66758a;
+    --new-slip-line: #dce3ec;
+    --new-slip-soft: #f4f7fb;
+    --new-slip-white: #ffffff;
+}
+
+#paySlipPage {
+    color: var(--new-slip-ink);
+}
+
+#paySlipPageContent {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+}
+
+#paySlipPage .professional-payslip {
+    box-sizing: border-box !important;
+    width: min(100%, 210mm) !important;
+    max-width: 210mm !important;
+    margin: 12px auto 24px !important;
+    padding: 9mm !important;
+    overflow: visible !important;
+    background: var(--new-slip-white) !important;
+    color: var(--new-slip-ink) !important;
+    border: 1px solid var(--new-slip-line) !important;
+    border-top: 5px solid var(--new-slip-navy) !important;
+    border-radius: 5px !important;
+    box-shadow: 0 8px 28px rgba(15, 35, 60, .10) !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 9pt !important;
+    line-height: 1.3 !important;
+    font-weight: 400 !important;
+}
+
+#paySlipPage .professional-payslip *,
+#paySlipPage .professional-payslip *::before,
+#paySlipPage .professional-payslip *::after {
+    box-sizing: border-box !important;
+}
+
+#paySlipPage .professional-payslip .payslip-company {
+    display: flex !important;
+    align-items: center !important;
+    gap: 7mm !important;
+    width: 100% !important;
+    min-height: 23mm !important;
+    margin: 0 0 5mm !important;
+    padding: 0 0 4mm !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--new-slip-gold) !important;
+    background: transparent !important;
+}
+
+#paySlipPage .professional-payslip .payslip-company-logo {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 43mm !important;
+    max-width: 43mm !important;
+    max-height: 19mm !important;
+    height: auto !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-company-text {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    text-align: right !important;
+}
+
+#paySlipPage .professional-payslip .payslip-company-text h2 {
+    margin: 0 0 2mm !important;
+    color: var(--new-slip-navy) !important;
+    font-size: 17pt !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    letter-spacing: .2px !important;
+}
+
+#paySlipPage .professional-payslip .payslip-company-text p {
+    margin: 1mm 0 0 !important;
+    color: var(--new-slip-muted) !important;
+    font-size: 7.5pt !important;
+    line-height: 1.25 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-heading {
+    display: block !important;
+    margin: 0 0 4mm !important;
+    padding: 0 0 3mm !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--new-slip-line) !important;
+    background: transparent !important;
+    text-align: center !important;
+}
+
+#paySlipPage .professional-payslip .payslip-heading h3 {
+    display: inline-block !important;
+    margin: 0 0 3mm !important;
+    padding: 2mm 12mm !important;
+    color: var(--new-slip-white) !important;
+    background: var(--new-slip-navy) !important;
+    border-radius: 2px !important;
+    font-size: 13pt !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px !important;
+    line-height: 1.2 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-period-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 2mm 4mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-period-row p {
+    margin: 0 !important;
+    color: var(--new-slip-navy) !important;
+    font-size: 9pt !important;
+    font-weight: 700 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-status-label {
+    color: var(--new-slip-muted) !important;
+    font-size: 8pt !important;
+    font-weight: 600 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-status {
+    display: inline-block !important;
+    margin: 0 !important;
+    padding: 1mm 3mm !important;
+    color: var(--new-slip-navy) !important;
+    background: var(--new-slip-gold-light) !important;
+    border: 1px solid #e4d2a9 !important;
+    border-radius: 3px !important;
+    font-size: 8pt !important;
+    font-weight: 800 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-section {
+    min-width: 0 !important;
+    margin: 0 0 4mm !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}
+
+#paySlipPage .professional-payslip .payslip-section h4 {
+    display: flex !important;
+    align-items: center !important;
+    gap: 2mm !important;
+    margin: 0 0 2mm !important;
+    padding: 2mm 3mm !important;
+    color: var(--new-slip-white) !important;
+    background: var(--new-slip-navy) !important;
+    border-left: 3px solid var(--new-slip-gold) !important;
+    border-radius: 2px !important;
+    font-size: 9pt !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-section h4 span {
+    color: var(--new-slip-gold) !important;
+}
+
+#paySlipPage .professional-payslip .payslip-info-tables-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 3mm !important;
+    width: 100% !important;
+    align-items: start !important;
+}
+
+#paySlipPage .professional-payslip .payslip-info-table,
+#paySlipPage .professional-payslip .payslip-table {
+    width: 100% !important;
+    margin: 0 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    table-layout: fixed !important;
+    background: var(--new-slip-white) !important;
+    font-size: 8pt !important;
+}
+
+#paySlipPage .professional-payslip .payslip-info-table th,
+#paySlipPage .professional-payslip .payslip-info-table td,
+#paySlipPage .professional-payslip .payslip-table th,
+#paySlipPage .professional-payslip .payslip-table td {
+    height: auto !important;
+    padding: 1.7mm 2mm !important;
+    border: 1px solid var(--new-slip-line) !important;
+    color: var(--new-slip-ink) !important;
+    font-size: 8pt !important;
+    line-height: 1.25 !important;
+    vertical-align: middle !important;
+    overflow-wrap: anywhere !important;
+}
+
+#paySlipPage .professional-payslip .payslip-info-table th {
+    width: 39% !important;
+    color: var(--new-slip-navy) !important;
+    background: var(--new-slip-soft) !important;
+    text-align: left !important;
+    font-weight: 700 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-info-table td {
+    background: var(--new-slip-white) !important;
+    text-align: left !important;
+    font-weight: 500 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-components-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 4mm !important;
+    width: 100% !important;
+    align-items: start !important;
+}
+
+#paySlipPage .professional-payslip .payslip-components-grid > .payslip-section {
+    min-width: 0 !important;
+    margin: 0 0 3mm !important;
+}
+
+#paySlipPage .professional-payslip .payslip-table thead th {
+    color: var(--new-slip-white) !important;
+    background: #294565 !important;
+    text-align: left !important;
+    font-weight: 700 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-table th:last-child,
+#paySlipPage .professional-payslip .payslip-table td:last-child {
+    width: 31% !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+#paySlipPage .professional-payslip .payslip-table tbody tr:nth-child(even) td {
+    background: #f7f9fc !important;
+}
+
+#paySlipPage .professional-payslip .payslip-table .payslip-total-row td {
+    color: var(--new-slip-navy) !important;
+    background: var(--new-slip-gold-light) !important;
+    border-top: 1.5px solid var(--new-slip-gold) !important;
+    font-weight: 800 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-remarks {
+    margin: 2mm 0 3mm !important;
+    padding: 2mm 3mm !important;
+    border: 1px solid #e5d8b8 !important;
+    border-left: 3px solid var(--new-slip-gold) !important;
+    border-radius: 2px !important;
+    background: #fffdf8 !important;
+    break-inside: avoid !important;
+}
+
+#paySlipPage .professional-payslip .payslip-remarks p {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 1mm 2mm !important;
+    margin: 0 !important;
+    color: var(--new-slip-ink) !important;
+    font-size: 8pt !important;
+    line-height: 1.3 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-remarks-label {
+    color: var(--new-slip-navy) !important;
+}
+
+#paySlipPage .professional-payslip .payslip-net {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 4mm !important;
+    margin: 3mm 0 !important;
+    padding: 4mm 5mm !important;
+    color: var(--new-slip-white) !important;
+    background: var(--new-slip-navy) !important;
+    border: 1px solid var(--new-slip-gold) !important;
+    border-radius: 3px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}
+
+#paySlipPage .professional-payslip .payslip-net span {
+    color: #f3dfb4 !important;
+    font-size: 10pt !important;
+    font-weight: 800 !important;
+    letter-spacing: .8px !important;
+}
+
+#paySlipPage .professional-payslip .payslip-net strong {
+    color: var(--new-slip-white) !important;
+    font-size: 16pt !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+#paySlipPage .professional-payslip .payslip-words {
+    margin: 2mm 0 4mm !important;
+    padding: 2mm 3mm !important;
+    background: var(--new-slip-soft) !important;
+    border-left: 3px solid var(--new-slip-gold) !important;
+    break-inside: avoid !important;
+}
+
+#paySlipPage .professional-payslip .payslip-words p {
+    margin: 0 !important;
+    color: var(--new-slip-ink) !important;
+    font-size: 8pt !important;
+    line-height: 1.35 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-words p strong {
+    color: var(--new-slip-navy) !important;
+}
+
+#paySlipPage .professional-payslip .payslip-footer {
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    gap: 5mm !important;
+    margin: 5mm 0 0 !important;
+    padding: 3mm 0 0 !important;
+    border: 0 !important;
+    border-top: 1px solid var(--new-slip-line) !important;
+    background: transparent !important;
+    break-inside: avoid !important;
+}
+
+#paySlipPage .professional-payslip .payslip-footer > p {
+    max-width: 65% !important;
+    margin: 0 !important;
+    color: var(--new-slip-muted) !important;
+    font-size: 7pt !important;
+    line-height: 1.3 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-signature {
+    flex: 0 0 48mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    margin: 0 !important;
+    color: var(--new-slip-navy) !important;
+    text-align: center !important;
+}
+
+#paySlipPage .professional-payslip .payslip-signature-line {
+    width: 100% !important;
+    height: 8mm !important;
+    margin: 0 0 1mm !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--new-slip-navy) !important;
+}
+
+#paySlipPage .professional-payslip .payslip-signature strong {
+    color: var(--new-slip-navy) !important;
+    font-size: 8pt !important;
+}
+
+#paySlipPage .professional-payslip .payslip-signature span {
+    color: var(--new-slip-muted) !important;
+    font-size: 7pt !important;
+}
+
+/* Screen actions */
+#paySlipPage .payslip-page-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin: 12px auto 18px !important;
+}
+
+#paySlipPage .payslip-page-actions button {
+    border-radius: 6px !important;
+    font-weight: 700 !important;
+}
+
+/* Mobile preview */
+@media screen and (max-width: 650px) {
+    #paySlipPageContent {
+        padding: 6px !important;
+    }
+
+    #paySlipPage .professional-payslip {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 6px auto 16px !important;
+        padding: 14px !important;
+        font-size: 8pt !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-company {
+        gap: 10px !important;
+        min-height: 0 !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-company-logo {
+        width: 31% !important;
+        max-width: 31% !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-company-text h2 {
+        font-size: 12pt !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-company-text p {
+        font-size: 6.5pt !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-info-tables-grid {
+        gap: 5px !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-info-table th,
+    #paySlipPage .professional-payslip .payslip-info-table td {
+        padding: 5px 4px !important;
+        font-size: 7pt !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-components-grid {
+        gap: 7px !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-table th,
+    #paySlipPage .professional-payslip .payslip-table td {
+        padding: 5px 4px !important;
+        font-size: 7pt !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-net strong {
+        font-size: 13pt !important;
+    }
+}
+
+/* Single Payslip: A4 portrait */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 7mm;
+    }
+
+    html,
+    body {
+        width: auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #paySlipPage,
+    #paySlipPage * {
+        visibility: visible !important;
+    }
+
+    #paySlipPage {
+        display: block !important;
+        position: absolute !important;
+        inset: 0 auto auto 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+
+    #paySlipPage .payslip-page-actions {
+        display: none !important;
+    }
+
+    #paySlipPageContent {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #paySlipPage .professional-payslip {
+        width: 196mm !important;
+        max-width: 196mm !important;
+        margin: 0 auto !important;
+        padding: 6mm !important;
+        border: 1px solid #dce3ec !important;
+        border-top: 4px solid #142b4a !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        font-size: 7.5pt !important;
+        line-height: 1.2 !important;
+        color: #253247 !important;
+        background: #ffffff !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-company {
+        min-height: 18mm !important;
+        margin-bottom: 3mm !important;
+        padding-bottom: 2.5mm !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-company-logo {
+        max-height: 15mm !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-company-text h2 {
+        font-size: 14pt !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-company-text p {
+        font-size: 6.5pt !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-heading {
+        margin-bottom: 2.5mm !important;
+        padding-bottom: 2mm !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-heading h3 {
+        margin-bottom: 2mm !important;
+        padding: 1.5mm 9mm !important;
+        font-size: 11pt !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-section {
+        margin-bottom: 2.5mm !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-section h4 {
+        margin-bottom: 1.2mm !important;
+        padding: 1.3mm 2mm !important;
+        font-size: 7.5pt !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-info-table th,
+    #paySlipPage .professional-payslip .payslip-info-table td,
+    #paySlipPage .professional-payslip .payslip-table th,
+    #paySlipPage .professional-payslip .payslip-table td {
+        padding: 1.1mm 1.5mm !important;
+        font-size: 6.8pt !important;
+        line-height: 1.15 !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-components-grid {
+        gap: 3mm !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-net {
+        margin: 2mm 0 !important;
+        padding: 2.5mm 4mm !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-net span {
+        font-size: 8pt !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-net strong {
+        font-size: 13pt !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-words {
+        margin: 1.5mm 0 2mm !important;
+        padding: 1.5mm 2mm !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-words p {
+        font-size: 7pt !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-footer {
+        margin-top: 2.5mm !important;
+        padding-top: 2mm !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-signature-line {
+        height: 5mm !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-footer > p {
+        font-size: 6pt !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-signature strong,
+    #paySlipPage .professional-payslip .payslip-signature span {
+        font-size: 6.5pt !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-remarks {
+        margin: 1.5mm 0 !important;
+        padding: 1.5mm 2mm !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-remarks p {
+        font-size: 6.8pt !important;
+    }
+
+    #paySlipPage .professional-payslip,
+    #paySlipPage .professional-payslip * {
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    /* Double-copy landscape layout */
+    #paySlipPage.payslip-double-print-mode #paySlipPageContent {
+        width: 100% !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .professional-payslip:not(.payslip-double-copy .professional-payslip) {
+        display: none !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-print {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+        gap: 2mm !important;
+        width: 100% !important;
+        height: 194mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy {
+        display: block !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: 96mm !important;
+        overflow: hidden !important;
+        border-bottom: 1px dashed #9aa8b8 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-copy-label {
+        margin: 0 0 1mm !important;
+        color: #142b4a !important;
+        font-size: 6pt !important;
+        font-weight: 800 !important;
+        letter-spacing: 1px !important;
+        text-align: center !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .professional-payslip {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: 93mm !important;
+        max-height: 93mm !important;
+        margin: 0 !important;
+        padding: 2mm 4mm !important;
+        overflow: hidden !important;
+        border: 1px solid #dce3ec !important;
+        border-top: 2px solid #142b4a !important;
+        font-size: 5.5pt !important;
+        line-height: 1.05 !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-company {
+        min-height: 10mm !important;
+        gap: 3mm !important;
+        margin-bottom: 1mm !important;
+        padding-bottom: 1mm !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-company-logo {
+        width: 25mm !important;
+        max-width: 25mm !important;
+        max-height: 8mm !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-company-text h2 {
+        margin-bottom: .5mm !important;
+        font-size: 9pt !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-company-text p {
+        margin-top: .3mm !important;
+        font-size: 5pt !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-heading {
+        margin-bottom: 1mm !important;
+        padding-bottom: 1mm !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-heading h3 {
+        margin-bottom: .5mm !important;
+        padding: .5mm 4mm !important;
+        font-size: 7pt !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-period-row p,
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-status,
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-status-label {
+        font-size: 5pt !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-section {
+        margin-bottom: 1mm !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-section h4 {
+        margin-bottom: .5mm !important;
+        padding: .7mm 1.5mm !important;
+        font-size: 5.8pt !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-info-tables-grid,
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-components-grid {
+        gap: 1.5mm !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-info-table th,
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-info-table td,
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-table th,
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-table td {
+        padding: .45mm .8mm !important;
+        font-size: 5pt !important;
+        line-height: 1.05 !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-net {
+        margin: .8mm 0 !important;
+        padding: 1mm 2mm !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-net span {
+        font-size: 6pt !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-net strong {
+        font-size: 8pt !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-words {
+        margin: .5mm 0 !important;
+        padding: .7mm 1mm !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-words p,
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-remarks p {
+        font-size: 5pt !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-footer {
+        gap: 2mm !important;
+        margin-top: 1mm !important;
+        padding-top: .8mm !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-footer > p {
+        font-size: 4.5pt !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-signature {
+        flex-basis: 30mm !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-signature-line {
+        height: 2mm !important;
+    }
+
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-signature strong,
+    #paySlipPage.payslip-double-print-mode .payslip-double-copy .payslip-signature span {
+        font-size: 4.5pt !important;
+    }
+}
+
+
+/* SINGLE PAYSLIP: ADD A LITTLE SPACE BELOW DISCLAIMER */
+@media print {
+    #paySlipPage:not(.payslip-double-print-mode) .professional-payslip {
+        padding-bottom: calc(34px + 5mm) !important;
+    }
+}
+/* END SINGLE PAYSLIP BOTTOM SPACE FIX */
