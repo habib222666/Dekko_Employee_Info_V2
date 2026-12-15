@@ -13649,3 +13649,45 @@ html body #salaryPage #salaryEntryForm .salary-component-group h3 {
         display: none !important;
     }
 }
+
+
+/* MOBILE: SHOW ONLY USER ACCOUNT AND ACTIONS */
+@media (max-width: 600px) {
+    #userManagementPage .user-management-table-heading {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(145px, auto) !important;
+        gap: 10px;
+        align-items: center;
+    }
+
+    #userManagementPage .user-management-table-heading > :nth-child(2),
+    #userManagementPage .user-management-table-heading > :nth-child(3) {
+        display: none !important;
+    }
+
+    #userManagementPage .user-management-table-heading > :first-child {
+        text-align: left;
+        justify-self: start;
+    }
+
+    #userManagementPage .user-management-table-heading > :last-child {
+        text-align: right;
+        justify-self: end;
+    }
+
+    #userManagementList .managed-user-row {
+        grid-template-columns: minmax(0, 1fr) minmax(145px, auto) !important;
+        gap: 10px;
+        align-items: center;
+    }
+
+    #userManagementList .managed-user-account {
+        min-width: 0;
+    }
+
+    #userManagementList .managed-user-actions {
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        white-space: nowrap;
+    }
+}
