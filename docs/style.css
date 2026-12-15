@@ -13632,3 +13632,11 @@ html body #salaryPage #salaryEntryForm .salary-component-group h3 {
     justify-self: end;
 }
 
+
+/* MOBILE: HIDE USER ROLE/STATUS AND MODULE PERMISSIONS COLUMNS */
+@media (max-width: 600px) {
+    #userManagementList .managed-user-role-status,
+    #userManagementList .managed-user-permissions {
+        display: none !important;
+    }
+}
