@@ -1152,7 +1152,10 @@ async function loadEmployeeSalarySummary(employeeNo) {
         });
 
         const response = await fetch(
-            SUPABASE_URL + "/rest/v1/salary_records?" + params.toString(),
+            SUPABASE_URL + "/rest/v1/" +
+                (employeeDetails.dataset.source === "factory"
+                    ? "salary_records_factory"
+                    : "salary_records_head_office") + "?" + params.toString(),
             {
                 headers: {
                     apikey: SUPABASE_KEY,
@@ -5478,6 +5481,17 @@ setupEmployeeForm({
         const slipSearchInput = $("paySlipEmployeeSearch");
         const salarySearchInput = $("salaryEmployeeSearch");
         const salarySuggestions = $("salaryEmployeeSuggestions");
+        const salarySourcePicker = $("salarySourcePicker");
+        const salarySourceWorkspace = $("salarySourceWorkspace");
+        const salarySourceBackButton = $("salarySourceBackButton");
+        const salarySelectedHeading = $("salarySelectedHeading");
+        let activeSalarySource = "headoffice";
+
+        function salaryRecordsTable() {
+            return activeSalarySource === "factory"
+                ? "salary_records_factory"
+                : "salary_records_head_office";
+        }
 
         if (salarySearchInput && employeeSelect && salarySuggestions) {
             function hideSalarySuggestions() {
@@ -5722,7 +5736,11 @@ setupEmployeeForm({
         async function loadEmployees() {
             const response = await fetch(
                 SUPABASE_URL +
-                "/rest/v1/employee_directory_public?select=employee_no,employee_name,department,designation,joining_date,birthday&order=employee_name.asc",
+                "/rest/v1/" +
+                (activeSalarySource === "factory"
+                    ? "employee_directory_factory_public"
+                    : "employee_directory_public") +
+                "?select=employee_no,employee_name,company,department,designation,joining_date,birthday&order=employee_name.asc",
                 { headers: apiHeaders() }
             );
 
@@ -5735,13 +5753,11 @@ setupEmployeeForm({
             employeeInfo = new Map();
 
             const slipSearch = $("paySlipEmployeeSearch");
-            const slipOptions = $("paySlipEmployeeOptions");
             const salarySearch = $("salaryEmployeeSearch");
 
             [employeeSelect, slipEmployee].forEach(select => {
                 if (select) select.replaceChildren(new Option("Select employee", ""));
             });
-            if (slipOptions) slipOptions.replaceChildren();
             if (slipSearch) slipSearch.value = "";
             if (salarySearch) salarySearch.value = "";
 
@@ -5775,28 +5791,368 @@ setupEmployeeForm({
 if (slipEmployee) {
                     slipEmployee.add(new Option(slipLabel, no));
                 }
-                if (slipOptions) {
-                    slipOptions.appendChild(new Option(slipLabel, slipLabel));
-                }
             });
 
             if (!employeeNumbers.size) throw new Error("No employees found.");
         }
 
         async function initializeSalary() {
+            if (salarySummaryView) {
+                salarySummaryView.style.setProperty("display", "none", "important");
+            }
             management.style.display = "none";
             if (loginButton) loginButton.style.display = "none";
             salaryStatus.textContent = "Checking Admin access...";
 
             try {
                 await checkAdmin();
-                await loadEmployees();
                 management.style.display = "block";
-                salaryStatus.textContent = "Admin verified. Salary Management is ready.";
+                if (salarySourcePicker) salarySourcePicker.style.display = "grid";
+                if (salarySourceWorkspace) salarySourceWorkspace.style.display = "none";
+                salaryStatus.textContent = "Admin verified. Select Head Office or Factory.";
             } catch (error) {
                 salaryStatus.textContent = error.message;
                 if (loginButton) loginButton.style.display = "inline-block";
             }
+        }
+
+        if (salarySourcePicker) {
+            salarySourcePicker.querySelectorAll("[data-salary-source]").forEach(button => {
+                button.addEventListener("click", async function () {
+                    const source = button.dataset.salarySource;
+                    if (!["headoffice", "factory"].includes(source)) return;
+
+                    activeSalarySource = source;
+                    salaryStatus.textContent = "Loading " +
+                        (source === "factory" ? "Factory" : "Head Office") + " employees...";
+
+                    if (salarySourcePicker) salarySourcePicker.style.display = "none";
+                    if (salarySourceWorkspace) salarySourceWorkspace.style.display = "block";
+
+                    if (salarySelectedHeading) {
+                        salarySelectedHeading.textContent =
+                            (source === "factory" ? "Factory" : "Head Office") +
+                            " Salary Management";
+                    }
+
+                    salaryStatus.textContent = "Loading " +
+                        (source === "factory" ? "Factory" : "Head Office") +
+                        " employees...";
+
+                    try {
+                        await loadEmployees();
+                        salaryStatus.textContent = "Admin verified. " +
+                            (source === "factory" ? "Factory" : "Head Office") +
+                            " Salary Management is ready.";
+                    } catch (error) {
+                        salaryStatus.textContent = error.message;
+                    }
+                });
+            });
+        }
+
+        if (salarySourceBackButton) {
+            salarySourceBackButton.addEventListener("click", function () {
+                if (salarySourceWorkspace) salarySourceWorkspace.style.display = "none";
+                if (salarySourcePicker) salarySourcePicker.style.display = "grid";
+                salaryStatus.textContent = "Select Head Office or Factory.";
+            });
+        }
+
+
+        const salarySummaryView = $("salaryLastMonthSummary");
+        const salarySummaryBackButton = $("salarySummaryBackButton");
+
+        // Keep the Summary page hidden until a Summary card is selected.
+        if (salarySummaryView) {
+            salarySummaryView.style.setProperty("display", "none", "important");
+        }
+
+        async function openLastMonthSalarySummary(source) {
+            if (!["headoffice", "factory"].includes(source)) return;
+
+            if (salarySourcePicker) salarySourcePicker.style.display = "none";
+            if (salarySourceWorkspace) salarySourceWorkspace.style.display = "none";
+            if (salarySummaryView) salarySummaryView.style.setProperty("display", "block", "important");
+
+            const heading = $("salarySummaryHeading");
+            const monthHeading = $("salarySummaryMonth");
+            const status = $("salarySummaryStatus");
+            const searchInput = $("salarySummarySearch");
+            const searchClear = $("salarySummarySearchClear");
+            const tbody = $("salarySummaryTableBody");
+            const tfoot = $("salarySummaryTableFoot");
+
+            const sourceName = source === "factory" ? "Factory" : "Head Office";
+            if (heading) heading.textContent = sourceName + " Last Month Salary Record";
+            if (tbody) tbody.replaceChildren();
+            if (tfoot) tfoot.replaceChildren();
+            if (searchInput) searchInput.value = "";
+            if (status) status.textContent = "Loading employees and salary records...";
+
+            try {
+                await checkAdmin();
+
+                const today = new Date();
+                const previousMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+                previousMonth.setMonth(previousMonth.getMonth() - 1);
+
+                const year = previousMonth.getFullYear();
+                const monthNumber = String(previousMonth.getMonth() + 1).padStart(2, "0");
+                const salaryMonth = year + "-" + monthNumber;
+
+
+                const employeeView = source === "factory"
+                    ? "employee_directory_factory_public"
+                    : "employee_directory_public";
+
+                const recordsTable = source === "factory"
+                    ? "salary_records_factory"
+                    : "salary_records_head_office";
+
+                const employeeParams = new URLSearchParams({
+                    select: "employee_no,employee_name,department,designation",
+                    order: "employee_name.asc"
+                });
+
+                const salaryParams = new URLSearchParams({
+                    select: "employee_no,salary_month,payable_salary,payment_method",
+                    salary_month: "lte." + salaryMonth,
+                    order: "employee_no.asc,salary_month.desc"
+                });
+
+                const headers = {
+                    apikey: SUPABASE_KEY,
+                    Authorization: "Bearer " + accessToken,
+                    Range: "0-9999"
+                };
+
+                const [employeeResponse, salaryResponse] = await Promise.all([
+                    fetch(
+                        SUPABASE_URL + "/rest/v1/" + employeeView + "?" + employeeParams,
+                        { headers }
+                    ),
+                    fetch(
+                        SUPABASE_URL + "/rest/v1/" + recordsTable + "?" + salaryParams,
+                        { headers }
+                    )
+                ]);
+
+                if (!employeeResponse.ok) {
+                    throw new Error("Employee list error: " + await employeeResponse.text());
+                }
+                if (!salaryResponse.ok) {
+                    throw new Error("Salary record error: " + await salaryResponse.text());
+                }
+
+                const employees = await employeeResponse.json();
+                const records = await salaryResponse.json();
+
+                const latestMonthByEmployee = new Map();
+                const totalsByEmployee = new Map();
+
+                records.forEach(record => {
+                    const employeeNo = String(record.employee_no || "");
+                    const recordMonth = String(record.salary_month || "");
+
+                    if (!employeeNo || !recordMonth || recordMonth > salaryMonth) return;
+
+                    const currentLatest = latestMonthByEmployee.get(employeeNo);
+
+                    if (!currentLatest || recordMonth > currentLatest) {
+                        latestMonthByEmployee.set(employeeNo, recordMonth);
+                    }
+                });
+
+                records.forEach(record => {
+                    const employeeNo = String(record.employee_no || "");
+                    const recordMonth = String(record.salary_month || "");
+
+                    if (!employeeNo || !recordMonth) return;
+                    if (latestMonthByEmployee.get(employeeNo) !== recordMonth) return;
+
+                    if (!totalsByEmployee.has(employeeNo)) {
+                        totalsByEmployee.set(employeeNo, {
+                            bank: 0,
+                            cash: 0,
+                            wallet: 0,
+                            total: 0,
+                            salaryMonth: recordMonth
+                        });
+                    }
+
+                    const amount = Number(record.payable_salary || 0);
+                    if (!Number.isFinite(amount)) return;
+
+                    const totals = totalsByEmployee.get(employeeNo);
+                    const method = String(record.payment_method || "").toUpperCase();
+
+                    totals.total += amount;
+
+                    if (method === "BANK") totals.bank += amount;
+                    else if (method === "CASH") totals.cash += amount;
+                    else if (method === "MOBILE WALLET") totals.wallet += amount;
+                });
+
+                const formatAmount = amount => "৳ " + amount.toLocaleString("en-BD", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+
+
+                const addCell = (row, value, className) => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    if (className) cell.className = className;
+                    row.appendChild(cell);
+                };
+
+                const sortedEmployees = [...employees].sort((a, b) => {
+                    const departmentCompare = String(a.department || "").localeCompare(
+                        String(b.department || ""),
+                        undefined,
+                        { sensitivity: "base" }
+                    );
+                    if (departmentCompare !== 0) return departmentCompare;
+
+                    const designationA = normalizeDesignation(a.designation);
+                    const designationB = normalizeDesignation(b.designation);
+
+                    const rankA = DESIGNATION_RANK.get(designationA)
+                        ?? DESIGNATION_ORDER.length;
+                    const rankB = DESIGNATION_RANK.get(designationB)
+                        ?? DESIGNATION_ORDER.length;
+
+                    if (rankA !== rankB) return rankA - rankB;
+
+                    return String(a.employee_name || "").localeCompare(
+                        String(b.employee_name || ""),
+                        undefined,
+                        { sensitivity: "base" }
+                    );
+                });
+
+                const renderSalarySummaryRows = () => {
+                    const query = String(searchInput?.value || "").trim().toLowerCase();
+
+                    const filteredEmployees = sortedEmployees.filter(employee => {
+                        const name = String(employee.employee_name || "").toLowerCase();
+                        const employeeNo = String(employee.employee_no || "").toLowerCase();
+                        return !query || name.includes(query) || employeeNo.includes(query);
+                    });
+
+                    tbody.replaceChildren();
+                    tfoot.replaceChildren();
+
+                    const grand = { bank: 0, cash: 0, wallet: 0, total: 0 };
+
+                    filteredEmployees.forEach((employee, index) => {
+                        const employeeNo = String(employee.employee_no || "");
+                        if (!employeeNo) return;
+
+                        const totals = totalsByEmployee.get(employeeNo) || {
+                            bank: 0,
+                            cash: 0,
+                            wallet: 0,
+                            total: 0,
+                            salaryMonth: ""
+                        };
+
+                        grand.bank += totals.bank;
+                        grand.cash += totals.cash;
+                        grand.wallet += totals.wallet;
+                        grand.total += totals.total;
+
+                        const row = document.createElement("tr");
+                        addCell(row, String(index + 1));
+                        addCell(row, employee.department || "-");
+                        addCell(row, employee.employee_no || "-");
+                        addCell(row, employee.employee_name || "Unnamed");
+                        addCell(row, employee.designation || "-");
+                        addCell(row, formatAmount(totals.bank), "salary-summary-amount");
+                        addCell(row, formatAmount(totals.cash), "salary-summary-amount");
+                        addCell(row, formatAmount(totals.wallet), "salary-summary-amount");
+                        addCell(row, formatAmount(totals.total), "salary-summary-amount salary-summary-total");
+
+                        const displaySalaryMonth = totals.salaryMonth
+                            ? new Date(
+                                Number(totals.salaryMonth.slice(0, 4)),
+                                Number(totals.salaryMonth.slice(5, 7)) - 1,
+                                1
+                            ).toLocaleDateString("en-BD", {
+                                month: "long",
+                                year: "numeric"
+                            })
+                            : "—";
+
+                        addCell(row, displaySalaryMonth);
+                        tbody.appendChild(row);
+                    });
+
+                    const grandRow = document.createElement("tr");
+                    grandRow.className = "salary-summary-grand-total";
+
+                    const grandLabel = document.createElement("td");
+                    grandLabel.colSpan = 5;
+                    grandLabel.textContent = "Grand Total";
+                    grandRow.appendChild(grandLabel);
+
+                    addCell(grandRow, formatAmount(grand.bank));
+                    addCell(grandRow, formatAmount(grand.cash));
+                    addCell(grandRow, formatAmount(grand.wallet));
+                    addCell(grandRow, formatAmount(grand.total));
+                    addCell(grandRow, "—");
+                    tfoot.appendChild(grandRow);
+
+                    if (status) {
+                        status.textContent = query
+                            ? "Search Results: " + filteredEmployees.length +
+                              " of " + employees.length + " employees"
+                            : employees.length
+                                ? "Total Employees: " + employees.length +
+                                  " | Salary Records: " + records.length
+                                : "No employees found.";
+                    }
+                };
+
+                if (searchInput) {
+                    searchInput.oninput = renderSalarySummaryRows;
+                }
+
+                if (searchClear) {
+                    searchClear.onclick = () => {
+                        if (searchInput) {
+                            searchInput.value = "";
+                            searchInput.focus();
+                        }
+                        renderSalarySummaryRows();
+                    };
+                }
+
+                renderSalarySummaryRows();
+            } catch (error) {
+                console.error("Unable to load last month salary summary:", error);
+                if (status) status.textContent = error.message || "Unable to load salary summary.";
+            }
+        }
+
+        if (salarySourcePicker) {
+            salarySourcePicker.querySelectorAll("[data-salary-summary-source]").forEach(button => {
+                button.addEventListener("click", function () {
+                    openLastMonthSalarySummary(button.dataset.salarySummarySource);
+                });
+            });
+        }
+
+        if (salarySummaryBackButton) {
+            salarySummaryBackButton.addEventListener("click", function () {
+                if (salarySummaryView) salarySummaryView.style.setProperty("display", "none", "important");
+                if (management) management.style.display = "block";
+                if (salarySourcePicker) salarySourcePicker.style.display = "grid";
+                if (salarySourceWorkspace) salarySourceWorkspace.style.display = "none";
+                salaryStatus.textContent = "Select a Salary Management section.";
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
         }
 
         salaryButton.addEventListener("click", async function () {
@@ -6224,7 +6580,8 @@ if (slipEmployee) {
         async function saveRecords(records) {
             const response = await fetch(
                 SUPABASE_URL +
-                "/rest/v1/salary_records?on_conflict=employee_no,salary_month,payment_method",
+                "/rest/v1/" + salaryRecordsTable() +
+                "?on_conflict=employee_no,salary_month,payment_method",
                 {
                     method: "POST",
                     headers: {
@@ -6324,7 +6681,7 @@ if (slipEmployee) {
                     });
 
                     const response = await fetch(
-                        SUPABASE_URL + "/rest/v1/salary_records?" + query,
+                        SUPABASE_URL + "/rest/v1/" + salaryRecordsTable() + "?" + query,
                         { headers: apiHeaders() }
                     );
 
@@ -6584,7 +6941,7 @@ if (slipEmployee) {
                     });
 
                     const response = await fetch(
-                        SUPABASE_URL + "/rest/v1/salary_records?" + query,
+                        SUPABASE_URL + "/rest/v1/" + salaryRecordsTable() + "?" + query,
                         { headers: apiHeaders() }
                     );
 
@@ -6605,7 +6962,7 @@ if (slipEmployee) {
                     const privateResponse = await fetch(`${SUPABASE_URL}/functions/v1/admin-employee-private`, {
                         method: "POST",
                         headers: apiHeaders(),
-                        body: JSON.stringify({ source: "headoffice", employee_no: String(employeeNo) })
+                        body: JSON.stringify({ source: activeSalarySource, employee_no: String(employeeNo) })
                     });
                     const privateResult = await privateResponse.json();
                     if (!privateResponse.ok || !privateResult.success || !privateResult.employee) {
@@ -6814,13 +7171,29 @@ if (slipEmployee) {
                         </table>
                     `;
 
+                    const employeeCompany = String(
+                        getEmployeeValue("company", "company_name")
+                    ).trim().toLowerCase();
+
+                    const payslipLogo = employeeCompany.includes("agami")
+                        ? "assets/logo/Agami%20New%20Logo.png"
+                        : employeeCompany.includes("niraan")
+                            ? "assets/logo/Niraan%20Logo.png"
+                            : "assets/logo/Dekko%20New%20Logo.png";
+
+                    const payslipLogoAlt = employeeCompany.includes("agami")
+                        ? "Agami Logo"
+                        : employeeCompany.includes("niraan")
+                            ? "Niraan Logo"
+                            : "Dekko Logo";
+
                     slipResult.innerHTML = `
                         <article class="professional-payslip">
                             <header class="payslip-company">
-    <img src="assets/logo/Dekko%20New%20Logo.png" alt="Dekko Logo" class="payslip-company-logo">
+    <img src="${payslipLogo}" alt="${payslipLogoAlt}" class="payslip-company-logo">
     <div class="payslip-company-text">
         <h2>Dekko Accessories Ltd.</h2>
-        <p class="payslip-address">Head Office: Shimanto Shambhar (8th Floor), Road No. 2, Dhanmondi, Dhaka-1205</p>
+        <p class="payslip-address">${activeSalarySource === "factory" ? "Factory: Singair Road, Hemayetpur, Savar" : "Head Office: Shimanto Shambhar (8th Floor), Road No. 2, Dhanmondi, Dhaka-1205"}</p>
         <p class="payslip-contact">Phone: +880 9666774400 <span>|</span> www.dekkolegacy.com</p>
     </div>
 </header>

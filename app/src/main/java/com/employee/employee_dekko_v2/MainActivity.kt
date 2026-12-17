@@ -606,14 +606,38 @@ class MainActivity : AppCompatActivity() {
                             }
                         }
 
+                        // Handle Android System Back inside Salary Management.
                         const salaryPage = document.getElementById('salaryPage');
-                        if (salaryPage && salaryPage.style.display !== 'none') {
-                            const back = document.getElementById('salaryBackButton');
-                            if (back) {
-                                back.click();
+                        if (salaryPage && getComputedStyle(salaryPage).display !== 'none') {
+                            const summary = document.getElementById('salaryLastMonthSummary');
+                            const management = document.getElementById('salaryManagement');
+                            const workspace = document.getElementById('salarySourceWorkspace');
+                            const picker = document.getElementById('salarySourcePicker');
+
+                            if (summary && getComputedStyle(summary).display !== 'none') {
+                                const back = document.getElementById('salarySummaryBackButton');
+                                if (back) back.click();
                                 return true;
                             }
+
+                            if (workspace && getComputedStyle(workspace).display !== 'none') {
+                                const back = document.getElementById('salarySourceBackButton');
+                                if (back) back.click();
+                                return true;
+                            }
+
+                            if (management && getComputedStyle(management).display !== 'none' &&
+                                picker && getComputedStyle(picker).display !== 'none') {
+                                const back = document.getElementById('salaryBackButton');
+                                if (back) back.click();
+                                return true;
+                            }
+
+                            const back = document.getElementById('salaryBackButton');
+                            if (back) back.click();
+                            return true;
                         }
+
 
                         const holidayCalendarPage = document.getElementById('holidayCalendarPage');
                         if (holidayCalendarPage && holidayCalendarPage.style.display !== 'none') {
@@ -632,6 +656,15 @@ class MainActivity : AppCompatActivity() {
                             }
                         }
 
+                        // Handle Android Back inside User Management.
+                        const userManagementPage = document.getElementById('userManagementPage');
+                        if (userManagementPage && userManagementPage.style.display !== 'none') {
+                            const back = document.getElementById('userManagementBackButton');
+                            if (back) {
+                                back.click();
+                                return true;
+                            }
+                        }
                         return false;
                     })()
                     """.trimIndent()

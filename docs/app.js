@@ -5797,6 +5797,9 @@ if (slipEmployee) {
         }
 
         async function initializeSalary() {
+            if (salarySummaryView) {
+                salarySummaryView.style.setProperty("display", "none", "important");
+            }
             management.style.display = "none";
             if (loginButton) loginButton.style.display = "none";
             salaryStatus.textContent = "Checking Admin access...";
@@ -5860,12 +5863,17 @@ if (slipEmployee) {
         const salarySummaryView = $("salaryLastMonthSummary");
         const salarySummaryBackButton = $("salarySummaryBackButton");
 
+        // Keep the Summary page hidden until a Summary card is selected.
+        if (salarySummaryView) {
+            salarySummaryView.style.setProperty("display", "none", "important");
+        }
+
         async function openLastMonthSalarySummary(source) {
             if (!["headoffice", "factory"].includes(source)) return;
 
             if (salarySourcePicker) salarySourcePicker.style.display = "none";
             if (salarySourceWorkspace) salarySourceWorkspace.style.display = "none";
-            if (salarySummaryView) salarySummaryView.style.display = "block";
+            if (salarySummaryView) salarySummaryView.style.setProperty("display", "block", "important");
 
             const heading = $("salarySummaryHeading");
             const monthHeading = $("salarySummaryMonth");
@@ -6138,10 +6146,12 @@ if (slipEmployee) {
 
         if (salarySummaryBackButton) {
             salarySummaryBackButton.addEventListener("click", function () {
-                if (salarySummaryView) salarySummaryView.style.display = "none";
+                if (salarySummaryView) salarySummaryView.style.setProperty("display", "none", "important");
+                if (management) management.style.display = "block";
                 if (salarySourcePicker) salarySourcePicker.style.display = "grid";
                 if (salarySourceWorkspace) salarySourceWorkspace.style.display = "none";
                 salaryStatus.textContent = "Select a Salary Management section.";
+                window.scrollTo({ top: 0, behavior: "smooth" });
             });
         }
 
