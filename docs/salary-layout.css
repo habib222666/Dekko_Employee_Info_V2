@@ -3340,3 +3340,222 @@ html body #paySlipPage .professional-payslip .payslip-net-summary {
     print-color-adjust: exact !important;
     -webkit-print-color-adjust: exact !important;
 }
+
+
+/* Salary Management: Head Office / Factory source selection */
+#salaryManagement {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+#salarySelectedWorkspace {
+    width: 100%;
+}
+
+#salarySelectedWorkspace > .admin-card {
+    width: 100%;
+    max-width: 100%;
+    margin: 12px auto;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.salary-source-selection {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    margin: 18px auto;
+}
+
+.salary-source-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 190px;
+    padding: 24px 18px;
+    border: 1px solid #d5deea;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #17365D;
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    box-shadow: 0 3px 12px rgba(23, 54, 93, 0.08);
+}
+
+.salary-source-card strong {
+    font-size: 22px;
+    color: #17365D;
+}
+
+.salary-source-card span {
+    font-size: 14px;
+}
+
+.salary-source-card .salary-source-icon {
+    font-size: 36px;
+}
+
+.salary-source-card:hover {
+    border-color: #17365D;
+    box-shadow: 0 5px 16px rgba(23, 54, 93, 0.14);
+}
+
+.salary-source-back-button {
+    display: inline-block;
+    margin: 4px 0 12px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 7px;
+    background: #17365D;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.salary-selected-heading {
+    margin: 8px 0 16px;
+    color: #17365D;
+}
+
+html[data-theme="dark"] #salaryLastMonthSummary .salary-selected-heading {
+    color: #93c5fd !important;
+}
+
+@media (max-width: 600px) {
+    .salary-source-selection {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .salary-source-card {
+        min-height: 160px;
+        padding: 18px 14px;
+    }
+
+    #salarySelectedWorkspace > .admin-card {
+        padding: 12px;
+    }
+}
+
+
+/* Salary Summary Search and Clear */
+.salary-summary-search-wrap {
+    margin: 16px 0 18px;
+}
+
+.salary-summary-search-wrap label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.salary-summary-search-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.salary-summary-search-controls input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.salary-summary-search-controls button {
+    width: 84px;
+    min-width: 84px;
+    height: 44px;
+    border: 0;
+    border-radius: 6px;
+    background: #0f766e;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .salary-summary-search-controls {
+        gap: 8px;
+    }
+
+    .salary-summary-search-controls input {
+        font-size: 14px;
+    }
+}
+
+/* Last Month Salary Summary */
+.salary-summary-card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.salary-summary-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.salary-summary-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.salary-summary-table th,
+.salary-summary-table td {
+    padding: 11px 10px;
+    border: 1px solid #dbe2ea;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.salary-summary-table th {
+    background: #17365D;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.salary-summary-table tbody tr:nth-child(even) {
+    background: #f5f8fc;
+}
+
+.salary-summary-table .salary-summary-amount {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.salary-summary-table .salary-summary-total {
+    font-weight: 700;
+    color: #17365D;
+}
+
+.salary-summary-table .salary-summary-grand-total td {
+    background: #e8eef6;
+    color: #17365D;
+    font-weight: 800;
+    border-top: 2px solid #17365D;
+}
+
+@media (max-width: 600px) {
+    #salaryLastMonthSummary .salary-summary-card {
+        padding: 12px;
+    }
+
+    .salary-summary-table th,
+    .salary-summary-table td {
+        padding: 9px 8px;
+        font-size: 12px;
+    }
+}

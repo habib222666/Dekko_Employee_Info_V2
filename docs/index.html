@@ -562,7 +562,17 @@
 
 <div id="birthdayPage" style="display:none;">
 <button id="birthdayBackButton">← Back</button>
-<h1>🎂 Birthday</h1>
+<div class="birthday-hero">
+    <h1 class="birthday-hero-heading">
+        <span class="birthday-hero-happy">HAPPY</span>
+        <span class="birthday-hero-birthday-row">
+            <span class="birthday-hero-decoration" aria-hidden="true">🎉</span>
+            <span class="birthday-hero-script">Birthday</span>
+            <span class="birthday-hero-decoration" aria-hidden="true">🎂</span>
+        </span>
+    </h1>
+    <p class="birthday-hero-message">Wishing you a memorable birthday filled with<br>joy and wonderful moments.</p>
+</div>
 
 <div class="pabx-source-buttons birthday-source-buttons">
     <button type="button" id="headOfficeBirthdayButton">Head Office</button>
@@ -1176,6 +1186,39 @@ View Employee Details &amp; Edit
         </button>
 
     <div id="salaryManagement" style="display:none;">
+        <div id="salarySourcePicker" class="salary-source-selection">
+            <button type="button" class="salary-source-card" data-salary-source="headoffice">
+                <span class="salary-source-icon">🏢</span>
+                <strong>Head Office</strong>
+                <span>Monthly Pay Slip Generator</span>
+                <span>Manual Salary Entry &amp; Adjustment</span>
+            </button>
+
+            <button type="button" class="salary-source-card" data-salary-source="factory">
+                <span class="salary-source-icon">🏭</span>
+                <strong>Factory</strong>
+                <span>Monthly Pay Slip Generator</span>
+                <span>Manual Salary Entry &amp; Adjustment</span>
+            </button>
+            <button type="button" class="salary-source-card" data-salary-summary-source="headoffice">
+                <span class="salary-source-icon">📊</span>
+                <strong>Head Office Last Month Salary Record</strong>
+                <span>Previous Month Salary Summary</span>
+            </button>
+
+            <button type="button" class="salary-source-card" data-salary-summary-source="factory">
+                <span class="salary-source-icon">📊</span>
+                <strong>Factory Last Month Salary Record</strong>
+                <span>Previous Month Salary Summary</span>
+            </button>
+        </div>
+
+        <div id="salarySourceWorkspace" style="display:none;">
+            <button type="button" id="salarySourceBackButton" class="salary-source-back-button">
+                ← Back to Salary Sections
+            </button>
+            <h2 id="salarySelectedHeading" class="salary-selected-heading"></h2>
+
         <div class="admin-card">
             <h2>Monthly Pay Slip Generator</h2>
             <div class="payslip-filter-row">
@@ -1372,14 +1415,49 @@ View Employee Details &amp; Edit
             </form>
             <p id="salarySaveStatus" role="status" aria-live="polite"></p>
         </div>
-
-
-
-
-
-
-</div>
+        </div>
     </div>
+    </div>
+
+<div id="salaryLastMonthSummary" style="display:none;">
+    <button type="button" id="salarySummaryBackButton" class="salary-source-back-button">
+        ← Back to Salary Sections
+    </button>
+    <h2 id="salarySummaryHeading" class="salary-selected-heading">Last Month Salary Record</h2>
+    <div class="admin-card salary-summary-card">
+        <h3 id="salarySummaryMonth"></h3>
+        <p id="salarySummaryStatus" role="status" aria-live="polite">Loading salary records...</p>
+        <div class="salary-summary-search-wrap">
+            <label for="salarySummarySearch">Search by Employee Name / ID</label>
+            <div class="salary-summary-search-controls">
+                <input type="search" id="salarySummarySearch"
+                    placeholder="Enter Employee Name / ID" autocomplete="off">
+                <button type="button" id="salarySummarySearchClear">Clear</button>
+            </div>
+        </div>
+        <div class="salary-summary-table-wrap">
+            <table class="salary-summary-table">
+                <thead>
+                    <tr>
+                        <th>Sl.</th>
+                        <th>Department</th>
+                        <th>Employee ID</th>
+                        <th>Employee Name</th>
+                        <th>Designation</th>
+                        <th>BANK</th>
+                        <th>CASH</th>
+                        <th>MOBILE WALLET</th>
+                        <th>Total Salary</th>
+                        <th>Salary Month</th>
+                    </tr>
+                </thead>
+                <tbody id="salarySummaryTableBody"></tbody>
+                <tfoot id="salarySummaryTableFoot"></tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
 <div id="paySlipPage" style="display:none;">
 
     <div class="payslip-print-container">
@@ -1404,7 +1482,6 @@ View Employee Details &amp; Edit
     </div>
 
     <div id="paySlipPageContent"></div>
-</div>
 </div>
 
 
