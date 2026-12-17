@@ -13839,3 +13839,14 @@ html body #birthdayPage .birthday-hero-message {
 html body #birthdayPage .birthday-hero-message {
     margin-top: 50px !important;
 }
+
+/* CREATE EMPLOYEE MENU: IMPROVE BUTTON TEXT VISIBILITY IN DARK MODE */
+html[data-theme="dark"] body #createEmployeeMenu > button:nth-child(1) span:not(.create-employee-menu-icon),
+html[data-theme="dark"] body #createEmployeeMenu > button:nth-child(2) span:not(.create-employee-menu-icon) {
+    color: #f8fafc !important;
+}
+
+/* FACTORY EMPLOYEE PAGE: DARK MODE HEADING VISIBILITY */
+html[data-theme="dark"] body #addFactoryEmployeePage > h1 {
+    color: #f8fafc !important;
+}

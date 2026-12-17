@@ -3486,7 +3486,7 @@ html body #salaryPage #salaryEntryForm .salary-payment-options {
 
 @media (max-width: 380px) {
     html body #salaryPage #salaryManagement > .admin-card:first-child .payslip-filter-row {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     }
 }
 /* END SALARY MANAGEMENT FILTER ROW AND COMPACT COMPONENT CARDS */
@@ -4196,7 +4196,7 @@ html body #salaryPage #salaryEntryForm p:has(> #salaryNetPreview) #salaryNetPrev
 /* PAYSLIP AUTHORIZED SIGNATURE IMAGE */
 html body #paySlipPage .payslip-authorized-signature-image {
     display: block !important;
-    width: 75px !important;
+    width: 50px !important;
     max-width: 100% !important;
     height: auto !important;
     object-fit: contain !important;
@@ -4711,5 +4711,59 @@ html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-component-grou
 html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-payment-option,
 html[data-theme="dark"] body #salaryPage #salaryEntryForm .salary-payment-option span {
     color: #000000 !important;
+}
+
+
+/* FIX: Monthly Pay Slip Generator filter row */
+html body #salaryPage #salaryManagement #salarySourceWorkspace .admin-card .payslip-filter-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, .7fr) minmax(0, .9fr) !important;
+    gap: 8px !important;
+    align-items: end !important;
+    width: 100% !important;
+}
+
+html body #salaryPage #salaryManagement #salarySourceWorkspace .admin-card .payslip-filter-field {
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+html body #salaryPage #salaryManagement #salarySourceWorkspace .admin-card .payslip-filter-field input,
+html body #salaryPage #salaryManagement #salarySourceWorkspace .admin-card .payslip-filter-field select {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* CREATE NEW EMPLOYEE PAGE: DARK MODE MAIN CONTAINER FIX */
+html[data-theme="dark"] body #createEmployeeMenuPage {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    border: 1px solid #475569 !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3) !important;
+}
+
+html[data-theme="dark"] body #createEmployeeMenuPage > h1 {
+    color: #f8fafc !important;
+}
+
+/* CREATE EMPLOYEE FEATURE PAGES: BLACK CONTAINER IN DARK MODE */
+html[data-theme="dark"] body .create-employee-feature-page {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+}
+
+
+/* FORCE CREATE EMPLOYEE OUTER CONTAINERS BLACK IN DARK MODE */
+html[data-theme="dark"] body #addHeadOfficeEmployeePage,
+html[data-theme="dark"] body #addFactoryEmployeePage,
+html[data-theme="dark"] body #employeePhotoUploadPage,
+html[data-theme="dark"] body #editExistingEmployeePage {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
 }
 
