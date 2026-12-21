@@ -5991,7 +5991,7 @@ if (slipEmployee) {
 
                     if (method === "BANK") totals.bank += amount;
                     else if (method === "CASH") totals.cash += amount;
-                    else if (method === "MOBILE WALLET") totals.wallet += amount;
+                    else if (method === "MOBILE WALLET (ROCKET)") totals.wallet += amount;
                 });
 
                 const formatAmount = amount => "৳ " + amount.toLocaleString("en-BD", {
@@ -6661,8 +6661,8 @@ if (slipEmployee) {
                     const employeeNo = employeeSelect.value;
                     const month = monthInput.value;
                     const paymentMethod = salaryPaymentStatus.value;
-                    if (!["BANK", "CASH", "MOBILE WALLET"].includes(paymentMethod)) {
-                        throw new Error("Select BANK, CASH, or MOBILE WALLET before editing.");
+                    if (!["BANK", "CASH", "Mobile Wallet (Rocket)"].includes(paymentMethod)) {
+                        throw new Error("Select BANK, CASH, or Mobile Wallet (Rocket) before editing.");
                     }
 
                     if (!employeeNumbers.has(employeeNo)) {
@@ -6776,8 +6776,8 @@ if (slipEmployee) {
                     const month = monthInput.value;
                     const paymentMethod = salaryPaymentStatus.value;
 
-                    if (!["BANK", "CASH", "MOBILE WALLET"].includes(paymentMethod)) {
-                        throw new Error("Select BANK, CASH, or MOBILE WALLET.");
+                    if (!["BANK", "CASH", "Mobile Wallet (Rocket)"].includes(paymentMethod)) {
+                        throw new Error("Select BANK, CASH, or Mobile Wallet (Rocket).");
                     }
 
                     if (isEditingSalary &&
@@ -6924,8 +6924,8 @@ if (slipEmployee) {
                     const employeeNo = slipEmployee.value;
                     const month = slipMonth.value;
                     const paymentMethod = slipPaymentMethod.value;
-                    if (!["BANK", "CASH", "MOBILE WALLET"].includes(paymentMethod)) {
-                        throw new Error("Select BANK, CASH, or MOBILE WALLET.");
+                    if (!["BANK", "CASH", "Mobile Wallet (Rocket)"].includes(paymentMethod)) {
+                        throw new Error("Select BANK, CASH, or Mobile Wallet (Rocket).");
                     }
 
                     if (!employeeNumbers.has(employeeNo)) throw new Error("Select an employee.");
@@ -7202,7 +7202,7 @@ if (slipEmployee) {
     <div class="payslip-period-row">
         <p>For the Month of ${safe(monthName)}</p>
         <span class="payslip-status-label">Payment Method:</span>
-<span class="payslip-status">${String(record.payment_method || "BANK").toUpperCase() === "MOBILE WALLET" ? '<img class="rocket-payslip-logo" src="assets/icons/rocket-logo.png" alt="Rocket"> ' : String(record.payment_method || "BANK").toUpperCase() === "CASH" ? "৳ " : "🏛️ "}${safe(record.payment_method || "BANK")}</span>
+<span class="payslip-status">${String(record.payment_method || "BANK").toUpperCase() === "MOBILE WALLET (ROCKET)" ? '<img class="rocket-payslip-logo" src="assets/icons/rocket-logo.png" alt="Rocket"> ' : String(record.payment_method || "BANK").toUpperCase() === "CASH" ? "৳ " : "🏛️ "}${safe(record.payment_method || "BANK")}</span>
     </div>
 </div>
 <section class="payslip-section payslip-employee-section">
