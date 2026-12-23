@@ -130,6 +130,16 @@
 
         <button id="createNewEmployeeButton" type="button"><span class="dashboard-icon">➕<span class="dashboard-lock-icon" aria-label="Locked" title="Locked">🔒</span></span><span class="dashboard-label"><span class="dashboard-kicker">ADMIN ONLY</span><span class="dashboard-title">Create New Employee</span><span class="dashboard-subtitle">Add or Update Employee</span></span></button>
 
+<button id="employeeIdCardDashboardButton" type="button">
+    <span class="dashboard-icon">🪪</span>
+    <span class="dashboard-label">
+        <span class="dashboard-kicker">MAIN ADMIN ONLY</span>
+        <span class="dashboard-title">Employee ID Card</span>
+        <span class="dashboard-subtitle">Create & Print Employee ID Cards</span>
+    </span>
+</button>
+
+
         <button id="userManagementButton" type="button" hidden>
             <span class="dashboard-icon">👥</span>
             <span class="dashboard-label">
@@ -1165,6 +1175,88 @@ View Employee Details &amp; Edit
 
     <p id="employeePabxListStatus" role="status" aria-live="polite"></p>
     <div id="employeePabxListContent"></div>
+</div>
+
+
+<div id="employeeIdCardPage" class="create-employee-feature-page" style="display:none;">
+    <button type="button" id="employeeIdCardBackButton" class="create-employee-back-button">← Back</button>
+    <h1>Employee ID Card</h1>
+
+    <div class="id-card-controls">
+        <div class="id-card-source-buttons">
+            <button type="button" data-id-source="headoffice" class="active">Head Office</button>
+            <button type="button" data-id-source="factory">Factory</button>
+        </div>
+        <label for="employeeIdCardSearch">Search Employee by Name / ID</label>
+        <input id="employeeIdCardSearch" type="search"
+    placeholder="Enter Employee Name or ID"
+    autocomplete="off"
+    aria-autocomplete="list"
+    aria-controls="employeeIdCardSuggestions"
+    aria-expanded="false">
+<div id="employeeIdCardSuggestions"
+    class="id-card-suggestions"
+    role="listbox"
+    aria-label="Employee suggestions"
+    hidden></div>
+        <select id="employeeIdCardEmployee" aria-label="Select employee">
+            <option value="">Select an employee</option>
+        </select>
+        <p id="employeeIdCardStatus" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="employeeIdCardPreview" class="employee-id-card-preview" hidden>
+        <div class="employee-id-card-side employee-id-card-front">
+            <div class="id-card-accent"></div>
+            <div class="id-card-photo" id="idCardPhoto"></div>
+            <div class="id-card-name" id="idCardName"></div>
+            <div class="id-card-number" id="idCardNumber"></div>
+            <img class="id-card-logo" src="assets/logo/Dekko%20Legacy%20Group%20Logo.png" alt="Dekko Legacy Group">
+            <div class="id-card-bottom">
+                <div id="idCardQr" class="id-card-qr"></div>
+                <div class="id-card-blood" id="idCardBlood">
+                    <svg class="id-card-blood-drop" viewBox="0 0 64 80" aria-hidden="true">
+                        <path d="M34 3 C28 16 9 35 9 49 C9 64 20 75 34 75 C49 75 59 64 59 49 C59 35 41 16 36 3 C35 1 35 1 34 3Z" fill="#ed1c24"/>
+
+                        <text id="idCardBloodValue" x="35" y="57" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">O+</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="id-card-joining" id="idCardJoining"></div>
+        </div>
+
+        <div class="employee-id-card-side employee-id-card-back">
+            <div class="id-card-back-corner"></div>
+            <div class="id-card-nid">NID NO.: <span id="idCardNid">-</span></div>
+            <div class="id-card-phone" id="idCardPhone" hidden></div>
+            <div class="id-card-email" id="idCardEmail" hidden></div>
+
+            <div class="id-card-return-message">
+                If found, please return<br>
+                to the following address.
+            </div>
+
+            <div class="id-card-address-block">
+                <strong>DEKKO LEGACY GROUP</strong>
+                <span>Shimanto Shombhar (8th Floor),</span>
+                <span>Road No. 2, Dhanmondi,</span>
+                <span>Dhaka-1205, Bangladesh.</span>
+            </div>
+
+            <div class="id-card-emergency">
+                <strong>Emergency Contact : 09666774400</strong>
+                <span>ehra.dal@dekkolegacy.com</span>
+                <span>www.dekkolegacy.com</span>
+            </div>
+
+            <img class="id-card-signature" src="assets/logo/Authorized%20Signature.png" alt="Authorized Signature">
+            <div class="id-card-authority">Issuing Authority</div>
+        </div>
+    </div>
+
+    <div class="id-card-print-actions">
+        <button type="button" id="employeeIdCardPrintButton" disabled>Print / Save as PDF</button>
+    </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>

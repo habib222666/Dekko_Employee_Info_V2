@@ -2374,7 +2374,8 @@ function setEmployeeAdminPanelVisible(allowed) {
     const userManagementButton = document.getElementById("userManagementButton");
     if (userManagementButton) userManagementButton.hidden = !isAdmin;
     if (!isAdmin) {
-        const userManagementPage = document.getElementById("userManagementPage");
+        const userManagementPage = document.getElementById("userManagementPage",
+        "employeeIdCardPage");
         if (userManagementPage) userManagementPage.style.display = "none";
     }
 
@@ -2726,6 +2727,35 @@ async function restoreSavedAdminSession() {
     document.getElementById("addFactoryEmployeeMenuButton")?.addEventListener("click", () => openFeaturePage("addFactoryEmployeePage"));
     document.getElementById("employeePhotoUploadMenuButton")?.addEventListener("click", () => openFeaturePage("employeePhotoUploadPage"));
     document.getElementById("editExistingEmployeeMenuButton")?.addEventListener("click", () => openFeaturePage("editExistingEmployeePage"));
+
+    // Main Admin-only Employee ID Card page.
+    document.getElementById("employeeIdCardDashboardButton")?.addEventListener("click", async () => {
+        if (!accessToken) {
+            listPage.style.display = "none";
+            adminPage.style.display = "block";
+            window.scrollTo(0, 0);
+            return;
+        }
+        if (!(await verifyEmployeeAdminAccess())) {
+            alert("Only the Main Admin can access Employee ID Cards.");
+            return;
+        }
+        hideFeaturePages();
+        listPage.style.display = "none";
+        adminPage.style.display = "none";
+        document.getElementById("createEmployeeMenuPage").style.display = "none";
+        document.getElementById("employeeIdCardPage").style.display = "block";
+        window.loadEmployeeIdCardEmployees?.("headoffice");
+        window.scrollTo(0, 0);
+    });
+
+    document.getElementById("employeeIdCardBackButton")?.addEventListener("click", () => {
+        document.getElementById("employeeIdCardPage").style.display = "none";
+        listPage.style.display = "block";
+        window.scrollTo(0, 0);
+    });
+
+
 
     // Public PABX List access from Dashboard; Admin login is not required.
     document.getElementById("employeePabxDashboardButton")?.addEventListener("click", () => {
@@ -9705,4 +9735,298 @@ function renderTree() {
         editSection.hidden = true;
         editStatus.textContent = "";
     });
+})();
+
+
+/* =========================
+   EMPLOYEE ID CARD
+========================= */
+(function setupEmployeeIdCards() {
+    const page = document.getElementById("employeeIdCardPage");
+    if (!page) return;
+
+    const search = document.getElementById("employeeIdCardSearch");
+    const suggestions = document.getElementById("employeeIdCardSuggestions");
+    const select = document.getElementById("employeeIdCardEmployee");
+    const status = document.getElementById("employeeIdCardStatus");
+    const preview = document.getElementById("employeeIdCardPreview");
+    const printButton = document.getElementById("employeeIdCardPrintButton");
+    const sourceButtons = page.querySelectorAll("[data-id-source]");
+
+    let source = "headoffice";
+    let records = [];
+    let selectedEmployee = null;
+    let requestVersion = 0;
+
+    const escapeText = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+
+    function setStatus(message) {
+        status.textContent = message;
+    }
+
+    function hidePreview() {
+        preview.hidden = true;
+        printButton.disabled = true;
+        selectedEmployee = null;
+    }
+
+    async function loadEmployees(nextSource) {
+        if (!(await verifyEmployeeAdminAccess()) || !accessToken) {
+            setStatus("Main Admin access is required.");
+            return;
+        }
+
+        source = nextSource;
+        sourceButtons.forEach(button => {
+            button.classList.toggle("active", button.dataset.idSource === source);
+        });
+
+        hidePreview();
+        search.value = "";
+        suggestions.innerHTML = "";
+        suggestions.hidden = true;
+        search.setAttribute("aria-expanded", "false");
+        select.innerHTML = '<option value="">Select an employee</option>';
+        setStatus("Loading employees...");
+
+        const view = source === "factory"
+            ? "employee_directory_factory_public"
+            : "employee_directory_public";
+
+        try {
+            const response = await fetch(
+                `${SUPABASE_URL}/rest/v1/${view}?select=employee_no,employee_name,designation,company,department,phone_official,email_official,blood_group,joining_date,photo_path&order=employee_name.asc`,
+                {
+                    headers: {
+                        apikey: SUPABASE_KEY,
+                        Authorization: `Bearer ${accessToken}`
+                    }
+                }
+            );
+            if (!response.ok) throw new Error("Employee list could not be loaded.");
+            records = await response.json();
+
+            records.forEach(employee => {
+                const option = document.createElement("option");
+                option.value = String(employee.employee_no || "");
+                option.textContent = `${employee.employee_name || "Unknown"} (${employee.employee_no || "-"})`;
+                select.appendChild(option);
+            });
+
+            setStatus(`${records.length} employees loaded.`);
+
+            // Default Employee ID Card Preview
+            if (source === "headoffice") {
+                const defaultEmployee = records.find(
+                    employee => String(employee.employee_no) === "DAL003064"
+                );
+
+                if (defaultEmployee) {
+                    const employeeNo = String(defaultEmployee.employee_no);
+                    select.value = employeeNo;
+                    search.value = `${defaultEmployee.employee_name || ""} (${employeeNo})`;
+                    showEmployee(employeeNo);
+                }
+            }
+        } catch (error) {
+            records = [];
+            setStatus(error.message || "Unable to load employees.");
+        }
+    }
+
+    function filterEmployees() {
+        const query = search.value.trim().toLocaleLowerCase();
+        const filtered = records.filter(employee =>
+            String(employee.employee_name || "").toLocaleLowerCase().includes(query) ||
+            String(employee.employee_no || "").toLocaleLowerCase().includes(query)
+        );
+
+        select.innerHTML = '<option value="">Select an employee</option>';
+        filtered.forEach(employee => {
+            const option = document.createElement("option");
+            option.value = String(employee.employee_no || "");
+            option.textContent = `${employee.employee_name || "Unknown"} (${employee.employee_no || "-"})`;
+            select.appendChild(option);
+        });
+
+        renderSuggestions(filtered);
+    }
+
+    function renderSuggestions(filtered) {
+        suggestions.innerHTML = "";
+        const query = search.value.trim();
+
+        if (!query) {
+            suggestions.hidden = true;
+            search.setAttribute("aria-expanded", "false");
+            return;
+        }
+
+        filtered.slice(0, 8).forEach(employee => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "id-card-suggestion-item";
+            button.setAttribute("role", "option");
+
+            const name = document.createElement("strong");
+            name.textContent = employee.employee_name || "Unknown";
+
+            const number = document.createElement("small");
+            number.textContent = `ID: ${employee.employee_no || "-"}`;
+
+            button.append(name, number);
+            button.addEventListener("click", () => {
+                const employeeNo = String(employee.employee_no || "");
+                search.value = `${employee.employee_name || ""} (${employeeNo})`;
+                select.value = employeeNo;
+                suggestions.hidden = true;
+                search.setAttribute("aria-expanded", "false");
+                showEmployee(employeeNo);
+            });
+
+            suggestions.appendChild(button);
+        });
+
+        suggestions.hidden = filtered.length === 0;
+        search.setAttribute("aria-expanded", filtered.length ? "true" : "false");
+    }
+
+    async function showEmployee(employeeNo) {
+        hidePreview();
+        if (!employeeNo) return;
+
+        if (!(await verifyEmployeeAdminAccess())) {
+            setStatus("Main Admin access is required.");
+            return;
+        }
+
+        const employee = records.find(item =>
+            String(item.employee_no) === String(employeeNo)
+        );
+        if (!employee) return;
+
+        selectedEmployee = employee;
+        setStatus("Loading protected NID information...");
+
+        document.getElementById("idCardName").textContent = employee.employee_name || "-";
+        document.getElementById("idCardNumber").textContent = employee.employee_no || "-";
+        document.getElementById("idCardBloodValue").textContent = employee.blood_group || "—";
+        const joiningDate = employee.joining_date
+            ? (() => {
+                const d = new Date(employee.joining_date + "T00:00:00");
+                return Number.isNaN(d.getTime())
+                    ? employee.joining_date
+                    : [
+                        String(d.getDate()).padStart(2, "0"),
+                        String(d.getMonth() + 1).padStart(2, "0"),
+                        d.getFullYear()
+                    ].join("-");
+            })()
+            : "-";
+        document.getElementById("idCardJoining").textContent =
+            "JOINING DATE: " + joiningDate;
+        document.getElementById("idCardPhone").textContent =
+            "Official Phone: " + (employee.phone_official || "-");
+        document.getElementById("idCardEmail").textContent =
+            employee.email_official || "-";
+        document.getElementById("idCardNid").textContent = "-";
+
+        const photoContainer = document.getElementById("idCardPhoto");
+        photoContainer.innerHTML = typeof getPhoto === "function"
+            ? getPhoto(employee)
+            : '<div class="employee-photo-placeholder">No Photo</div>';
+
+        const photo = photoContainer.querySelector("img");
+        if (photo) {
+            photo.alt = "Employee Photo";
+            photo.onerror = () => {
+                photoContainer.textContent = "No Photo";
+            };
+        }
+
+        const qr = document.getElementById("idCardQr");
+        qr.innerHTML = "";
+        if (typeof QRCode === "undefined") {
+            setStatus("QR Code library is unavailable.");
+            return;
+        }
+        new QRCode(qr, {
+            text: "https://www.dekkolegacy.com/employees/" + encodeURIComponent(employee.employee_no),
+            width: 116,
+            height: 116,
+            correctLevel: QRCode.CorrectLevel.M
+        });
+
+        preview.hidden = false;
+
+        try {
+            const response = await fetch(
+                `${SUPABASE_URL}/functions/v1/admin-employee-private`,
+                {
+                    method: "POST",
+                    headers: {
+                        apikey: SUPABASE_KEY,
+                        Authorization: `Bearer ${accessToken}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        source,
+                        employee_no: String(employee.employee_no)
+                    })
+                }
+            );
+
+            if (!response.ok) throw new Error("Protected NID request failed.");
+            const result = await response.json();
+
+            if (
+                !result.success ||
+                !result.employee ||
+                String(result.employee.employee_no) !== String(employee.employee_no) ||
+                !selectedEmployee ||
+                String(selectedEmployee.employee_no) !== String(employee.employee_no)
+            ) {
+                throw new Error("NID information could not be verified.");
+            }
+
+            document.getElementById("idCardNid").textContent =
+                result.employee.nid || "-";
+            printButton.disabled = false;
+            setStatus("Employee ID Card is ready.");
+        } catch (error) {
+            document.getElementById("idCardNid").textContent = "Unavailable";
+            setStatus("NID could not be loaded. Check Main Admin access and try again.");
+        }
+    }
+
+    sourceButtons.forEach(button => {
+        button.addEventListener("click", () => loadEmployees(button.dataset.idSource));
+    });
+
+    search.addEventListener("input", filterEmployees);
+    search.addEventListener("keydown", event => {
+        if (event.key === "Enter" && !suggestions.hidden) {
+            const firstSuggestion = suggestions.querySelector("button");
+            if (firstSuggestion) {
+                event.preventDefault();
+                firstSuggestion.click();
+            }
+        }
+        if (event.key === "Escape") {
+            suggestions.hidden = true;
+            search.setAttribute("aria-expanded", "false");
+        }
+    });
+    select.addEventListener("change", () => {
+        suggestions.hidden = true;
+        search.setAttribute("aria-expanded", "false");
+        showEmployee(select.value);
+    });
+    printButton.addEventListener("click", () => {
+        if (selectedEmployee && !printButton.disabled) window.print();
+    });
+
+    window.loadEmployeeIdCardEmployees = loadEmployees;
 })();

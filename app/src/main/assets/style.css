@@ -13839,3 +13839,806 @@ html body #birthdayPage .birthday-hero-message {
 html body #birthdayPage .birthday-hero-message {
     margin-top: 50px !important;
 }
+
+/* CREATE EMPLOYEE MENU: IMPROVE BUTTON TEXT VISIBILITY IN DARK MODE */
+html[data-theme="dark"] body #createEmployeeMenu > button:nth-child(1) span:not(.create-employee-menu-icon),
+html[data-theme="dark"] body #createEmployeeMenu > button:nth-child(2) span:not(.create-employee-menu-icon) {
+    color: #f8fafc !important;
+}
+
+/* FACTORY EMPLOYEE PAGE: DARK MODE HEADING VISIBILITY */
+html[data-theme="dark"] body #addFactoryEmployeePage > h1 {
+    color: #f8fafc !important;
+}
+
+
+
+/* =========================
+   EMPLOYEE ID CARD
+========================= */
+#employeeIdCardPage .id-card-controls {
+    max-width: 620px;
+    margin: 0 auto 24px;
+    display: grid;
+    gap: 10px;
+}
+#employeeIdCardPage .id-card-source-buttons {
+    display: flex;
+    gap: 10px;
+}
+#employeeIdCardPage .id-card-source-buttons button,
+#employeeIdCardPage .id-card-print-actions button {
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 18px;
+    background: #17365d;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+#employeeIdCardPage .id-card-source-buttons button.active {
+    background: #2563eb;
+}
+#employeeIdCardPage #employeeIdCardSearch,
+#employeeIdCardPage #employeeIdCardEmployee {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+}
+#employeeIdCardPage .employee-id-card-preview {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 28px auto;
+}
+#employeeIdCardPage .employee-id-card-side {
+    position: relative;
+    width: 54mm;
+    height: 86mm;
+    flex: 0 0 54mm;
+    overflow: hidden;
+    box-sizing: border-box;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+#employeeIdCardPage .employee-id-card-front {
+    background: #fff;
+    border: 1px solid #24458f;
+    color: #24458f;
+    padding: 5mm 4mm 3mm;
+}
+#employeeIdCardPage .id-card-accent {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 4mm;
+    height: 32mm;
+    background: linear-gradient(to bottom, #24458f 0 78%, #ed1c24 78% 100%);
+}
+#employeeIdCardPage .id-card-photo {
+    width: 21mm;
+    height: 27mm;
+    margin: 0 auto 3mm;
+    border: 0.7mm solid #24458f;
+    border-radius: 0 !important;
+    overflow: hidden;
+    background: #f1f5f9;
+    box-sizing: border-box;
+}
+#employeeIdCardPage .id-card-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0 !important;
+}
+#employeeIdCardPage .id-card-name {
+    font-size: 10pt;
+    line-height: 1.2;
+    font-weight: 800;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+#employeeIdCardPage .id-card-number {
+    margin-top: 2mm;
+    font-size: 12pt;
+    letter-spacing: .5px;
+}
+#employeeIdCardPage .id-card-logo {
+    display: block;
+    width: 34mm;
+    height: 17mm;
+    object-fit: contain;
+    margin: 3mm auto 1mm;
+}
+#employeeIdCardPage .id-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-top: 1mm;
+}
+#employeeIdCardPage .id-card-qr {
+    width: 22mm;
+    height: 22mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#employeeIdCardPage .id-card-qr img,
+#employeeIdCardPage .id-card-qr canvas {
+    width: 22mm !important;
+    height: 22mm !important;
+}
+#employeeIdCardPage .id-card-blood {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 13mm;
+    height: 18mm;
+    color: #ed1c24;
+}
+#employeeIdCardPage .id-card-joining {
+    margin-top: 2mm;
+    font-size: 8pt;
+    letter-spacing: .2px;
+}
+#employeeIdCardPage .employee-id-card-back {
+    padding: 15mm 7mm 5mm;
+    color: #fff;
+    background-color: #193f94;
+    background-image:
+        repeating-linear-gradient(45deg, transparent 0 7px, rgba(255,255,255,.045) 7px 10px),
+        repeating-linear-gradient(-45deg, transparent 0 12px, rgba(255,255,255,.035) 12px 15px);
+}
+#employeeIdCardPage .id-card-back-corner {
+    position: absolute;
+    top: 11mm;
+    right: 7mm;
+    width: 9mm;
+    height: 9mm;
+    border-top: 3mm solid #ed1c24;
+    border-right: 3mm solid #ed1c24;
+}
+#employeeIdCardPage .id-card-nid {
+    font-size: 9pt;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+#employeeIdCardPage .id-card-contact,
+#employeeIdCardPage .id-card-email {
+    margin-top: 5mm;
+    font-size: 8pt;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+#employeeIdCardPage .id-card-signature {
+    display: block;
+    width: 30mm;
+    height: 13mm;
+    object-fit: contain;
+    margin: 13mm auto 1mm;
+    filter: brightness(0) invert(1);
+}
+#employeeIdCardPage .id-card-authority {
+    border-top: 1px solid #fff;
+    padding-top: 2mm;
+    font-size: 9pt;
+}
+#employeeIdCardPage .id-card-print-actions {
+    text-align: center;
+    margin: 20px 0;
+}
+#employeeIdCardPage .id-card-print-actions button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #employeeIdCardPage,
+    #employeeIdCardPage * {
+        visibility: visible !important;
+    }
+
+    #employeeIdCardPage {
+        display: block !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        background: #fff !important;
+    }
+
+    #employeeIdCardPage > h1,
+    #employeeIdCardPage > .create-employee-back-button,
+    #employeeIdCardPage .id-card-controls,
+    #employeeIdCardPage .id-card-print-actions {
+        display: none !important;
+    }
+
+    #employeeIdCardPage .employee-id-card-preview {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: flex-start !important;
+        gap: 5mm !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 10mm 0 0 !important;
+    }
+
+    #employeeIdCardPage .employee-id-card-side {
+        display: block !important;
+        flex: 0 0 54mm !important;
+        width: 54mm !important;
+        height: 86mm !important;
+        margin: 0 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+}
+
+/* Final ID card reference refinements */
+#employeeIdCardPage .id-card-blood-drop {
+    display: block;
+    width: 13mm;
+    height: 17mm;
+}
+
+#employeeIdCardPage .employee-id-card-back {
+    padding: 15mm 7mm 5mm;
+    background-color: #193f94;
+    background-image:
+        repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.055) 5px 8px),
+        repeating-linear-gradient(-45deg, transparent 0 10px, rgba(255,255,255,.045) 10px 13px);
+}
+
+#employeeIdCardPage .id-card-nid {
+    margin-top: 1mm;
+    font-size: 9pt;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+#employeeIdCardPage .id-card-contact,
+#employeeIdCardPage .id-card-email {
+    margin-top: 7mm;
+    font-size: 8pt;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#employeeIdCardPage .id-card-signature {
+    margin: 13mm auto 1mm;
+}
+
+/* ID Card: smaller QR and visible Joining Date */
+#employeeIdCardPage .id-card-qr {
+    width: 16mm;
+    height: 16mm;
+}
+
+#employeeIdCardPage .id-card-qr img,
+#employeeIdCardPage .id-card-qr canvas {
+    width: 16mm !important;
+    height: 16mm !important;
+}
+
+#employeeIdCardPage .id-card-bottom {
+    margin-top: 1mm;
+    align-items: center;
+}
+
+#employeeIdCardPage .id-card-blood-drop {
+    width: 11mm;
+    height: 14mm;
+}
+
+#employeeIdCardPage .id-card-joining {
+    position: absolute;
+    left: 4mm;
+    right: 3mm;
+    bottom: 2mm;
+    margin: 0;
+    font-size: 7.5pt;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+/* ID Card: final logo, QR and photo positioning */
+#employeeIdCardPage .id-card-photo {
+    transform: translateY(-2mm);
+}
+
+#employeeIdCardPage .id-card-logo {
+    width: 27mm;
+    height: 14mm;
+    max-height: 14mm;
+    margin: 3mm auto 1mm;
+    object-fit: contain;
+}
+
+#employeeIdCardPage .id-card-qr {
+    transform: translate(-1mm, -2mm);
+}
+
+
+/* ID Card: requested reference adjustments */
+#employeeIdCardPage .id-card-accent {
+    width: 2mm;
+    height: 33mm;
+}
+
+#employeeIdCardPage .id-card-name,
+#employeeIdCardPage .id-card-number {
+    position: relative;
+    top: -1mm;
+}
+
+#employeeIdCardPage .id-card-logo {
+    transform: translateY(-1.5mm);
+}
+
+#employeeIdCardPage .id-card-blood-drop {
+    display: block;
+    width: 11mm;
+    height: 14mm;
+}
+
+
+/* ID Card: final fine positioning */
+#employeeIdCardPage .id-card-photo {
+    border-width: 0.3mm;
+}
+
+#employeeIdCardPage .id-card-number {
+    top: -2mm;
+}
+
+#employeeIdCardPage .id-card-qr {
+    transform: translate(-2mm, -2mm);
+}
+
+#employeeIdCardPage .id-card-blood {
+    transform: translateX(1mm);
+}
+
+#employeeIdCardPage .id-card-blood-drop {
+    width: 10mm;
+    height: 13mm;
+}
+
+
+/* ID Card: Blood Group, logo and QR final adjustments */
+#employeeIdCardPage .id-card-blood {
+    transform: translateX(2mm);
+}
+
+#employeeIdCardPage .id-card-logo {
+    transform: translateY(-2.5mm);
+}
+
+#employeeIdCardPage .id-card-qr {
+    width: 16mm;
+    height: 16mm;
+    transform: translate(-2mm, -2mm);
+}
+
+#employeeIdCardPage .id-card-qr img,
+#employeeIdCardPage .id-card-qr canvas {
+    width: 16mm !important;
+    height: 16mm !important;
+}
+
+
+/* ID Card: photo size, photo zoom and Blood Group refinements */
+#employeeIdCardPage .id-card-photo {
+    width: 23mm;
+    height: 29mm;
+}
+
+#employeeIdCardPage .id-card-photo img {
+    object-fit: contain;
+}
+
+#employeeIdCardPage .id-card-blood {
+    transform: translateX(4mm);
+}
+
+#employeeIdCardPage #idCardBloodValue {
+    font-weight: 900 !important;
+}
+
+
+/* Employee ID Card: Search suggestions */
+#employeeIdCardPage .id-card-suggestions {
+    display: grid;
+    gap: 0;
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+    z-index: 20;
+}
+
+#employeeIdCardPage .id-card-suggestions[hidden] {
+    display: none !important;
+}
+
+#employeeIdCardPage .id-card-suggestion-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-bottom: 1px solid #e2e8f0;
+    border-radius: 0;
+    background: #fff;
+    color: #17365d;
+    text-align: left;
+    cursor: pointer;
+}
+
+#employeeIdCardPage .id-card-suggestion-item:last-child {
+    border-bottom: 0;
+}
+
+#employeeIdCardPage .id-card-suggestion-item:hover {
+    background: #eff6ff;
+}
+
+#employeeIdCardPage .id-card-suggestion-item strong {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#employeeIdCardPage .id-card-suggestion-item small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* ID Card: Photo fit and QR/Blood Group upward adjustment */
+#employeeIdCardPage .id-card-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+#employeeIdCardPage .id-card-qr {
+    transform: translate(-2mm, -4mm);
+}
+
+#employeeIdCardPage .id-card-blood {
+    transform: translate(4mm, -2mm);
+}
+
+/* ID Card: Blood Group text extra bold */
+#employeeIdCardPage #idCardBloodValue {
+    font-weight: 900 !important;
+    font-family: Arial, sans-serif;
+}
+
+/* ID Card Back: permanent return address and emergency details */
+#employeeIdCardPage .employee-id-card-back {
+    padding: 5mm 6mm 3mm !important;
+    text-align: center;
+}
+
+#employeeIdCardPage .id-card-nid {
+    margin: 0 0 1.5mm;
+    text-align: left;
+}
+
+#employeeIdCardPage .id-card-return-message {
+    font-size: 6.5pt;
+    line-height: 1.35;
+    margin-bottom: 2mm;
+}
+
+#employeeIdCardPage .id-card-address-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5mm;
+    font-size: 6.2pt;
+    line-height: 1.25;
+    margin-bottom: 2mm;
+}
+
+#employeeIdCardPage .id-card-address-block strong {
+    font-size: 7pt;
+    margin-bottom: 0.5mm;
+}
+
+#employeeIdCardPage .id-card-emergency {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7mm;
+    font-size: 6.2pt;
+    line-height: 1.25;
+}
+
+#employeeIdCardPage .id-card-emergency strong {
+    font-size: 6.3pt;
+}
+
+#employeeIdCardPage .id-card-signature {
+    margin: 2mm auto 0;
+}
+
+/* ID Card Back: center align and move all text 10mm down */
+#employeeIdCardPage .employee-id-card-back {
+    text-align: center !important;
+}
+
+#employeeIdCardPage .employee-id-card-back .id-card-nid,
+#employeeIdCardPage .employee-id-card-back .id-card-return-message,
+#employeeIdCardPage .employee-id-card-back .id-card-address-block,
+#employeeIdCardPage .employee-id-card-back .id-card-emergency,
+#employeeIdCardPage .employee-id-card-back .id-card-authority {
+    position: relative;
+    top: 10mm;
+    text-align: center !important;
+}
+
+#employeeIdCardPage .employee-id-card-back .id-card-address-block,
+#employeeIdCardPage .employee-id-card-back .id-card-emergency {
+    align-items: center;
+}
+
+/* ID Card Back: final typography, spacing and signature refinements */
+
+/* Smaller NID text */
+#employeeIdCardPage .employee-id-card-back .id-card-nid {
+    font-size: 7.5pt !important;
+    margin-bottom: 2mm;
+}
+
+/* Thinner red border */
+#employeeIdCardPage .employee-id-card-back .id-card-back-corner {
+    border-width: 0.5mm !important;
+}
+
+/* Return message slightly lower */
+#employeeIdCardPage .employee-id-card-back .id-card-return-message {
+    top: 11mm !important;
+    margin-bottom: 3mm;
+}
+
+/* More gap before DEKKO LEGACY GROUP */
+#employeeIdCardPage .employee-id-card-back .id-card-address-block {
+    top: 11mm !important;
+    margin-top: 2mm;
+}
+
+/* Keep emergency details aligned */
+#employeeIdCardPage .employee-id-card-back .id-card-emergency {
+    top: 11mm !important;
+}
+
+/* Signature positioning */
+#employeeIdCardPage .employee-id-card-back .id-card-signature {
+    display: block;
+    position: relative;
+    width: 22mm;
+    max-height: 10mm;
+    object-fit: contain;
+    margin: 3mm auto 0 !important;
+}
+
+/* Issuing Authority below signature */
+#employeeIdCardPage .employee-id-card-back .id-card-authority {
+    top: 12mm !important;
+    margin-top: 2mm;
+    text-align: center !important;
+}
+
+/* ID Card Back: lower signature and authority, shorter line */
+#employeeIdCardPage .employee-id-card-back .id-card-signature {
+    margin-top: 7mm !important;
+}
+
+#employeeIdCardPage .employee-id-card-back .id-card-authority {
+    top: 16mm !important;
+    width: 28mm;
+    margin: 2mm auto 0 !important;
+    border-top: 1px solid #fff;
+    padding-top: 2mm;
+    text-align: center !important;
+    box-sizing: border-box;
+}
+
+
+/* ID Card Back: precise signature and authority positioning */
+#employeeIdCardPage .employee-id-card-back .id-card-signature {
+    transform: translateY(4mm) !important;
+}
+
+#employeeIdCardPage .employee-id-card-back .id-card-authority {
+    top: 12mm !important;
+    width: 28mm !important;
+    margin: 2mm auto 0 !important;
+}
+
+
+/* ID Card Back: lower signature and slightly thicker red border */
+#employeeIdCardPage .employee-id-card-back .id-card-signature {
+    transform: translateY(7mm) !important;
+}
+
+#employeeIdCardPage .employee-id-card-back .id-card-back-corner {
+    border-width: 0.7mm !important;
+}
+
+
+/* ID Card Back: final signature and red border adjustment */
+#employeeIdCardPage .employee-id-card-back .id-card-signature {
+    transform: translateY(10mm) !important;
+}
+
+#employeeIdCardPage .employee-id-card-back .id-card-back-corner {
+    border-width: 2mm !important;
+}
+
+
+/* ID Card: FuturaLT font family */
+@font-face {
+    font-family: "FuturaLT";
+    src: url("fonts/FuturaLT.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "FuturaLT";
+    src: url("fonts/FuturaLT-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+#employeeIdCardPage .employee-id-card-side {
+    font-family: "FuturaLT", sans-serif !important;
+}
+
+
+/* ID Card: Explicit FuturaLT and FuturaLT-Bold fonts */
+@font-face {
+    font-family: "FuturaLT";
+    src: url("fonts/FuturaLT.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "FuturaLT-Bold";
+    src: url("fonts/FuturaLT-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+#employeeIdCardPage .employee-id-card-side {
+    font-family: "FuturaLT", sans-serif !important;
+}
+
+#employeeIdCardPage .id-card-name {
+    font-family: "FuturaLT-Bold", sans-serif !important;
+    font-weight: 700 !important;
+}
+
+
+/* ID Card: Apply FuturaLT to all text on both sides */
+#employeeIdCardPage .employee-id-card-side,
+#employeeIdCardPage .employee-id-card-side * {
+    font-family: "FuturaLT", sans-serif !important;
+}
+
+/* Employee Name: smaller and bold */
+#employeeIdCardPage .id-card-name {
+    font-family: "FuturaLT-Bold", sans-serif !important;
+    font-size: 9pt !important;
+    font-weight: 700 !important;
+}
+
+/* Employee ID Card - Final Typography */
+#employeeIdCardPage .id-card-name {
+    font-family: "FuturaLT-Bold", sans-serif !important;
+    font-size: 8pt !important;
+    font-weight: 700 !important;
+}
+#employeeIdCardPage .id-card-number {
+    font-family: "FuturaLT", sans-serif !important;
+    font-size: 10pt !important;
+}
+#employeeIdCardPage .id-card-joining {
+    font-family: "FuturaLT", sans-serif !important;
+    font-size: 7.5pt !important;
+}
+#employeeIdCardPage #idCardBloodValue {
+    font-family: "FuturaLT-Bold", sans-serif !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+#employeeIdCardPage .id-card-nid {
+    font-family: "FuturaLT-Bold", sans-serif !important;
+    font-size: 6pt !important;
+    font-weight: 700 !important;
+}
+#employeeIdCardPage .id-card-return-message {
+    font-family: "FuturaLT", sans-serif !important;
+    font-size: 8pt !important;
+}
+#employeeIdCardPage .id-card-address-block {
+    font-family: "FuturaLT", sans-serif !important;
+    font-size: 6.5pt !important;
+}
+#employeeIdCardPage .id-card-address-block strong {
+    font-family: "FuturaLT-Bold", sans-serif !important;
+    font-size: 6.5pt !important;
+    font-weight: 700 !important;
+}
+#employeeIdCardPage .id-card-emergency,
+#employeeIdCardPage .id-card-emergency span {
+    font-family: "FuturaLT", sans-serif !important;
+    font-size: 6.5pt !important;
+}
+#employeeIdCardPage .id-card-emergency strong {
+    font-family: "FuturaLT", sans-serif !important;
+    font-size: 6.5pt !important;
+}
+#employeeIdCardPage .id-card-authority {
+    font-family: "FuturaLT", sans-serif !important;
+    font-size: 7pt !important;
+}
+
+/* ID Card - Latest requested adjustments */
+#employeeIdCardPage .id-card-nid {
+    font-family: "FuturaLT-Bold", sans-serif !important;
+    font-size: 5pt !important;
+    font-weight: 700 !important;
+}
+
+#employeeIdCardPage .id-card-emergency strong {
+    font-family: "FuturaLT", sans-serif !important;
+    font-size: 6.5pt !important;
+    font-weight: 400 !important;
+}
+
+#employeeIdCardPage .id-card-return-message {
+    margin-bottom: 5mm !important;
+}
+
+#employeeIdCardPage .id-card-authority {
+    top: 8mm !important;
+}
+
+
+/* Move Issuing Authority text and line slightly upward */
+#employeeIdCardPage .id-card-authority {
+    top: 6mm !important;
+}
