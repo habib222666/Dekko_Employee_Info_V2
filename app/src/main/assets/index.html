@@ -562,7 +562,17 @@
 
 <div id="birthdayPage" style="display:none;">
 <button id="birthdayBackButton">← Back</button>
-<h1>🎂 Birthday</h1>
+<div class="birthday-hero">
+    <h1 class="birthday-hero-heading">
+        <span class="birthday-hero-happy">HAPPY</span>
+        <span class="birthday-hero-birthday-row">
+            <span class="birthday-hero-decoration" aria-hidden="true">🎉</span>
+            <span class="birthday-hero-script">Birthday</span>
+            <span class="birthday-hero-decoration" aria-hidden="true">🎂</span>
+        </span>
+    </h1>
+    <p class="birthday-hero-message">Wishing you a memorable birthday filled with<br>joy and wonderful moments.</p>
+</div>
 
 <div class="pabx-source-buttons birthday-source-buttons">
     <button type="button" id="headOfficeBirthdayButton">Head Office</button>
@@ -976,64 +986,134 @@ View Employee Details &amp; Edit
 
 
 <div id="userManagementPage" class="create-employee-feature-page" style="display:none;">
+
     <div class="user-management-header">
         <button type="button" id="userManagementBackButton" class="create-employee-back-button">← Back</button>
-        <h1>User Management</h1>
+        <div class="user-management-title-area">
+            <h1>User Management</h1>
+            <p>Manage user accounts, roles, and module access permissions</p>
+        </div>
     </div>
 
-    <section class="user-management-section">
-        <h2>Create New User</h2>
-        <form id="userManagementCreateForm">
-            <label for="managedUserEmail">Email Address</label>
-            <input type="email" id="managedUserEmail" required autocomplete="off">
+    <div class="user-management-stats">
+        <div class="user-management-stat-card">
+            <div><span>TOTAL ACCOUNTS</span><strong id="userManagementTotalCount">0</strong></div>
+            <span class="user-management-stat-icon">♧</span>
+        </div>
+        <div class="user-management-stat-card">
+            <div><span>ACTIVE USERS</span><strong id="userManagementActiveCount">0</strong></div>
+            <span class="user-management-stat-icon active">✓</span>
+        </div>
+        <div class="user-management-stat-card">
+            <div><span>INACTIVE USERS</span><strong id="userManagementInactiveCount">0</strong></div>
+            <span class="user-management-stat-icon inactive">×</span>
+        </div>
+        <div class="user-management-stat-card">
+            <div><span>ADMINISTRATORS</span><strong id="userManagementAdminCount">0</strong></div>
+            <span class="user-management-stat-icon admin">♢</span>
+        </div>
+    </div>
 
-            <label for="managedUserPassword">Initial Password</label>
-            <input type="password" id="managedUserPassword" required minlength="8" autocomplete="new-password">
+    <div class="user-management-layout">
 
-            <label for="managedUserRole">User Role</label>
-            <select id="managedUserRole" required>
-                <option value="editor">Editor</option>
-                <option value="viewer">Viewer</option>
-            </select>
+        <section class="user-management-section user-management-existing">
+            <div class="user-management-list-heading">
+                <div>
+                    <h2>Existing Users</h2>
+                    <p id="userManagementListStatus" role="status" aria-live="polite">Loading users...</p>
+                </div>
+                <div class="user-management-filters">
+                    <div class="user-management-status-filter">
+                        <button type="button" class="active" data-user-filter="all">All</button>
+                        <button type="button" data-user-filter="active">Active</button>
+                        <button type="button" data-user-filter="inactive">Inactive</button>
+                    </div>
+                </div>
+            </div>
 
-            <h3>Permissions</h3>
-            <label><input type="checkbox" id="newUserSalaryAccess"> Salary Access</label>
-            <label><input type="checkbox" id="newUserHolidayAccess"> Holiday Access</label>
-            <label><input type="checkbox" id="newUserOrganogramAccess" checked> Organogram Access</label>
-            <label><input type="checkbox" id="newUserCreateEmployeeAccess"> Create New Employee Access</label>
+            <div class="user-management-search-row">
+                <input type="search" id="userManagementSearch" placeholder="Search by email address..." aria-label="Search users">
+                <select id="userManagementRoleFilter" aria-label="Filter by role">
+                    <option value="all">All Roles</option>
+                    <option value="admin">Admin</option>
+                    <option value="editor">Editor</option>
+                    <option value="viewer">Viewer</option>
+                </select>
+            </div>
 
-            <button type="submit" id="createManagedUserButton">Create User</button>
-            <p id="userManagementCreateStatus" role="status" aria-live="polite"></p>
-        </form>
-    </section>
+            <div class="user-management-table-heading">
+                <span>USER ACCOUNT</span>
+                <span>ROLE &amp; STATUS</span>
+                <span>MODULE PERMISSIONS</span>
+                <span>ACTIONS</span>
+            </div>
 
-    <section class="user-management-section">
-        <h2>Existing Users</h2>
-        <p id="userManagementListStatus" role="status" aria-live="polite"></p>
-        <div id="userManagementList"></div>
-    </section>
+            <div id="userManagementList"></div>
+        </section>
 
-    <section class="user-management-section" id="managedUserEditSection" hidden>
+        <section class="user-management-section user-management-create">
+            <div class="user-management-create-heading">
+                <span class="user-management-create-icon">♙</span>
+                <div>
+                    <h2>Create New User</h2>
+                    <p>Provision credentials &amp; access rights</p>
+                </div>
+            </div>
+
+            <form id="userManagementCreateForm">
+                <label for="managedUserEmail">Email Address <span>*</span></label>
+                <input type="email" id="managedUserEmail" required autocomplete="off" placeholder="name.dal@dekkolegacy.com">
+
+                <div class="user-management-password-label">
+                    <label for="managedUserPassword">Initial Password <span>*</span></label>
+                    <button type="button" id="managedUserAutoPassword">✧ Auto-generate</button>
+                </div>
+                <input type="password" id="managedUserPassword" required minlength="8" autocomplete="new-password" placeholder="Enter temporary password">
+
+                <label for="managedUserRole">User Role</label>
+                <select id="managedUserRole" required>
+                    <option value="editor">Editor</option>
+                    <option value="viewer">Viewer</option>
+                </select>
+
+                <div class="user-management-permissions-heading">
+                    <h3>Permissions</h3>
+                    <span>Module Access</span>
+                </div>
+
+                <div class="user-management-permissions">
+                    <label><span class="permission-icon">▣</span><span>Salary Access</span><input type="checkbox" id="newUserSalaryAccess"></label>
+                    <label><span class="permission-icon">▦</span><span>Holiday Access</span><input type="checkbox" id="newUserHolidayAccess"></label>
+                    <label><span class="permission-icon">♧</span><span>Organogram Access</span><input type="checkbox" id="newUserOrganogramAccess" checked></label>
+                    <label><span class="permission-icon">♙</span><span>Create New Employee Access</span><input type="checkbox" id="newUserCreateEmployeeAccess"></label>
+                </div>
+
+                <button type="submit" id="createManagedUserButton" class="user-management-submit">⊕ Create User</button>
+                <p id="userManagementCreateStatus" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+    </div>
+
+    <section class="user-management-section user-management-edit-section" id="managedUserEditSection" hidden>
         <h2>Edit User</h2>
         <p id="managedUserEditEmail"></p>
         <input type="hidden" id="managedUserEditId">
-
         <label for="managedUserEditRole">User Role</label>
         <select id="managedUserEditRole">
             <option value="editor">Editor</option>
             <option value="viewer">Viewer</option>
         </select>
-
         <h3>Permissions</h3>
         <label><input type="checkbox" id="editUserSalaryAccess"> Salary Access</label>
         <label><input type="checkbox" id="editUserHolidayAccess"> Holiday Access</label>
         <label><input type="checkbox" id="editUserOrganogramAccess"> Organogram Access</label>
         <label><input type="checkbox" id="editUserCreateEmployeeAccess"> Create New Employee Access</label>
-
         <button type="button" id="saveManagedUserButton">Save Changes</button>
         <button type="button" id="cancelManagedUserEditButton">Cancel</button>
         <p id="userManagementEditStatus" role="status" aria-live="polite"></p>
     </section>
+
 </div>
 
 <div id="addHeadOfficeEmployeePage" class="create-employee-feature-page" style="display:none;">
@@ -1106,10 +1186,43 @@ View Employee Details &amp; Edit
         </button>
 
     <div id="salaryManagement" style="display:none;">
+        <div id="salarySourcePicker" class="salary-source-selection">
+            <button type="button" class="salary-source-card" data-salary-source="headoffice">
+                <span class="salary-source-icon">🏢</span>
+                <strong>Head Office</strong>
+                <span>Monthly Pay Slip Generator</span>
+                <span>Manual Salary Entry &amp; Adjustment</span>
+            </button>
+
+            <button type="button" class="salary-source-card" data-salary-source="factory">
+                <span class="salary-source-icon">🏭</span>
+                <strong>Factory</strong>
+                <span>Monthly Pay Slip Generator</span>
+                <span>Manual Salary Entry &amp; Adjustment</span>
+            </button>
+            <button type="button" class="salary-source-card" data-salary-summary-source="headoffice">
+                <span class="salary-source-icon">📊</span>
+                <strong>Head Office Last Month Salary Record</strong>
+                <span>Previous Month Salary Summary</span>
+            </button>
+
+            <button type="button" class="salary-source-card" data-salary-summary-source="factory">
+                <span class="salary-source-icon">📊</span>
+                <strong>Factory Last Month Salary Record</strong>
+                <span>Previous Month Salary Summary</span>
+            </button>
+        </div>
+
+        <div id="salarySourceWorkspace" style="display:none;">
+            <button type="button" id="salarySourceBackButton" class="salary-source-back-button">
+                ← Back to Salary Sections
+            </button>
+            <h2 id="salarySelectedHeading" class="salary-selected-heading"></h2>
+
         <div class="admin-card">
             <h2>Monthly Pay Slip Generator</h2>
             <div class="payslip-filter-row">
-  <div class="payslip-filter-field">
+    <div class="payslip-filter-field">
 <label for="paySlipEmployeeSearch">Employee</label>
             <div class="salary-entry-field payslip-employee-field">
                 <input type="text" id="paySlipEmployeeSearch"
@@ -1124,19 +1237,19 @@ View Employee Details &amp; Edit
                 <option value="">Select employee</option>
             </select>
 
-              </div>
-  <div class="payslip-filter-field">
+                </div>
+    <div class="payslip-filter-field">
 <label for="paySlipYear">Year</label>
             <select id="paySlipYear" aria-label="Pay slip year"></select>
 
-              </div>
-  <div class="payslip-filter-field">
+                </div>
+    <div class="payslip-filter-field">
 <label for="paySlipPaymentMethod">Payment Method</label>
-<select id="paySlipPaymentMethod" aria-label="Pay slip payment method">
-    <option value="BANK" selected>BANK</option>
-    <option value="CASH">CASH</option>
-    <option value="MOBILE WALLET">MOBILE WALLET</option>
-</select>  </div>
+            <select id="paySlipPaymentMethod" aria-label="Pay slip payment method">
+                <option value="BANK" selected>BANK</option>
+                <option value="CASH">CASH</option>
+                <option value="Mobile Wallet (Rocket)">Mobile Wallet (Rocket)</option>
+            </select>    </div>
 </div>
 
 <label>Salary Month</label>
@@ -1145,9 +1258,7 @@ View Employee Details &amp; Edit
             <input type="month" id="paySlipMonth" required
                    style="display:none;" aria-hidden="true" tabindex="-1">
 
-            
-
-<button id="viewPaySlipButton" type="button">View Pay Slip</button>
+            <button id="viewPaySlipButton" type="button">View Pay Slip</button>
             <button id="printPaySlipButton" type="button"
                     style="display:none;">Print Pay Slip</button>
             <div id="paySlipResult"></div>
@@ -1222,11 +1333,6 @@ View Employee Details &amp; Edit
 
         <label for="othersAllowance">Others Allowance</label>
         <input type="text" inputmode="decimal" id="othersAllowance" min="0" step="0.01" required value="0">
-        <label for="bankPayableSalary">Bank Payable Salary</label>
-        <input type="text" inputmode="decimal" id="bankPayableSalary" min="0" step="0.01" value="0">
-
-        <label for="cashPayableSalary">Cash Payable Salary</label>
-        <input type="text" inputmode="decimal" id="cashPayableSalary" min="0" step="0.01" value="0">
 
         <div class="salary-breakdown-total">
             <strong>Total Earnings:</strong>
@@ -1284,12 +1390,12 @@ View Employee Details &amp; Edit
                     <div class="salary-payment-options">
                         <button type="button" class="salary-payment-option active" data-payment="BANK" aria-pressed="true" title="Bank Transfer" aria-label="Bank Transfer"><svg class="payment-method-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18L12 3 3 9Z M5 10v8 M9 10v8 M15 10v8 M19 10v8 M3 20h18 M2 22h20"/></svg><span>Bank Transfer</span></button>
                         <button type="button" class="salary-payment-option" data-payment="CASH" aria-pressed="false" title="Cash" aria-label="Cash"><svg class="payment-method-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9h.01M18 15h.01"/></svg><span>Cash</span></button>
-                        <button type="button" class="salary-payment-option" data-payment="MOBILE WALLET" aria-pressed="false" title="Mobile Banking" aria-label="Mobile Banking"><img class="rocket-payment-logo" src="assets/icons/rocket-logo.png" alt="Rocket"><span>Mobile Banking</span></button>
+                        <button type="button" class="salary-payment-option" data-payment="Mobile Wallet (Rocket)" aria-pressed="false" title="Mobile Wallet (Rocket)" aria-label="Mobile Wallet (Rocket)"><img class="rocket-payment-logo" src="assets/icons/rocket-logo.png" alt="Rocket"><span>Mobile Wallet (Rocket)</span></button>
                     </div>
                     <select id="salaryPublishStatus" aria-hidden="true" tabindex="-1" style="display:none;">
                         <option value="BANK" selected>BANK</option>
                         <option value="CASH">CASH</option>
-    <option value="MOBILE WALLET">MOBILE WALLET</option>
+    <option value="Mobile Wallet (Rocket)">Mobile Wallet (Rocket)</option>
                     </select>
                 </div>
 
@@ -1309,14 +1415,49 @@ View Employee Details &amp; Edit
             </form>
             <p id="salarySaveStatus" role="status" aria-live="polite"></p>
         </div>
-
-
-
-
-
-
-</div>
+        </div>
     </div>
+    </div>
+
+<div id="salaryLastMonthSummary" style="display:none;">
+    <button type="button" id="salarySummaryBackButton" class="salary-source-back-button">
+        ← Back to Salary Sections
+    </button>
+    <h2 id="salarySummaryHeading" class="salary-selected-heading">Last Month Salary Record</h2>
+    <div class="admin-card salary-summary-card">
+        <h3 id="salarySummaryMonth"></h3>
+        <p id="salarySummaryStatus" role="status" aria-live="polite">Loading salary records...</p>
+        <div class="salary-summary-search-wrap">
+            <label for="salarySummarySearch">Search by Employee Name / ID</label>
+            <div class="salary-summary-search-controls">
+                <input type="search" id="salarySummarySearch"
+                    placeholder="Enter Employee Name / ID" autocomplete="off">
+                <button type="button" id="salarySummarySearchClear">Clear</button>
+            </div>
+        </div>
+        <div class="salary-summary-table-wrap">
+            <table class="salary-summary-table">
+                <thead>
+                    <tr>
+                        <th>Sl.</th>
+                        <th>Department</th>
+                        <th>Employee ID</th>
+                        <th>Employee Name</th>
+                        <th>Designation</th>
+                        <th>BANK</th>
+                        <th>CASH</th>
+                        <th>Mobile Wallet (Rocket)</th>
+                        <th>Total Salary</th>
+                        <th>Salary Month</th>
+                    </tr>
+                </thead>
+                <tbody id="salarySummaryTableBody"></tbody>
+                <tfoot id="salarySummaryTableFoot"></tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
 <div id="paySlipPage" style="display:none;">
 
     <div class="payslip-print-container">
@@ -1341,7 +1482,6 @@ View Employee Details &amp; Edit
     </div>
 
     <div id="paySlipPageContent"></div>
-</div>
 </div>
 
 

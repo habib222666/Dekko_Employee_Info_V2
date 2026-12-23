@@ -13632,3 +13632,210 @@ html body #salaryPage #salaryEntryForm .salary-component-group h3 {
     justify-self: end;
 }
 
+
+/* MOBILE: HIDE USER ROLE/STATUS AND MODULE PERMISSIONS COLUMNS */
+@media (max-width: 600px) {
+    #userManagementList .managed-user-role-status,
+    #userManagementList .managed-user-permissions {
+        display: none !important;
+    }
+}
+
+
+/* MOBILE: HIDE ROLE, STATUS AND ALL MODULE PERMISSION CONTENT */
+@media (max-width: 1100px) {
+    #userManagementList .managed-user-role-status,
+    #userManagementList .managed-user-permissions {
+        display: none !important;
+    }
+}
+
+
+/* MOBILE: SHOW ONLY USER ACCOUNT AND ACTIONS */
+@media (max-width: 600px) {
+    #userManagementPage .user-management-table-heading {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(145px, auto) !important;
+        gap: 10px;
+        align-items: center;
+    }
+
+    #userManagementPage .user-management-table-heading > :nth-child(2),
+    #userManagementPage .user-management-table-heading > :nth-child(3) {
+        display: none !important;
+    }
+
+    #userManagementPage .user-management-table-heading > :first-child {
+        text-align: left;
+        justify-self: start;
+    }
+
+    #userManagementPage .user-management-table-heading > :last-child {
+        text-align: right;
+        justify-self: end;
+    }
+
+    #userManagementList .managed-user-row {
+        grid-template-columns: minmax(0, 1fr) minmax(145px, auto) !important;
+        gap: 10px;
+        align-items: center;
+    }
+
+    #userManagementList .managed-user-account {
+        min-width: 0;
+    }
+
+    #userManagementList .managed-user-actions {
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        white-space: nowrap;
+    }
+}
+
+
+/* BIRTHDAY PAGE: TRANSPARENT HAPPY BIRTHDAY HERO HEADING */
+html body #birthdayPage .birthday-hero {
+    width: 100%;
+    margin: 18px auto 26px;
+    padding: 0;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-align: center;
+}
+
+html body #birthdayPage .birthday-hero-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin: 0 !important;
+    padding: 0;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #111827 !important;
+    text-align: center;
+}
+
+html body #birthdayPage .birthday-hero-happy {
+    display: block;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(28px, 5.5vw, 38px) !important;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 2px;
+    color: #111827 !important;
+}
+
+html body #birthdayPage .birthday-hero-script {
+    display: block;
+    margin-top: -2px;
+    font-family: "BrittanySignature", cursive !important;
+    font-size: clamp(48px, 9vw, 68px) !important;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #111827 !important;
+}
+
+html body #birthdayPage .birthday-hero-message {
+    max-width: 620px;
+    margin: 14px auto 0 !important;
+    padding: 0;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #111827 !important;
+    font-family: Arial, sans-serif;
+    font-size: clamp(15px, 3vw, 21px);
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+}
+
+html[data-theme="dark"] body #birthdayPage .birthday-hero-happy,
+html[data-theme="dark"] body #birthdayPage .birthday-hero-script,
+html[data-theme="dark"] body #birthdayPage .birthday-hero-message {
+    color: #f8fafc !important;
+}
+
+@media (max-width: 600px) {
+    html body #birthdayPage .birthday-hero {
+        margin: 16px auto 22px;
+    }
+
+    html body #birthdayPage .birthday-hero-message {
+        padding: 0 8px;
+    }
+}
+
+
+/* BIRTHDAY HERO: SIDE DECORATIONS AND COMPACT HAPPY TEXT */
+html body #birthdayPage .birthday-hero-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 2.5vw, 22px);
+    width: 100%;
+}
+
+html body #birthdayPage .birthday-hero-heading {
+    flex: 0 1 auto;
+}
+
+html body #birthdayPage .birthday-hero-happy {
+    font-size: clamp(23px, 4.5vw, 31px) !important;
+    line-height: 1;
+    transform: translateY(-5px);
+}
+
+html body #birthdayPage .birthday-hero-decoration {
+    flex: 0 0 auto;
+    font-size: clamp(25px, 5vw, 38px);
+    line-height: 1;
+}
+
+html body #birthdayPage .birthday-hero-message {
+    margin-top: 10px !important;
+}
+
+
+/* BIRTHDAY HERO: DECORATIONS BESIDE BIRTHDAY ONLY */
+html body #birthdayPage .birthday-hero-birthday-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 2vw, 18px);
+}
+
+html body #birthdayPage .birthday-hero-birthday-row .birthday-hero-script {
+    display: inline-block;
+    margin-top: 0;
+}
+
+html body #birthdayPage .birthday-hero-birthday-row .birthday-hero-decoration {
+    flex: 0 0 auto;
+    font-size: clamp(25px, 5vw, 38px);
+    line-height: 1;
+}
+
+/* BIRTHDAY HERO: MOVE WISHING MESSAGE LOWER */
+html body #birthdayPage .birthday-hero-message {
+    margin-top: 25px !important;
+}
+
+/* BIRTHDAY HERO: REDUCE GAP BELOW WISHING MESSAGE */
+html body #birthdayPage .birthday-hero {
+    margin-bottom: 10px !important;
+}
+
+html body #birthdayPage .birthday-hero-message {
+    margin-bottom: 0 !important;
+}
+
+/* BIRTHDAY HERO: MOVE WISHING MESSAGE FURTHER DOWN */
+html body #birthdayPage .birthday-hero-message {
+    margin-top: 50px !important;
+}

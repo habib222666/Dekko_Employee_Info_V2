@@ -1379,6 +1379,7 @@
     }
 }
 
+
 /* PAYSLIP HEADER REDESIGN - NOV 2026 */
 
 .professional-payslip .payslip-company {
@@ -1665,20 +1666,19 @@
     }
 }
 
-
-/* ANDROID PAYSLIP LOGO ABOVE COMPANY NAME - LEFT ALIGNED */
-.professional-payslip .payslip-company {
+/* ANDROID APP ONLY - PAYSLIP LOGO ABOVE COMPANY NAME */
+html.dekko-android-app .professional-payslip .payslip-company {
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
     justify-content: flex-start !important;
     min-height: 0 !important;
     height: auto !important;
-    padding: 2px 0 7px !important;
-    gap: 2px !important;
+    padding: 3px 0 7px !important;
+    gap: 3px !important;
 }
 
-.professional-payslip .payslip-company-logo {
+html.dekko-android-app .professional-payslip .payslip-company-logo {
     position: static !important;
     transform: none !important;
     display: block !important;
@@ -1690,43 +1690,117 @@
     margin: 0 0 2px !important;
 }
 
-.professional-payslip .payslip-company-text {
+html.dekko-android-app .professional-payslip .payslip-company-text {
     width: 100% !important;
     padding: 0 !important;
     text-align: left !important;
 }
 
-.professional-payslip .payslip-company-text h2,
-.professional-payslip .payslip-company-text p {
+html.dekko-android-app .professional-payslip .payslip-company-text h2,
+html.dekko-android-app .professional-payslip .payslip-company-text p {
     text-align: left !important;
 }
 
-@media (max-width: 600px) {
-    .professional-payslip .payslip-company-logo {
-        width: 115px !important;
-        max-height: 40px !important;
-    }
-}
-
 @media print {
-    .professional-payslip .payslip-company {
+    html.dekko-android-app .professional-payslip .payslip-company {
         min-height: 0 !important;
         height: auto !important;
-        padding: 2px 0 7px !important;
     }
 
-    .professional-payslip .payslip-company-logo {
+    html.dekko-android-app .professional-payslip .payslip-company-logo {
         position: static !important;
         transform: none !important;
-        width: 130px !important;
-        height: auto !important;
-        max-height: 46px !important;
     }
 }
 
-/* PAYSLIP: ANDROID 7PX SPACING AND CENTERED HEADER */
+
+/* ANDROID PAYSLIP: SCALE THE ORIGINAL DESKTOP LAYOUT AS ONE UNIT */
+html.dekko-android-app #paySlipPage.android-payslip-scaled {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+}
+html.dekko-android-app #paySlipPage.android-payslip-scaled #paySlipPageContent {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+}
+html.dekko-android-app #paySlipPage.android-payslip-scaled .android-payslip-scale-frame {
+    width: 780px !important;
+    max-width: none !important;
+    transform-origin: top left;
+}
+html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip {
+    width: 780px !important;
+    max-width: 780px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Native Android printing uses the full-size Web Payslip design */
+@media print {
+    html.dekko-android-app #paySlipPage.android-payslip-scaled {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+    html.dekko-android-app #paySlipPage.android-payslip-scaled #paySlipPageContent {
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+    html.dekko-android-app #paySlipPage.android-payslip-scaled .android-payslip-scale-frame {
+        width: 780px !important;
+        transform: none !important;
+        transform-origin: top left !important;
+    }
+    html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip {
+        width: 780px !important;
+        max-width: 780px !important;
+        margin: 0 auto !important;
+    }
+    html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip .payslip-company {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 80px !important;
+        height: auto !important;
+        padding: 2px 0 3px !important;
+        gap: 0 !important;
+    }
+    html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip .payslip-company-logo {
+        position: absolute !important;
+        left: 0 !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        width: 100px !important;
+        height: 100px !important;
+        max-height: none !important;
+        margin: 0 !important;
+    }
+    html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip .payslip-company-text {
+        width: 100% !important;
+        padding: 0 4px !important;
+        text-align: center !important;
+    }
+    html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip .payslip-company-text h2,
+    html.dekko-android-app #paySlipPage.android-payslip-scaled .professional-payslip .payslip-company-text p {
+        text-align: center !important;
+    }
+}
+
+
+/* PAYSLIP: CONSISTENT 7PX LEFT/RIGHT TEXT SPACING */
 .professional-payslip table th,
-.professional-payslip table td,
+.professional-payslip table td {
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+}
+
 .professional-payslip .payslip-detail,
 .professional-payslip .payslip-net,
 .professional-payslip .payslip-section h4,
@@ -1736,22 +1810,17 @@
     padding-right: 7px !important;
 }
 
-.professional-payslip .payslip-company {
+/* ANDROID PAYSLIP HEADER: CENTER COMPANY DETAILS */
+html.dekko-android-app .professional-payslip .payslip-company {
     align-items: center !important;
 }
 
-.professional-payslip .payslip-company-logo {
-    object-position: center center !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-}
-
-.professional-payslip .payslip-company-text {
+html.dekko-android-app .professional-payslip .payslip-company-text {
     text-align: center !important;
 }
 
-.professional-payslip .payslip-company-text h2,
-.professional-payslip .payslip-company-text p {
+html.dekko-android-app .professional-payslip .payslip-company-text h2,
+html.dekko-android-app .professional-payslip .payslip-company-text p {
     text-align: center !important;
 }
 
@@ -2846,6 +2915,123 @@
     font-weight: 900 !important;
 }
 
+/* PAYSLIP PRINT BUTTONS: PRINTER + PDF ICONS WITH LABEL */
+#paySlipPage .payslip-page-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: normal;
+    text-align: center;
+}
+
+#paySlipPage .payslip-action-icons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+#paySlipPage .payslip-action-icons svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+#paySlipPage .payslip-action-divider {
+    font-size: 15px;
+    line-height: 1;
+}
+
+
+/* PAYSLIP DARK MODE: HEADING AND NET PAY COLORS */
+@media screen {
+    html[data-theme="dark"] .professional-payslip .payslip-heading h3 {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+    }
+
+    html[data-theme="dark"] .professional-payslip .payslip-net {
+        background-color: transparent !important;
+        color: #000000 !important;
+    }
+
+    html[data-theme="dark"] .professional-payslip .payslip-net span,
+    html[data-theme="dark"] .professional-payslip .payslip-net strong {
+        color: #000000 !important;
+    }
+}
+
+/* DARK MODE PAYSLIP COLORS — SCREEN ONLY */
+@media screen {
+    html[data-theme="dark"] body #paySlipPage .professional-payslip .payslip-heading h3 {
+        background: #000000 !important;
+        background-color: #000000 !important;
+        color: #ffffff !important;
+    }
+
+    html[data-theme="dark"] body #paySlipPage .professional-payslip .payslip-net,
+    html[data-theme="dark"] body #paySlipPage .professional-payslip .payslip-net span,
+    html[data-theme="dark"] body #paySlipPage .professional-payslip .payslip-net strong {
+        background: transparent !important;
+        background-color: transparent !important;
+        color: #000000 !important;
+    }
+}
+
+/* DARK MODE PAYSLIP: SCREEN AND PRINT COLOR CORRECTION */
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip,
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-heading h3 {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-info-table th,
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-info-table td,
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-table tbody td {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-table thead th,
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-table tfoot td,
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-section h4 {
+    background: #f3f7fc !important;
+    background-color: #f3f7fc !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-net {
+    background: #f3f7fc !important;
+    background-color: #f3f7fc !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-net span,
+html[data-theme="dark"] body #paySlipPageContent .professional-payslip .payslip-net strong {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
 
 
 /* DOUBLE PAYSLIP PRINT: INCREASE SECTION HEADING SIZE */
@@ -2869,6 +3055,158 @@
         color: #000000 !important;
         -webkit-text-fill-color: #000000 !important;
     }
+}
+
+
+/* NET PAY + WORDS: ONE SHARED BOX FOR VIEW AND PRINT */
+#paySlipPage .professional-payslip .payslip-net-summary {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-top: 14px !important;
+    padding: 0 !important;
+    border: 1px solid #000000 !important;
+    border-radius: 8px !important;
+    background: #f3f7fc !important;
+    overflow: hidden !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}
+
+#paySlipPage .professional-payslip .payslip-net-summary .payslip-net {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 9px 12px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #000000 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-net-summary .payslip-net span,
+#paySlipPage .professional-payslip .payslip-net-summary .payslip-net strong {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+#paySlipPage .professional-payslip .payslip-net-summary .payslip-words {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    border: 0 !important;
+    border-top: 1px solid #000000 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+#paySlipPage .professional-payslip .payslip-net-summary .payslip-words p {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #000000 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Keep the shared box identical in print output */
+@media print {
+    #paySlipPage .professional-payslip .payslip-net-summary {
+        border: 1px solid #000000 !important;
+        background: #f3f7fc !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    #paySlipPage .professional-payslip .payslip-net-summary .payslip-words {
+        border-top: 1px solid #000000 !important;
+    }
+}
+
+/* SQUARE CORNERS FOR PAYSLIP HEADING AND NET PAY BOX */
+.professional-payslip .payslip-section h4,
+#paySlipPage .professional-payslip .payslip-net-summary {
+    border-radius: 0 !important;
+}
+
+/* RESTORE ORIGINAL ROUNDED TABLE CORNERS */
+.professional-payslip .payslip-info-table,
+.professional-payslip .payslip-table {
+    border-radius: 8px !important;
+}
+
+/* DEEP BLUE LEFT ACCENT FOR PAYSLIP BOXES */
+.professional-payslip .payslip-info-table,
+.professional-payslip .payslip-table,
+.professional-payslip .payslip-section h4,
+#paySlipPage .professional-payslip .payslip-net-summary {
+    border-left: 5px solid #17365D !important;
+}
+
+/* MATCH PAYSLIP VIEW DESIGN IN PRINT - KEEP EXISTING ZOOM */
+
+@media print {
+
+    /* Rounded employee information and salary tables */
+    html body #paySlipPage .professional-payslip .payslip-info-table,
+    html body #paySlipPage .professional-payslip .payslip-table {
+        border-radius: 8px !important;
+        border-left: 5px solid #17365D !important;
+    }
+
+    /* Square section headings with deep blue left accent */
+    html body #paySlipPage .professional-payslip .payslip-section h4 {
+        border-radius: 0 !important;
+        border-left: 5px solid #17365D !important;
+    }
+
+    /* Shared NET PAY and In Words box */
+    html body #paySlipPage .professional-payslip .payslip-net-summary {
+        border: 1px solid #000000 !important;
+        border-left: 5px solid #17365D !important;
+        border-radius: 0 !important;
+        background: #f3f7fc !important;
+        overflow: hidden !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    html body #paySlipPage .professional-payslip .payslip-net-summary .payslip-words {
+        border-top: 1px solid #000000 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+    }
+}
+
+/* REMOVE EXTRA BLUE SHADE BELOW TABLES */
+#paySlipPage .professional-payslip .payslip-info-table,
+#paySlipPage .professional-payslip .payslip-table {
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+/* REMARKS BOX - MATCH OTHER SQUARE SHADED BOXES */
+#paySlipPage .professional-payslip .payslip-remarks {
+    border: 1px solid #000000 !important;
+    border-left: 5px solid #17365D !important;
+    border-radius: 0 !important;
+    background: #f3f7fc !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+}
+
+#paySlipPage .professional-payslip .payslip-remarks p {
+    background: transparent !important;
+    color: #000000 !important;
 }
 
 
@@ -3001,4 +3339,223 @@ html body #paySlipPage .professional-payslip .payslip-net-summary {
     box-sizing: border-box !important;
     print-color-adjust: exact !important;
     -webkit-print-color-adjust: exact !important;
+}
+
+
+/* Salary Management: Head Office / Factory source selection */
+#salaryManagement {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+#salarySelectedWorkspace {
+    width: 100%;
+}
+
+#salarySelectedWorkspace > .admin-card {
+    width: 100%;
+    max-width: 100%;
+    margin: 12px auto;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.salary-source-selection {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    margin: 18px auto;
+}
+
+.salary-source-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 190px;
+    padding: 24px 18px;
+    border: 1px solid #d5deea;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #17365D;
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    box-shadow: 0 3px 12px rgba(23, 54, 93, 0.08);
+}
+
+.salary-source-card strong {
+    font-size: 22px;
+    color: #17365D;
+}
+
+.salary-source-card span {
+    font-size: 14px;
+}
+
+.salary-source-card .salary-source-icon {
+    font-size: 36px;
+}
+
+.salary-source-card:hover {
+    border-color: #17365D;
+    box-shadow: 0 5px 16px rgba(23, 54, 93, 0.14);
+}
+
+.salary-source-back-button {
+    display: inline-block;
+    margin: 4px 0 12px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 7px;
+    background: #17365D;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.salary-selected-heading {
+    margin: 8px 0 16px;
+    color: #17365D;
+}
+
+html[data-theme="dark"] #salaryLastMonthSummary .salary-selected-heading {
+    color: #93c5fd !important;
+}
+
+@media (max-width: 600px) {
+    .salary-source-selection {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .salary-source-card {
+        min-height: 160px;
+        padding: 18px 14px;
+    }
+
+    #salarySelectedWorkspace > .admin-card {
+        padding: 12px;
+    }
+}
+
+
+/* Salary Summary Search and Clear */
+.salary-summary-search-wrap {
+    margin: 16px 0 18px;
+}
+
+.salary-summary-search-wrap label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.salary-summary-search-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.salary-summary-search-controls input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.salary-summary-search-controls button {
+    width: 84px;
+    min-width: 84px;
+    height: 44px;
+    border: 0;
+    border-radius: 6px;
+    background: #0f766e;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .salary-summary-search-controls {
+        gap: 8px;
+    }
+
+    .salary-summary-search-controls input {
+        font-size: 14px;
+    }
+}
+
+/* Last Month Salary Summary */
+.salary-summary-card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.salary-summary-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.salary-summary-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.salary-summary-table th,
+.salary-summary-table td {
+    padding: 11px 10px;
+    border: 1px solid #dbe2ea;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.salary-summary-table th {
+    background: #17365D;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.salary-summary-table tbody tr:nth-child(even) {
+    background: #f5f8fc;
+}
+
+.salary-summary-table .salary-summary-amount {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.salary-summary-table .salary-summary-total {
+    font-weight: 700;
+    color: #17365D;
+}
+
+.salary-summary-table .salary-summary-grand-total td {
+    background: #e8eef6;
+    color: #17365D;
+    font-weight: 800;
+    border-top: 2px solid #17365D;
+}
+
+@media (max-width: 600px) {
+    #salaryLastMonthSummary .salary-summary-card {
+        padding: 12px;
+    }
+
+    .salary-summary-table th,
+    .salary-summary-table td {
+        padding: 9px 8px;
+        font-size: 12px;
+    }
 }
