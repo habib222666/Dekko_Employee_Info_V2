@@ -14854,3 +14854,32 @@ html body #departmentHeader > button#employeeIdCardDashboardButton[hidden] {
     background-position: center !important;
     background-repeat: no-repeat !important;
 }
+
+/* Employee ID Card - Android PDF side-by-side print layout */
+@media print {
+    #employeeIdCardPage #employeeIdCardPreview.employee-id-card-preview {
+        display: grid !important;
+        grid-template-columns: 54mm 54mm !important;
+        grid-template-rows: 86mm !important;
+        column-gap: 5mm !important;
+        row-gap: 0 !important;
+        justify-content: center !important;
+        align-items: start !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 10mm 0 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    #employeeIdCardPage #employeeIdCardPreview .employee-id-card-side {
+        display: block !important;
+        width: 54mm !important;
+        min-width: 54mm !important;
+        max-width: 54mm !important;
+        height: 86mm !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+}
