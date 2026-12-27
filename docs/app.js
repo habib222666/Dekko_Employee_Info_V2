@@ -10036,7 +10036,14 @@ function renderTree() {
         showEmployee(select.value);
     });
     printButton.addEventListener("click", () => {
-        if (selectedEmployee && !printButton.disabled) window.print();
+        if (!selectedEmployee || printButton.disabled) return;
+
+        if (window.AndroidEmployeeIdCardPrint &&
+            typeof window.AndroidEmployeeIdCardPrint.printEmployeeIdCard === "function") {
+            window.AndroidEmployeeIdCardPrint.printEmployeeIdCard();
+        } else {
+            window.print();
+        }
     });
 
     window.loadEmployeeIdCardEmployees = loadEmployees;
