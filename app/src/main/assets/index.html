@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LIVE TEST - Employee App</title>
-<link rel="stylesheet" href="style.css?v=20261214paymentfix2">
+<link rel="stylesheet" href="style.css?v=20261227idcardauthority2">
 <link rel="stylesheet" href="salary-layout.css?v=20261210printblacktextv1">
 <link rel="stylesheet" href="theme.css?v=20261214payslipseparate1">
 
@@ -130,7 +130,7 @@
 
         <button id="createNewEmployeeButton" type="button"><span class="dashboard-icon">➕<span class="dashboard-lock-icon" aria-label="Locked" title="Locked">🔒</span></span><span class="dashboard-label"><span class="dashboard-kicker">ADMIN ONLY</span><span class="dashboard-title">Create New Employee</span><span class="dashboard-subtitle">Add or Update Employee</span></span></button>
 
-<button id="employeeIdCardDashboardButton" type="button">
+<button id="employeeIdCardDashboardButton" type="button" hidden>
     <span class="dashboard-icon">🪪</span>
     <span class="dashboard-label">
         <span class="dashboard-kicker">MAIN ADMIN ONLY</span>
@@ -1179,8 +1179,10 @@ View Employee Details &amp; Edit
 
 
 <div id="employeeIdCardPage" class="create-employee-feature-page" style="display:none;">
-    <button type="button" id="employeeIdCardBackButton" class="create-employee-back-button">← Back</button>
-    <h1>Employee ID Card</h1>
+    <div class="id-card-page-header">
+        <button type="button" id="employeeIdCardBackButton" class="create-employee-back-button">← Back</button>
+        <h1>Employee ID Card</h1>
+    </div>
 
     <div class="id-card-controls">
         <div class="id-card-source-buttons">
@@ -1250,7 +1252,7 @@ View Employee Details &amp; Edit
             </div>
 
             <img class="id-card-signature" src="assets/logo/Authorized%20Signature.png" alt="Authorized Signature">
-            <div class="id-card-authority">Issuing Authority</div>
+            <div class="id-card-authority"><span>Issuing Authority</span></div>
         </div>
     </div>
 

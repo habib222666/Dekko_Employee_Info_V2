@@ -14026,11 +14026,6 @@ html[data-theme="dark"] body #addFactoryEmployeePage > h1 {
     margin: 13mm auto 1mm;
     filter: brightness(0) invert(1);
 }
-#employeeIdCardPage .id-card-authority {
-    border-top: 1px solid #fff;
-    padding-top: 2mm;
-    font-size: 9pt;
-}
 #employeeIdCardPage .id-card-print-actions {
     text-align: center;
     margin: 20px 0;
@@ -14395,13 +14390,10 @@ html[data-theme="dark"] body #addFactoryEmployeePage > h1 {
 /* ID Card Back: center align and move all text 10mm down */
 #employeeIdCardPage .employee-id-card-back {
     text-align: center !important;
-}
-
-#employeeIdCardPage .employee-id-card-back .id-card-nid,
+}#employeeIdCardPage .employee-id-card-back .id-card-nid,
 #employeeIdCardPage .employee-id-card-back .id-card-return-message,
 #employeeIdCardPage .employee-id-card-back .id-card-address-block,
-#employeeIdCardPage .employee-id-card-back .id-card-emergency,
-#employeeIdCardPage .employee-id-card-back .id-card-authority {
+#employeeIdCardPage .employee-id-card-back .id-card-emergency {
     position: relative;
     top: 10mm;
     text-align: center !important;
@@ -14452,38 +14444,15 @@ html[data-theme="dark"] body #addFactoryEmployeePage > h1 {
     margin: 3mm auto 0 !important;
 }
 
-/* Issuing Authority below signature */
-#employeeIdCardPage .employee-id-card-back .id-card-authority {
-    top: 12mm !important;
-    margin-top: 2mm;
-    text-align: center !important;
-}
-
 /* ID Card Back: lower signature and authority, shorter line */
 #employeeIdCardPage .employee-id-card-back .id-card-signature {
     margin-top: 7mm !important;
-}
-
-#employeeIdCardPage .employee-id-card-back .id-card-authority {
-    top: 16mm !important;
-    width: 28mm;
-    margin: 2mm auto 0 !important;
-    border-top: 1px solid #fff;
-    padding-top: 2mm;
-    text-align: center !important;
-    box-sizing: border-box;
 }
 
 
 /* ID Card Back: precise signature and authority positioning */
 #employeeIdCardPage .employee-id-card-back .id-card-signature {
     transform: translateY(4mm) !important;
-}
-
-#employeeIdCardPage .employee-id-card-back .id-card-authority {
-    top: 12mm !important;
-    width: 28mm !important;
-    margin: 2mm auto 0 !important;
 }
 
 
@@ -14611,10 +14580,6 @@ html[data-theme="dark"] body #addFactoryEmployeePage > h1 {
     font-family: "FuturaLT", sans-serif !important;
     font-size: 6.5pt !important;
 }
-#employeeIdCardPage .id-card-authority {
-    font-family: "FuturaLT", sans-serif !important;
-    font-size: 7pt !important;
-}
 
 /* ID Card - Latest requested adjustments */
 #employeeIdCardPage .id-card-nid {
@@ -14633,12 +14598,259 @@ html[data-theme="dark"] body #addFactoryEmployeePage > h1 {
     margin-bottom: 5mm !important;
 }
 
-#employeeIdCardPage .id-card-authority {
-    top: 8mm !important;
+/* Employee ID Card - Final requested adjustments */
+
+#employeeIdCardPage .id-card-name {
+    transform: translateY(-2px);
+}
+
+#employeeIdCardPage .id-card-number {
+    transform: translateY(-2px);
+}
+
+#employeeIdCardPage .id-card-logo {
+    transform: translateY(calc(-2.5mm - 2px));
+}
+
+@media print {
+    #employeeIdCardPage {
+        border: 0 !important;
+        outline: 0 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+    }
+
+    #employeeIdCardPage > .create-employee-back-button,
+    #employeeIdCardPage > h1,
+    #employeeIdCardPage .id-card-controls,
+    #employeeIdCardPage .id-card-print-actions {
+        display: none !important;
+    }
+
+    #employeeIdCardPage .employee-id-card-preview {
+        border: 0 !important;
+        outline: 0 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+    }
+}
+
+/* Employee ID Card - Latest QR, Joining Date and Print Fix */
+
+#employeeIdCardPage .id-card-qr {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+}
+
+#employeeIdCardPage .id-card-qr img,
+#employeeIdCardPage .id-card-qr canvas {
+    width: 40px !important;
+    height: 40px !important;
+    max-width: 40px !important;
+    max-height: 40px !important;
+}
+
+#employeeIdCardPage .id-card-joining {
+    transform: translateY(2px) !important;
+}
+
+@media print {
+    #employeeIdCardPage,
+    #employeeIdCardPage.create-employee-feature-page {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        background-image: none !important;
+        border-radius: 0 !important;
+    }
+
+    #employeeIdCardPage::before,
+    #employeeIdCardPage::after {
+        display: none !important;
+        content: none !important;
+    }
+
+    #employeeIdCardBackButton,
+    #employeeIdCardPage > .create-employee-back-button,
+    #employeeIdCardPage > h1,
+    #employeeIdCardPage .id-card-controls,
+    #employeeIdCardPage .id-card-print-actions {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    #employeeIdCardPage .employee-id-card-preview {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        background-image: none !important;
+    }
+}
+
+/* Employee ID Card - Final Position and Size Adjustments */
+
+#employeeIdCardPage .id-card-name,
+#employeeIdCardPage .id-card-number {
+    transform: translateY(-4px) !important;
+}
+
+#employeeIdCardPage .id-card-logo {
+    transform: translateY(calc(-2.5mm - 4px)) !important;
+}
+
+#employeeIdCardPage .id-card-blood-drop {
+    height: 11mm !important;
+}
+
+#employeeIdCardPage .id-card-qr {
+    width: 44px !important;
+    height: 44px !important;
+    flex: 0 0 44px !important;
+}
+
+#employeeIdCardPage .id-card-qr img,
+#employeeIdCardPage .id-card-qr canvas {
+    width: 44px !important;
+    height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+}
+
+/* Employee ID Card - Header Container and QR Size */
+
+#employeeIdCardPage .id-card-page-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#employeeIdCardPage .id-card-page-header h1 {
+    margin: 0;
+}
+
+#employeeIdCardPage .id-card-qr {
+    width: 48px !important;
+    height: 48px !important;
+    flex: 0 0 48px !important;
+}
+
+#employeeIdCardPage .id-card-qr img,
+#employeeIdCardPage .id-card-qr canvas {
+    width: 48px !important;
+    height: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
+}
+
+@media print {
+    #employeeIdCardPage .id-card-page-header {
+        display: none !important;
+    }
+}
+
+/* Employee ID Card - Back Side Final Adjustments */
+
+#employeeIdCardPage .employee-id-card-back .id-card-nid {
+    font-size: 4.5pt !important;
+}
+
+/* EMPLOYEE ID CARD - UNIQUE ORANGE ACCENT */
+html body #departmentHeader > button#employeeIdCardDashboardButton {
+    --module-color: #FF953D !important;
+}
+
+/* Keep Employee ID Card hidden after admin logout */
+html body #departmentHeader > button#employeeIdCardDashboardButton[hidden] {
+    display: none !important;
+}
+
+/* ID Card Back - NID and Issuing Authority Final Adjustment */
+#employeeIdCardPage .employee-id-card-back .id-card-nid {
+    font-size: 5pt !important;
+}
+
+/* ID Card Back - Final NID Size and Issue Line Position */
+#employeeIdCardPage .employee-id-card-back .id-card-nid {
+    font-size: 5.5pt !important;
+}
+
+/* ID Card Back - Separate Signature from Issuing Authority */
+#employeeIdCardPage .employee-id-card-back .id-card-signature {
+    transform: translateY(2mm) !important;
+}
+
+/* ID Card Back - Signature Size Refinement */
+#employeeIdCardPage .employee-id-card-back .id-card-signature {
+    width: 18mm !important;
+    max-height: 8mm !important;
+    transform: translateY(2mm) !important;
+}
+
+/* ID Card Back - Restore Signature Size and Move Down */
+#employeeIdCardPage .employee-id-card-back .id-card-signature {
+    width: 22mm !important;
+    max-height: 10mm !important;
+    transform: translateY(5mm) !important;
+}
+
+/* ID Card Back - Move Signature Further Down */
+#employeeIdCardPage .employee-id-card-back .id-card-signature {
+    transform: translateY(8mm) !important;
+}
+
+/* ID Card Back - Move Signature Further Down */
+#employeeIdCardPage .employee-id-card-back .id-card-signature {
+    transform: translateY(12mm) !important;
+}
+
+/* ID CARD BACK - ISSUING AUTHORITY AT LOWER CARD POSITION */
+#employeeIdCardPage .employee-id-card-back .id-card-authority {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 4mm !important;
+    top: auto !important;
+    transform: translateX(-50%) !important;
+    width: 28mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: 7pt !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+}
+
+#employeeIdCardPage .employee-id-card-back .id-card-authority span {
+    display: block;
+    position: static !important;
+    margin-top: 6px !important;
+}
+
+#employeeIdCardPage .employee-id-card-back .id-card-authority::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-top: 1px solid #fff;
 }
 
 
-/* Move Issuing Authority text and line slightly upward */
-#employeeIdCardPage .id-card-authority {
-    top: 6mm !important;
+/* ID Card Back - Move Return Message Slightly Down */
+#employeeIdCardPage .employee-id-card-back .id-card-return-message {
+    top: 12mm !important;
+}
+
+
+/* ID CARD BACK - PNG DESIGN OVER BLUE BACKGROUND */
+#employeeIdCardPage .employee-id-card-back {
+    background-color: #193f94 !important;
+    background-image: url("assets/logo/Back%20Part-ID%20Card.png") !important;
+    background-size: 100% 100% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
 }

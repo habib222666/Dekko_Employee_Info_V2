@@ -129,6 +129,10 @@ function updateDashboardAdminState() {
     const adminBtn = document.getElementById("adminButton");
     const salaryBtn = document.getElementById("salaryButton");
     const createBtn = document.getElementById("createNewEmployeeButton");
+    const employeeIdCardButton = document.getElementById("employeeIdCardDashboardButton");
+    const isMainAdmin = Boolean(accessToken && employeeAccessRole === "admin");
+    if (employeeIdCardButton) employeeIdCardButton.hidden = !isMainAdmin;
+
 
     const unlocked = Boolean(accessToken);
 
@@ -2373,6 +2377,13 @@ function setEmployeeAdminPanelVisible(allowed) {
     const isEditor = Boolean(allowed && employeeAccessRole === "editor");
     const userManagementButton = document.getElementById("userManagementButton");
     if (userManagementButton) userManagementButton.hidden = !isAdmin;
+    const employeeIdCardButton = document.getElementById("employeeIdCardDashboardButton");
+    if (employeeIdCardButton) employeeIdCardButton.hidden = !isAdmin;
+
+    if (!isAdmin) {
+        const employeeIdCardPage = document.getElementById("employeeIdCardPage");
+        if (employeeIdCardPage) employeeIdCardPage.style.display = "none";
+    }
     if (!isAdmin) {
         const userManagementPage = document.getElementById("userManagementPage",
         "employeeIdCardPage");

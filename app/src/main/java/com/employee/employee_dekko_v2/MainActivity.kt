@@ -463,6 +463,14 @@ class MainActivity : AppCompatActivity() {
                             return true;
                         }
 
+                        // Handle Android Back inside Employee ID Card.
+                        const employeeIdCardPage = document.getElementById('employeeIdCardPage');
+                        if (employeeIdCardPage && employeeIdCardPage.style.display !== 'none') {
+                            const back = document.getElementById('employeeIdCardBackButton');
+                            if (back) back.click();
+                            return true;
+                        }
+
                         const createEmployeeMenuPage = document.getElementById('createEmployeeMenuPage');
                         if (createEmployeeMenuPage && createEmployeeMenuPage.style.display !== 'none') {
                             const back = document.getElementById('createEmployeeMenuBackButton');
