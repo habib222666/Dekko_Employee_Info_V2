@@ -719,7 +719,7 @@ function showDepartmentCards() {
 
         card.innerHTML = `
             <span class="department-name">
-                ${department}
+                ${window.DekkoLanguage?.translateDepartment(department) || department}
             </span>
             <span class="department-count">
                 ${departments[department].length} Employees
@@ -732,7 +732,7 @@ function showDepartmentCards() {
 
             searchInput.value = "";
 
-            departmentPageTitle.textContent = department;
+            departmentPageTitle.textContent = window.DekkoLanguage?.translateDepartment(department) || department;
 
             departmentCards.style.display = "none";
             departmentEmployeeList.innerHTML = "";
@@ -757,8 +757,8 @@ function showDepartmentCards() {
                     <div class="employee-card-top">
                         ${getPhoto(employee)}
                         <div class="employee-card-info">
-                            <h3>${employee.employee_name || "-"}</h3>
-                            <p>${employee.designation || "-"}</p>
+                            <h3>${window.DekkoLanguage?.translateEmployeeName(employee.employee_name || "-") || employee.employee_name || "-"}</h3>
+                            <p>${window.DekkoLanguage?.translateDesignation(employee.designation || "-") || employee.designation || "-"}</p>
                             <span>${employee.employee_no || "-"}</span>
                         </div>
                     </div>
@@ -886,8 +886,8 @@ async function showFavoriteEmployees() {
                     <div class="employee-card-top">
                         ${getPhoto(employee)}
                         <div class="employee-card-info">
-                            <h3>${employee.employee_name || "-"}</h3>
-                            <p>${employee.designation || "-"}</p>
+                            <h3>${window.DekkoLanguage?.translateEmployeeName(employee.employee_name || "-") || employee.employee_name || "-"}</h3>
+                            <p>${window.DekkoLanguage?.translateDesignation(employee.designation || "-") || employee.designation || "-"}</p>
                             <span>${employee.employee_no || "-"}</span>
                         </div>
                     </div>
@@ -994,11 +994,11 @@ function showEmployees(list, targetList = employeeList) {
                 <div class="employee-card-info">
 
                     <h3>
-                        ${employee.employee_name || "-"}
+                        ${window.DekkoLanguage?.translateEmployeeName(employee.employee_name || "-") || employee.employee_name || "-"}
                     </h3>
 
                     <p>
-                        ${employee.designation || "-"}
+                        ${window.DekkoLanguage?.translateDesignation(employee.designation || "-") || employee.designation || "-"}
                     </p>
 
                     <span>
@@ -1609,14 +1609,14 @@ function showDetails(employee, previousPage = "list") {
 
             <h2>
 
-                ${employee.employee_name || "-"}
+                ${window.DekkoLanguage?.translateEmployeeName(employee.employee_name || "-") || employee.employee_name || "-"}
 
             </h2>
 
 
             <p class="profile-designation">
 
-                ${employee.designation || "-"}
+                ${window.DekkoLanguage?.translateDesignation(employee.designation || "-") || employee.designation || "-"}
 
             </p>
 
@@ -1639,7 +1639,7 @@ function showDetails(employee, previousPage = "list") {
 
             <div class="detail-row">
                 <span>Department</span>
-                <strong>${employee.department || "-"}</strong>
+                <strong>${window.DekkoLanguage?.translateDepartment(employee.department || "-") || employee.department || "-"}</strong>
             </div>
 
             <div class="detail-row">
@@ -2006,7 +2006,7 @@ async function loadExistingEmployeeList(source) {
 function selectExistingEmployee(employee) {
     editExistingEmployeeSelected = employee;
     editExistingEmployeeInput.value =
-        `${employee.employee_no || "-"} - ${employee.employee_name || "-"}`;
+        `${employee.employee_no || "-"} - ${window.DekkoLanguage?.translateEmployeeName(employee.employee_name || "-") || employee.employee_name || "-"}`;
 
     editExistingEmployeeSuggestions.replaceChildren();
     editExistingEmployeeSuggestions.hidden = true;
@@ -2057,8 +2057,8 @@ async function searchExistingEmployee() {
                 button.type = "button";
                 button.className = "employee-search-suggestion";
                 button.textContent =
-                    `${employee.employee_no || "-"} - ${employee.employee_name || "-"}` +
-                    ` (${employee.designation || "-"})`;
+                    `${employee.employee_no || "-"} - ${window.DekkoLanguage?.translateEmployeeName(employee.employee_name || "-") || employee.employee_name || "-"}` +
+                    ` (${window.DekkoLanguage?.translateDesignation(employee.designation || "-") || employee.designation || "-"})`;
 
                 button.addEventListener("click", () => {
                     selectExistingEmployee(employee);
@@ -2814,7 +2814,7 @@ async function restoreSavedAdminSession() {
 
             const identity = document.createElement("span");
             identity.className = "pabx-suggestion-identity";
-            identity.textContent = `${employee.employee_no || "-"} — ${employee.employee_name || "-"}`;
+            identity.textContent = `${employee.employee_no || "-"} — ${window.DekkoLanguage?.translateEmployeeName(employee.employee_name || "-") || employee.employee_name || "-"}`;
 
             const department = document.createElement("small");
             department.textContent = pabxDepartment(employee);
@@ -3949,7 +3949,7 @@ function renderHomeBirthdayCelebrations() {
         const designation = employee.designation || "";
         const department = employee.department || "";
         const role = designation && department
-            ? `${designation} - ${department}`
+            ? `${designation} - ${window.DekkoLanguage?.translateDepartment(department) || department}`
             : designation || department;
 
         return `

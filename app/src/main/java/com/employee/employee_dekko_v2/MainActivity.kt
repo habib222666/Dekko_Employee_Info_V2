@@ -53,6 +53,54 @@ class MainActivity : AppCompatActivity() {
     }
 
 
+    private class EmployeeIdCardPrintBridge(
+        private val activity: MainActivity,
+        private val webView: WebView
+    ) {
+        @JavascriptInterface
+        fun printEmployeeIdCard() {
+            android.util.Log.i("EmployeeIdCardPrint", "Bridge method called")
+
+            activity.runOnUiThread {
+                try {
+                    android.util.Log.i("EmployeeIdCardPrint", "Starting Android print")
+
+                    val printManager =
+                        activity.getSystemService(Context.PRINT_SERVICE) as PrintManager
+
+                    val adapter = webView.createPrintDocumentAdapter("Employee ID Card")
+
+                    val attributes = PrintAttributes.Builder()
+                        .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                        .build()
+
+                    val printJob = printManager.print(
+                        "Employee ID Card",
+                        adapter,
+                        attributes
+                    )
+
+                    android.util.Log.i(
+                        "EmployeeIdCardPrint",
+                        "Print job created: ${printJob.id}"
+                    )
+
+                } catch (error: Exception) {
+                    android.util.Log.e(
+                        "EmployeeIdCardPrint",
+                        "Print failed",
+                        error
+                    )
+
+                    Toast.makeText(
+                        activity,
+                        "ID Card print failed: ${error.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
     private class BirthdayExportBridge(
         private val activity: MainActivity,
         private val webView: WebView
@@ -431,6 +479,7 @@ class MainActivity : AppCompatActivity() {
         webView.addJavascriptInterface(PaySlipPdfBridge(this, webView), "AndroidPaySlipPdf")
         webView.addJavascriptInterface(SignaturePngBridge(this), "AndroidSignaturePng")
         webView.addJavascriptInterface(BirthdayExportBridge(this, webView), "AndroidBirthdayExport")
+        webView.addJavascriptInterface(EmployeeIdCardPrintBridge(this, webView), "AndroidEmployeeIdCardPrint")
         WebView.setWebContentsDebuggingEnabled(true)
 
         webView.settings.userAgentString =

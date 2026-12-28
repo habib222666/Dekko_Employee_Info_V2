@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>LIVE TEST - Employee App</title>
-<link rel="stylesheet" href="style.css?v=20261227idcardauthority2">
+<link rel="stylesheet" href="style.css?v=20261227idcardprintgrid1">
 <link rel="stylesheet" href="salary-layout.css?v=20261210printblacktextv1">
 <link rel="stylesheet" href="theme.css?v=20261214payslipseparate1">
 
@@ -67,6 +70,10 @@
 </div>
 <button id="adminButton" type="button">Admin Login</button>
 <button id="dekkoThemeToggle" type="button">☾ Dark Mode</button>
+<div id="dekkoLanguageToggle" role="group" aria-label="Language">
+    <button id="dekkoLangEnglish" type="button" aria-pressed="true">English</button>
+    <button id="dekkoLangBangla" type="button" aria-pressed="false">বাংলা</button>
+</div>
 </div>
 
 <div id="appTitle">
@@ -1263,6 +1270,7 @@ View Employee Details &amp; Edit
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script defer src="theme.js?v=20261101theme1"></script>
+<script defer src="language.js?v=20261227language1"></script>
 <script defer src="app.js?v=20261210netpayfix1"></script>
 
 

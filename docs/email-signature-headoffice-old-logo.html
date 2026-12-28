@@ -199,6 +199,47 @@ html, body {
     }
 }
 
+
+.employee-suggestions {
+  display: none;
+  grid-column: 1 / -1;
+  max-height: 250px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  box-shadow: 0 8px 20px #17255418;
+  z-index: 20;
+}
+.employee-suggestions.open { display: block; }
+.employee-suggestion {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid #eef2f7;
+  border-radius: 0;
+  background: #fff;
+  color: #1f2937;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.employee-suggestion:last-child { border-bottom: 0; }
+.employee-suggestion:hover,
+.employee-suggestion:focus { background: #eff6ff; outline: none; }
+.employee-suggestion small {
+  display: block;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 11px;
+}
+.employee-suggestion-empty {
+  padding: 11px 12px;
+  color: #64748b;
+  font-size: 12px;
+}
+
 </style>
 <style>
 /* SIGNATURE PREVIEW CONTAINER ALIGNMENT FIX */
@@ -317,12 +358,12 @@ html, body {
 </style>
 
 </head><body><div class="wrap"><div class="panel">
-<div class="topbar"><div><h2>E-mail Signature — Head Office</h2><div class="hint">Enter your Employee ID to view and download your e-mail signature.</div></div></div>
+<div class="topbar"><div><h2>E-mail Signature — Head Office</h2><div class="hint">Search by Employee Name or ID to view and download your e-mail signature.</div></div></div>
 <div class="dashboard">
 <section class="editor">
 <div class="section-title">Signature Information</div>
 <div class="employee-lookup">
-  <div class="field"><label for="employeeId">Employee ID</label><input id="employeeId" type="text" placeholder="Enter Employee ID" autocomplete="off"></div>
+  <div class="field"><label for="employeeId">Search Employee by Name / ID</label><input id="employeeId" type="text" placeholder="Enter Employee Name or ID" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="employeeSuggestions" aria-expanded="false"></div><div id="employeeSuggestions" class="employee-suggestions" role="listbox" aria-label="Employee suggestions"></div>
   <button class="primary" id="loadEmployee" type="button">Load Employee</button>
   <p id="employeeLookupStatus" class="lookup-status" role="status" aria-live="polite">Enter an Employee ID and press Enter or Load Employee.</p>
 </div>
@@ -715,6 +756,148 @@ async function loadEmployeeById() {
   }
 }
 
+
+const signatureEmployeeSuggestions = $('employeeSuggestions');
+let signatureEmployeeRecords = [];
+let signatureActiveSuggestion = -1;
+let signatureVisibleEmployees = [];
+
+function closeEmployeeSuggestions() {
+  signatureEmployeeSuggestions.classList.remove('open');
+  signatureEmployeeSuggestions.replaceChildren();
+  $('employeeId').setAttribute('aria-expanded', 'false');
+  signatureActiveSuggestion = -1;
+  signatureVisibleEmployees = [];
+}
+
+function renderEmployeeSuggestions(query) {
+  const q = query.trim().toLowerCase();
+  closeEmployeeSuggestions();
+  if (!q) return;
+
+  const matches = signatureEmployeeRecords
+    .filter(employee =>
+      String(employee.employee_name || '').toLowerCase().includes(q) ||
+      String(employee.employee_no || '').toLowerCase().includes(q)
+    )
+    .slice(0, 8);
+
+  if (!matches.length) {
+    const empty = document.createElement('div');
+    empty.className = 'employee-suggestion-empty';
+    empty.textContent = 'No matching employees found.';
+    signatureEmployeeSuggestions.appendChild(empty);
+    signatureEmployeeSuggestions.classList.add('open');
+    $('employeeId').setAttribute('aria-expanded', 'true');
+    return;
+  }
+
+  signatureVisibleEmployees = matches;
+  matches.forEach((employee, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'employee-suggestion';
+    button.setAttribute('role', 'option');
+    button.innerHTML = '';
+
+    const name = document.createElement('span');
+    name.textContent = employee.employee_name || 'Unnamed employee';
+
+    const details = document.createElement('small');
+    details.textContent =
+      'ID: ' + employee.employee_no +
+      (employee.company ? ' · ' + employee.company : '');
+
+    button.append(name, details);
+    button.addEventListener('click', () => {
+      $('employeeId').value = employee.employee_no;
+      closeEmployeeSuggestions();
+      loadEmployeeById();
+    });
+    signatureEmployeeSuggestions.appendChild(button);
+  });
+
+  signatureEmployeeSuggestions.classList.add('open');
+  $('employeeId').setAttribute('aria-expanded', 'true');
+}
+
+async function loadEmployeeSearchRecords() {
+  const records = [];
+  let offset = 0;
+
+  while (true) {
+    const url =
+      `${DEKKO_SUPABASE_URL}/rest/v1/${SIGNATURE_EMPLOYEE_VIEW}` +
+      `?select=employee_no,employee_name,company&order=employee_name.asc` +
+      `&limit=1000&offset=${offset}`;
+
+    const response = await fetch(url, {
+      headers: {
+        apikey: DEKKO_SUPABASE_KEY,
+        Authorization: `Bearer ${DEKKO_SUPABASE_KEY}`
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error(`Employee suggestions failed (${response.status})`);
+    }
+
+    const rows = await response.json();
+    if (!Array.isArray(rows) || !rows.length) break;
+
+    records.push(...rows);
+    if (rows.length < 1000) break;
+    offset += rows.length;
+  }
+
+  signatureEmployeeRecords = records
+    .filter(employee => String(employee.employee_no || '').trim())
+    .filter(employee =>
+      SIGNATURE_DIVISION !== 'headoffice' ||
+      !/niraan/i.test(String(employee.company || ''))
+    );
+}
+
+$('employeeId').addEventListener('input', event => {
+  renderEmployeeSuggestions(event.target.value);
+});
+
+$('employeeId').addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeEmployeeSuggestions();
+    return;
+  }
+
+  if (event.key === 'ArrowDown' && signatureVisibleEmployees.length) {
+    event.preventDefault();
+    signatureActiveSuggestion =
+      Math.min(signatureActiveSuggestion + 1, signatureVisibleEmployees.length - 1);
+    signatureEmployeeSuggestions
+      .querySelectorAll('.employee-suggestion')[signatureActiveSuggestion]
+      ?.focus();
+  }
+
+  if (event.key === 'Enter' &&
+      signatureEmployeeSuggestions.classList.contains('open') &&
+      signatureActiveSuggestion >= 0) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    signatureEmployeeSuggestions
+      .querySelectorAll('.employee-suggestion')[signatureActiveSuggestion]
+      ?.click();
+  }
+});
+
+document.addEventListener('click', event => {
+  if (!event.target.closest('.employee-lookup')) {
+    closeEmployeeSuggestions();
+  }
+});
+
+loadEmployeeSearchRecords().catch(error => {
+  console.error('Employee suggestions could not load:', error);
+});
+
 $('loadEmployee').addEventListener('click', loadEmployeeById);
 $('employeeId').addEventListener('keydown', event => {
   if (event.key === 'Enter') {
@@ -813,8 +996,13 @@ sctx.drawImage(base,0,0);
  write(value('name'),518,195,530,35,'#292779','700');
  const dept=value('department').trim();
  const isManagement=/^manag(?:e)?ment$/i.test(dept);
- const role=[value('designation'),isManagement?'':dept].filter(Boolean).join(', ');
- write(role,518,242,530,30,'#302d83');
+ const role=[value('designation').trim(),isManagement?'':dept].filter(Boolean).join(', ');
+ sctx.save();
+ sctx.font='400 30px "Trebuchet MS"';
+ sctx.fillStyle='#302d83';
+ sctx.textBaseline='alphabetic';
+ sctx.fillText(role,518,242);
+ sctx.restore();
 
  // Colored circular contact icons: Email / Mobile / Phone / Location.
  drawIcon(475,286,'email');
@@ -828,8 +1016,10 @@ sctx.drawImage(base,0,0);
 
  // Office phone + PABX. Only PABX is bold; its number is regular.
  write(value('telephone'),516,394,300,28);
- sctx.font='700 29px "Trebuchet MS"';sctx.fillStyle='#111';sctx.fillText('PABX:',826,394);
- sctx.font='400 29px "Trebuchet MS"';sctx.fillText('  '+value('pabx'),915,394);
+ if(value('pabx').trim()){
+   sctx.font='700 29px "Trebuchet MS"';sctx.fillStyle='#111';sctx.fillText('PABX:',826,394);
+   sctx.font='400 29px "Trebuchet MS"';sctx.fillText('  '+value('pabx').trim(),905,394);
+ }
 
  // Two editable addresses. Each line remains editable from the dashboard.
  function writeAddress(text,x,y,maxWidth,font,color='#111',lineGap=26){

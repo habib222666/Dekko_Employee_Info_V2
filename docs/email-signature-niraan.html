@@ -179,6 +179,47 @@ html, body {
     }
 }
 
+
+.employee-suggestions {
+  display: none;
+  grid-column: 1 / -1;
+  max-height: 250px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  box-shadow: 0 8px 20px #17255418;
+  z-index: 20;
+}
+.employee-suggestions.open { display: block; }
+.employee-suggestion {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid #eef2f7;
+  border-radius: 0;
+  background: #fff;
+  color: #1f2937;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.employee-suggestion:last-child { border-bottom: 0; }
+.employee-suggestion:hover,
+.employee-suggestion:focus { background: #eff6ff; outline: none; }
+.employee-suggestion small {
+  display: block;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 11px;
+}
+.employee-suggestion-empty {
+  padding: 11px 12px;
+  color: #64748b;
+  font-size: 12px;
+}
+
 </style>
 <style>
 /* SIGNATURE PREVIEW CONTAINER ALIGNMENT FIX */
@@ -297,11 +338,20 @@ html, body {
 </style>
 
 </head><body><div class="wrap"><div class="panel">
-<div class="topbar"><div><h2>E-mail Signature_Niraan (Head Office & Factory)</h2><div class="hint">Select your Employee ID from the Head Office or Factory list to view and download your e-mail signature.</div></div></div>
+<div class="topbar"><div><h2>E-mail Signature_Niraan (Head Office & Factory)</h2><div class="hint">Search Niraan employees by name or ID, or use the Head Office and Factory lists.</div></div></div>
 <div class="dashboard">
 <section class="editor">
 <div class="section-title">Signature Information</div>
 <div class="employee-lookup">
+  <div class="field" style="grid-column:1/-1">
+    <label for="niraanEmployeeSearch">Search Niraan Employee by Name / ID</label>
+    <input id="niraanEmployeeSearch" type="text"
+      placeholder="Enter Employee Name or ID" autocomplete="off"
+      role="combobox" aria-autocomplete="list"
+      aria-controls="niraanEmployeeSuggestions" aria-expanded="false">
+  </div>
+  <div id="niraanEmployeeSuggestions" class="employee-suggestions"
+    role="listbox" aria-label="Niraan employee suggestions"></div>
   <div class="field">
     <label for="headOfficeEmployeeId">Employee List (Head Office)</label>
     <select id="headOfficeEmployeeId"><option value="">Loading Employee IDs...</option></select>
@@ -639,6 +689,105 @@ async function findDekkoEmployee(employeeNo, division) {
   return employee;
 }
 
+
+const signatureNiraanRecords = {
+  headOfficeEmployeeId: [],
+  factoryEmployeeId: []
+};
+
+function closeNiraanSuggestions() {
+  const box = $('niraanEmployeeSuggestions');
+  box.classList.remove('open');
+  box.replaceChildren();
+  $('niraanEmployeeSearch').setAttribute('aria-expanded', 'false');
+}
+
+function searchNiraanEmployees(query) {
+  const box = $('niraanEmployeeSuggestions');
+  closeNiraanSuggestions();
+
+  const q = query.trim().toLowerCase();
+  if (!q) return;
+
+  const all = [
+    ...signatureNiraanRecords.headOfficeEmployeeId,
+    ...signatureNiraanRecords.factoryEmployeeId
+  ];
+
+  const matches = all.filter(employee =>
+    employee.employee_name.toLowerCase().includes(q) ||
+    employee.employee_no.toLowerCase().includes(q)
+  ).slice(0, 8);
+
+  if (!matches.length) {
+    const empty = document.createElement('div');
+    empty.className = 'employee-suggestion-empty';
+    empty.textContent = 'No matching Niraan employees found.';
+    box.appendChild(empty);
+  } else {
+    matches.forEach(employee => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'employee-suggestion';
+      button.setAttribute('role', 'option');
+
+      const name = document.createElement('span');
+      name.textContent = employee.employee_name || 'Unnamed employee';
+
+      const details = document.createElement('small');
+      details.textContent =
+        employee.division + ' · ID: ' + employee.employee_no;
+
+      button.append(name, details);
+      button.addEventListener('click', () => {
+        const isFactory = employee.division === 'Factory';
+        $('headOfficeEmployeeId').value =
+          isFactory ? '' : employee.employee_no;
+        $('factoryEmployeeId').value =
+          isFactory ? employee.employee_no : '';
+
+        $('niraanEmployeeSearch').value =
+          employee.employee_name + ' (' + employee.employee_no + ')';
+
+        closeNiraanSuggestions();
+        loadEmployeeById();
+      });
+
+      box.appendChild(button);
+    });
+  }
+
+  box.classList.add('open');
+  $('niraanEmployeeSearch').setAttribute('aria-expanded', 'true');
+}
+
+$('niraanEmployeeSearch').addEventListener('input', event => {
+  searchNiraanEmployees(event.target.value);
+});
+
+$('niraanEmployeeSearch').addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeNiraanSuggestions();
+  if (event.key === 'Enter' &&
+      $('niraanEmployeeSuggestions').classList.contains('open')) {
+    const first = $('niraanEmployeeSuggestions').querySelector('button');
+    if (first) {
+      event.preventDefault();
+      first.click();
+    }
+  }
+});
+
+document.addEventListener('click', event => {
+  if (!event.target.closest('.employee-lookup')) {
+    closeNiraanSuggestions();
+  }
+});
+
+$('reset').addEventListener('click', () => {
+  $('niraanEmployeeSearch').value = '';
+  closeNiraanSuggestions();
+});
+
 async function loadSignatureEmployeeList(view, selectId) {
   const select = $(selectId);
   select.replaceChildren(new Option('Loading Employee IDs...', ''));
@@ -646,7 +795,7 @@ async function loadSignatureEmployeeList(view, selectId) {
   let offset = 0;
 
   while (true) {
-    const url = `${DEKKO_SUPABASE_URL}/rest/v1/${view}?select=employee_no,company&order=employee_no.asc&limit=1000&offset=${offset}`;
+    const url = `${DEKKO_SUPABASE_URL}/rest/v1/${view}?select=employee_no,employee_name,company&order=employee_name.asc&limit=1000&offset=${offset}`;
     const response = await fetch(url, {
       headers: {
         apikey: DEKKO_SUPABASE_KEY,
@@ -664,10 +813,19 @@ async function loadSignatureEmployeeList(view, selectId) {
     offset += rows.length;
   }
 
-  const ids = [...new Set(employees
+  const niraanEmployees = employees
     .filter(employee => /niraan/i.test(String(employee.company || '')))
-    .map(employee => String(employee.employee_no || '').trim())
-    .filter(Boolean))];
+    .filter(employee => String(employee.employee_no || '').trim());
+
+  signatureNiraanRecords[selectId] = niraanEmployees.map(employee => ({
+    employee_no: String(employee.employee_no).trim(),
+    employee_name: employee.employee_name || '',
+    company: employee.company || '',
+    division: selectId === 'factoryEmployeeId' ? 'Factory' : 'Head Office'
+  }));
+
+  const ids = [...new Set(signatureNiraanRecords[selectId]
+    .map(employee => employee.employee_no))];
 
   select.replaceChildren(new Option(
     ids.length ? 'Select Employee ID' : 'No Niraan employees found',
