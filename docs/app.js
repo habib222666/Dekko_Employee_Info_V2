@@ -2920,7 +2920,12 @@ async function restoreSavedAdminSession() {
         const thead = document.createElement("thead");
         const headerRow = document.createElement("tr");
 
-        ["Sl.", "Department", "Name", "Designation", "PABX"].forEach(label => {
+        const isBangla = window.DekkoLanguage?.get?.() === "bn";
+        const pabxHeaders = isBangla
+            ? ["ক্রমিক", "বিভাগ", "নাম", "পদবি", "পিএবিএক্স"]
+            : ["Sl.", "Department", "Name", "Designation", "PABX"];
+
+        pabxHeaders.forEach(label => {
             const th = document.createElement("th");
             th.textContent = label;
             headerRow.appendChild(th);
@@ -2944,7 +2949,9 @@ async function restoreSavedAdminSession() {
             departmentSerial = isNewDepartment ? 1 : departmentSerial + 1;
 
             const slCell = document.createElement("td");
-            slCell.textContent = String(departmentSerial);
+            slCell.textContent = isBangla
+                ? toBanglaDigits(departmentSerial)
+                : String(departmentSerial);
             slCell.style.backgroundColor = departmentColor;
             row.appendChild(slCell);
 
@@ -2966,9 +2973,11 @@ async function restoreSavedAdminSession() {
                 getEmployeeDisplayName(employee),
                 employee.designation || "-",
                 employee.pabx_number || "-"
-            ].forEach(value => {
+            ].forEach((value, valueIndex) => {
                 const td = document.createElement("td");
-                td.textContent = String(value);
+                td.textContent = valueIndex === 2
+                    ? toBanglaDigits(value)
+                    : String(value);
                 td.style.backgroundColor = departmentColor;
                 row.appendChild(td);
             });
