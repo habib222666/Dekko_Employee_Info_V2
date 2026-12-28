@@ -1,3 +1,11 @@
+@font-face {
+    font-family: "SolaimanLipi";
+    src: url("fonts/SolaimanLipi.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 @font-face { font-family: "Trebuchet MS"; src: url("fonts/Trebuchet MS.ttf") format("truetype"); font-weight: 400; font-style: normal; }
 @font-face { font-family: "Trebuchet MS"; src: url("fonts/Trebuchet MS Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
 @font-face { font-family: "Trebuchet MS"; src: url("fonts/Trebuchet MS Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; }
@@ -14952,12 +14960,10 @@ html body #departmentHeader > button#employeeIdCardDashboardButton[hidden] {
     font-weight: 700 !important;
 }
 
+/* Bengali language mode: SolaimanLipi */
 html[lang="bn"] body,
-html[lang="bn"] body button,
-html[lang="bn"] body input,
-html[lang="bn"] body select,
-html[lang="bn"] body textarea {
-    font-family: "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif;
+html[lang="bn"] body * {
+    font-family: "SolaimanLipi", sans-serif !important;
 }
 
 @media (max-width: 600px) {
@@ -14973,4 +14979,75 @@ html[lang="bn"] body textarea {
         padding: 0 7px !important;
         font-size: 11px !important;
     }
+}
+
+/* FIX: Language Toggle Text Vertical Alignment */
+#dekkoLanguageToggle button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: normal !important;
+    padding-top: 0 !important;
+    padding-bottom: 2px !important;
+    margin: 0 !important;
+    vertical-align: middle !important;
+}
+
+
+
+/* Bengali font fix: Dashboard Welcome Title and Subtitle */
+html[lang="bn"] body #welcomeContainer #appTitle .welcome-title,
+html[lang="bn"] body #welcomeContainer #appTitle .welcome-subtitle {
+    font-family: "SolaimanLipi", sans-serif !important;
+    font-style: normal !important;
+}
+
+
+/* Bengali font: Home Birthday Celebrations heading */
+html[lang="bn"] body #homeBirthdayTitle {
+    font-family: "BenSen Handwriting", cursive !important;
+}
+
+
+/* BenSen Handwriting: Birthday heading */
+@font-face {
+    font-family: "BenSen Handwriting";
+    src: url("fonts/bensen-handwriting-regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+html[lang="bn"] body #homeBirthdayTitle {
+    font-family: "BenSen Handwriting", cursive !important;
+}\n\n
+/* Birthday page: BenSen Handwriting in Bengali mode */
+html[lang="bn"] body #birthdayPage .birthday-hero-script,
+html[lang="bn"] body #birthdayPage .birthday-hero-message {
+    font-family: "BenSen Handwriting", cursive !important;
+}\n\n
+/* Bengali Birthday script heading: BenSen Handwriting */
+html[lang="bn"] body #birthdayPage .birthday-hero-birthday-row .birthday-hero-script {
+    font-family: "BenSen Handwriting", cursive !important;
+}
+
+
+/* FIX: SolaimanLipi font for all dropdowns in Bengali mode */
+html[lang="bn"] body select,
+html[lang="bn"] body select *,
+html[lang="bn"] body option,
+html[lang="bn"] body optgroup {
+    font-family: "SolaimanLipi", sans-serif !important;
+}
+
+
+/* FIX: Force SolaimanLipi on employee filters and back button in Bengali mode */
+html[lang="bn"] body #designationFilter,
+html[lang="bn"] body #designationFilter option,
+html[lang="bn"] body #departmentFilter,
+html[lang="bn"] body #departmentFilter option,
+html[lang="bn"] body #bloodGroupFilter,
+html[lang="bn"] body #bloodGroupFilter option,
+html[lang="bn"] body #allEmployeesBackButton {
+    font-family: "SolaimanLipi", sans-serif !important;
 }

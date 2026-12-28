@@ -4203,3 +4203,22 @@ html body #paySlipPage .payslip-authorized-signature-image {
     margin: 0 auto 4px !important;
 }
 /* END PAYSLIP AUTHORIZED SIGNATURE IMAGE */
+
+/* Bengali font fix: Dark/Light Mode toggle */
+html[lang="bn"] body button#dekkoThemeToggle {
+    font-family: "SolaimanLipi", sans-serif !important;
+    font-style: normal !important;
+}
+
+
+/* FIX: SolaimanLipi for All Employees filters and Back button */
+html[lang="bn"] body #allEmployeesPage #designationFilter,
+html[lang="bn"] body #allEmployeesPage #designationFilter option,
+html[lang="bn"] body #allEmployeesPage #departmentFilter,
+html[lang="bn"] body #allEmployeesPage #departmentFilter option,
+html[lang="bn"] body #allEmployeesPage #bloodGroupFilter,
+html[lang="bn"] body #allEmployeesPage #bloodGroupFilter option,
+html[lang="bn"] body #allEmployeesPage #allEmployeesBackButton {
+    font-family: "SolaimanLipi", sans-serif !important;
+    font-style: normal !important;
+}

@@ -518,6 +518,23 @@ function populateDesignationFilter() {
    LOAD EMPLOYEES
 ========================= */
 
+function getEmployeeDisplayName(employee) {
+    const englishName = String(employee?.employee_name || employee?.name || "").trim();
+    if (window.DekkoLanguage?.get?.() === "bn") {
+        return String(employee?.employee_name_bangla || "").trim() || englishName || "-";
+    }
+    return englishName || "-";
+}
+
+function toBanglaDigits(value) {
+    if (window.DekkoLanguage?.get?.() !== "bn") {
+        return String(value ?? "");
+    }
+    return String(value ?? "").replace(/[0-9]/g, digit =>
+        "০১২৩৪৫৬৭৮৯"[Number(digit)]
+    );
+}
+
 async function loadEmployees(source = "headoffice") {
     currentEmployeeSource = source;
 
@@ -550,9 +567,13 @@ async function loadEmployees(source = "headoffice") {
                 : "#allEmployeesButton .dashboard-kicker"
         );
         if (staffKicker) {
-            staffKicker.textContent = source === "factory"
-                ? `${employees.length} FACTORY STAFF`
-                : `${employees.length} STAFF`;
+            const isBangla = window.DekkoLanguage?.get?.() === "bn";
+
+            staffKicker.textContent = isBangla
+                ? `${toBanglaDigits(employees.length)} জন কর্মী`
+                : source === "factory"
+                    ? `${employees.length} FACTORY STAFF`
+                    : `${employees.length} STAFF`;
         }
 
 
@@ -703,8 +724,11 @@ function showDepartmentCards() {
         "#allDepartmentsButton .dashboard-kicker"
     );
     if (departmentKicker) {
-        departmentKicker.textContent =
-            `${departmentNames.length} DEPTS`;
+        const isBangla = window.DekkoLanguage?.get?.() === "bn";
+
+        departmentKicker.textContent = isBangla
+            ? `${toBanglaDigits(departmentNames.length)}টি বিভাগ`
+            : `${departmentNames.length} DEPTS`;
     }
 
     departmentNames.forEach((department, index) => {
@@ -722,7 +746,9 @@ function showDepartmentCards() {
                 ${window.DekkoLanguage?.translateDepartment(department) || department}
             </span>
             <span class="department-count">
-                ${departments[department].length} Employees
+                ${window.DekkoLanguage?.get?.() === "bn"
+                    ? `${toBanglaDigits(departments[department].length)} জন কর্মী`
+                    : `${departments[department].length} Employees`}
             </span>
         `;
 
@@ -757,7 +783,7 @@ function showDepartmentCards() {
                     <div class="employee-card-top">
                         ${getPhoto(employee)}
                         <div class="employee-card-info">
-                            <h3>${window.DekkoLanguage?.translateEmployeeName(employee.employee_name || "-") || employee.employee_name || "-"}</h3>
+                            <h3>${getEmployeeDisplayName(employee)}</h3>
                             <p>${window.DekkoLanguage?.translateDesignation(employee.designation || "-") || employee.designation || "-"}</p>
                             <span>${employee.employee_no || "-"}</span>
                         </div>
@@ -810,6 +836,26 @@ function showDepartmentCards() {
     departmentSection.style.display =
         departmentNames.length ? "block" : "none";
 }
+
+
+// Refresh Head Office dashboard counts and department cards immediately on language change.
+document.addEventListener("dekko:languagechange", () => {
+    if (currentEmployeeSource !== "headoffice") return;
+
+    const isBangla = window.DekkoLanguage?.get?.() === "bn";
+    const staffKicker = document.querySelector(
+        "#allEmployeesButton .dashboard-kicker"
+    );
+
+    if (staffKicker) {
+        staffKicker.textContent = isBangla
+            ? `${toBanglaDigits(employees.length)} জন কর্মী`
+            : `${employees.length} STAFF`;
+    }
+
+    showDepartmentCards();
+});
+
 
 async function updateFavoriteDashboardCount() {
     const headOffice = JSON.parse(
@@ -886,7 +932,7 @@ async function showFavoriteEmployees() {
                     <div class="employee-card-top">
                         ${getPhoto(employee)}
                         <div class="employee-card-info">
-                            <h3>${window.DekkoLanguage?.translateEmployeeName(employee.employee_name || "-") || employee.employee_name || "-"}</h3>
+                            <h3>${getEmployeeDisplayName(employee)}</h3>
                             <p>${window.DekkoLanguage?.translateDesignation(employee.designation || "-") || employee.designation || "-"}</p>
                             <span>${employee.employee_no || "-"}</span>
                         </div>
@@ -923,6 +969,12 @@ async function showFavoriteEmployees() {
     }
 }
 
+
+document.addEventListener("dekko:languagechange", () => {
+    if (favoritePage && favoritePage.style.display !== "none") {
+        showFavoriteEmployees();
+    }
+});
 
 function showEmployees(list, targetList = employeeList) {
 
@@ -994,7 +1046,7 @@ function showEmployees(list, targetList = employeeList) {
                 <div class="employee-card-info">
 
                     <h3>
-                        ${window.DekkoLanguage?.translateEmployeeName(employee.employee_name || "-") || employee.employee_name || "-"}
+                        ${getEmployeeDisplayName(employee)}
                     </h3>
 
                     <p>
@@ -1116,7 +1168,18 @@ async function loadPrivateEmployeeDetails(employeeNo) {
 
         Object.entries(fields).forEach(([field, id]) => {
             const el = document.getElementById(id);
-            if (el) el.textContent = record[field] || "-";
+            if (el) {
+                const value = record[field] || "-";
+                if (field === "date_of_birth" && value !== "-") {
+                    const parts = String(value).slice(0, 10).split("-");
+                    const formatted = parts.length === 3
+                        ? `${parts[2]}-${parts[1]}-${parts[0]}`
+                        : value;
+                    el.textContent = toBanglaDigits(formatted);
+                } else {
+                    el.textContent = toBanglaDigits(value);
+                }
+            }
         });
     } catch (error) {
         console.error("Unable to load private employee details.");
@@ -1262,7 +1325,7 @@ async function setupDetailsEdit(employee, source, previousPage) {
         const isAdmin = await verifyEmployeeAdminAccess();
 
         const params = new URLSearchParams({
-            select: "employee_no,employee_name,designation,company,department,phone_official,email_official,pabx_number,blood_group,joining_date,birthday_text",
+            select: "employee_no,employee_name,employee_name_bangla,designation,company,department,phone_official,email_official,pabx_number,blood_group,joining_date,birthday_text",
             employee_no: "eq." + employeeNo,
             limit: "1"
         });
@@ -1570,9 +1633,16 @@ async function setupDetailsEdit(employee, source, previousPage) {
 
 let detailsPreviousPage = "list";
 let detailsPreviousScrollY = 0;
+let activeDetailsEmployee = null;
+
+document.addEventListener("dekko:languagechange", () => {
+    if (!activeDetailsEmployee || detailsPage.style.display === "none") return;
+    const name = employeeDetails.querySelector(".profile-card h2");
+    if (name) name.textContent = getEmployeeDisplayName(activeDetailsEmployee);
+});
 
 function showDetails(employee, previousPage = "list") {
-
+    activeDetailsEmployee = employee;
     detailsPreviousPage = previousPage;
     if (previousPage === "allEmployees") detailsPreviousScrollY = window.scrollY;
 
@@ -1609,7 +1679,7 @@ function showDetails(employee, previousPage = "list") {
 
             <h2>
 
-                ${window.DekkoLanguage?.translateEmployeeName(employee.employee_name || "-") || employee.employee_name || "-"}
+                ${getEmployeeDisplayName(employee)}
 
             </h2>
 
@@ -1644,7 +1714,7 @@ function showDetails(employee, previousPage = "list") {
 
             <div class="detail-row">
                 <span>Official No.</span>
-                <strong>${employee.phone_official || "-"}</strong>
+                <strong>${toBanglaDigits(employee.phone_official || "-")}</strong>
             </div>
 
             <div class="detail-row">
@@ -1659,7 +1729,7 @@ function showDetails(employee, previousPage = "list") {
 
             <div class="detail-row">
                 <span>PABX No.</span>
-                <strong>${employee.pabx_number || "-"}</strong>
+                <strong>${toBanglaDigits(employee.pabx_number || "-")}</strong>
             </div>
 
             <div class="detail-row">
@@ -1669,7 +1739,7 @@ function showDetails(employee, previousPage = "list") {
 
             <div class="detail-row">
                 <span>Joining Date</span>
-                <strong>${employee.joining_date ? String(employee.joining_date).slice(8, 10) + "-" + String(employee.joining_date).slice(5, 7) + "-" + String(employee.joining_date).slice(0, 4) : "-"}</strong>
+                <strong>${toBanglaDigits(employee.joining_date ? String(employee.joining_date).slice(8, 10) + "-" + String(employee.joining_date).slice(5, 7) + "-" + String(employee.joining_date).slice(0, 4) : "-")}</strong>
             </div>
 
             <div class="detail-row">
@@ -1701,6 +1771,11 @@ function showDetails(employee, previousPage = "list") {
                         months += 12;
                     }
 
+                    if (window.DekkoLanguage?.get?.() === "bn") {
+                        return toBanglaDigits(years) + " বছর, " +
+                            toBanglaDigits(months) + " মাস, " +
+                            toBanglaDigits(days) + " দিন";
+                    }
                     return years + " Years, " + months + " Months, " + days + " Days";
                 })()}</strong>
             </div>
@@ -1874,7 +1949,7 @@ async function loadEmployeeSelect() {
 
         const results = await Promise.all(sources.map(async source => {
             const response = await fetch(
-                `${SUPABASE_URL}/rest/v1/${source.view}?select=employee_no,employee_name&order=employee_name.asc`,
+                `${SUPABASE_URL}/rest/v1/${source.view}?select=employee_no,employee_name,employee_name_bangla&order=employee_name.asc`,
                 {
                     headers: {
                         apikey: SUPABASE_KEY,
@@ -2006,7 +2081,7 @@ async function loadExistingEmployeeList(source) {
 function selectExistingEmployee(employee) {
     editExistingEmployeeSelected = employee;
     editExistingEmployeeInput.value =
-        `${employee.employee_no || "-"} - ${window.DekkoLanguage?.translateEmployeeName(employee.employee_name || "-") || employee.employee_name || "-"}`;
+        `${employee.employee_no || "-"} - ${getEmployeeDisplayName(employee)}`;
 
     editExistingEmployeeSuggestions.replaceChildren();
     editExistingEmployeeSuggestions.hidden = true;
@@ -2039,7 +2114,7 @@ async function searchExistingEmployee() {
         if (requestId !== editExistingEmployeeRequest) return;
 
         editExistingEmployeeMatches = employees.filter(employee => {
-            const name = String(employee.employee_name || "").toLocaleLowerCase();
+            const name = `${employee.employee_name || ""} ${employee.employee_name_bangla || ""}`.toLocaleLowerCase();
             const id = String(employee.employee_no || "").toLocaleLowerCase();
             return name.includes(query) || id.includes(query);
         }).slice(0, 15);
@@ -2057,7 +2132,7 @@ async function searchExistingEmployee() {
                 button.type = "button";
                 button.className = "employee-search-suggestion";
                 button.textContent =
-                    `${employee.employee_no || "-"} - ${window.DekkoLanguage?.translateEmployeeName(employee.employee_name || "-") || employee.employee_name || "-"}` +
+                    `${employee.employee_no || "-"} - ${getEmployeeDisplayName(employee)}` +
                     ` (${window.DekkoLanguage?.translateDesignation(employee.designation || "-") || employee.designation || "-"})`;
 
                 button.addEventListener("click", () => {
@@ -2814,7 +2889,7 @@ async function restoreSavedAdminSession() {
 
             const identity = document.createElement("span");
             identity.className = "pabx-suggestion-identity";
-            identity.textContent = `${employee.employee_no || "-"} — ${window.DekkoLanguage?.translateEmployeeName(employee.employee_name || "-") || employee.employee_name || "-"}`;
+            identity.textContent = `${employee.employee_no || "-"} — ${getEmployeeDisplayName(employee)}`;
 
             const department = document.createElement("small");
             department.textContent = pabxDepartment(employee);
@@ -2825,7 +2900,7 @@ async function restoreSavedAdminSession() {
                 pabxSuggestions.hidden = true;
                 pabxSearchInput.setAttribute("aria-expanded", "false");
                 renderPabxTable([employee]);
-                pabxStatus.textContent = `${pabxSourceName}: ${employee.employee_name || "Employee"} (${employee.employee_no || "No ID"})`;
+                pabxStatus.textContent = `${pabxSourceName}: ${getEmployeeDisplayName(employee)} (${employee.employee_no || "No ID"})`;
             });
             pabxSuggestions.appendChild(button);
         });
@@ -2888,7 +2963,7 @@ async function restoreSavedAdminSession() {
             }
 
             [
-                employee.employee_name || "-",
+                getEmployeeDisplayName(employee),
                 employee.designation || "-",
                 employee.pabx_number || "-"
             ].forEach(value => {
@@ -2923,7 +2998,8 @@ async function restoreSavedAdminSession() {
 
         const matches = pabxEmployees.filter(employee =>
             String(employee.employee_no || "").toLocaleLowerCase().includes(query) ||
-            String(employee.employee_name || "").toLocaleLowerCase().includes(query)
+            (String(employee.employee_name || "").toLocaleLowerCase().includes(query) ||
+             String(employee.employee_name_bangla || "").toLocaleLowerCase().includes(query))
         );
         renderPabxSuggestions(matches);
         renderPabxTable(matches);
@@ -2932,6 +3008,7 @@ async function restoreSavedAdminSession() {
             : "No matching employees found.";
     }
 
+    document.addEventListener("dekko:languagechange", updatePabxSearch);
     pabxSearchInput?.addEventListener("input", updatePabxSearch);
     pabxSearchInput?.addEventListener("keydown", event => {
         if (event.key === "Escape" && pabxSuggestions) {
@@ -2969,8 +3046,8 @@ async function restoreSavedAdminSession() {
 
         try {
             const fields = isFactory
-                ? "employee_no,department,employee_name,designation,pabx_number"
-                : "employee_no,department,group_department,employee_name,designation,pabx_number";
+                ? "employee_no,department,employee_name,employee_name_bangla,designation,pabx_number"
+                : "employee_no,department,group_department,employee_name,employee_name_bangla,designation,pabx_number";
 
             const response = await fetch(
                 `${SUPABASE_URL}/rest/v1/${viewName}?select=${fields}&order=department.asc,employee_name.asc`,
@@ -3804,7 +3881,7 @@ searchInput.addEventListener(
                     ) === selectedDesignation;
 
                 const text =
-                    `${employee.employee_name || ""} ` +
+                    `${employee.employee_name || ""} ${employee.employee_name_bangla || ""} ` +
                     `${employee.employee_no || ""} ` +
                     `${employee.company || ""} ` +
                     `${employee.department || ""} ` +
@@ -3836,6 +3913,13 @@ searchInput.addEventListener(
 /* =========================
    CLEAR SEARCH
 ========================= */
+
+document.addEventListener("dekko:languagechange", () => {
+    if (searchInput) {
+        searchInput.dispatchEvent(new Event("input"));
+    }
+});
+
 
 clearSearch.addEventListener(
     "click",
@@ -3878,10 +3962,12 @@ function renderHomeBirthdayCelebrations() {
     const list = document.getElementById("homeBirthdayList");
     if (!list) return;
 
-    const monthNames = [
-        "January", "February", "March", "April", "May", "June",
-        "July", "August", "September", "October", "November", "December"
-    ];
+    const isBangla = window.DekkoLanguage?.get?.() === "bn";
+    const monthNames = isBangla
+        ? ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+           "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"]
+        : ["January", "February", "March", "April", "May", "June",
+           "July", "August", "September", "October", "November", "December"];
 
     // Upcoming 7 days: today through the next 6 days.
     const today = new Date();
@@ -3896,7 +3982,7 @@ function renderHomeBirthdayCelebrations() {
 
         weekDates.set(key, {
             order: i,
-            label: date.getDate() + " " + monthNames[date.getMonth()]
+            label: (isBangla ? toBanglaDigits(date.getDate()) : date.getDate()) + " " + monthNames[date.getMonth()]
         });
     }
 
@@ -3935,7 +4021,11 @@ function renderHomeBirthdayCelebrations() {
         "#birthdayButton .dashboard-kicker"
     );
     if (birthdayKicker) {
-        birthdayKicker.textContent = `${upcoming.length} BIRTHDAYS`;
+        const isBangla = window.DekkoLanguage?.get?.() === "bn";
+
+        birthdayKicker.textContent = isBangla
+            ? `${toBanglaDigits(upcoming.length)}টি জন্মদিন`
+            : `${upcoming.length} BIRTHDAYS`;
     }
 
     if (!upcoming.length) {
@@ -3945,12 +4035,18 @@ function renderHomeBirthdayCelebrations() {
     }
 
     list.innerHTML = upcoming.map(({ employee, dateLabel }) => {
-        const name = employee.employee_name || employee.name || "Unnamed Employee";
+        const name = getEmployeeDisplayName(employee);
         const designation = employee.designation || "";
         const department = employee.department || "";
-        const role = designation && department
-            ? `${designation} - ${window.DekkoLanguage?.translateDepartment(department) || department}`
-            : designation || department;
+        const displayDesignation = isBangla
+            ? window.DekkoLanguage?.translateDesignation(designation) || designation
+            : designation;
+        const displayDepartment = isBangla
+            ? window.DekkoLanguage?.translateDepartment(department) || department
+            : department;
+        const role = displayDesignation && displayDepartment
+            ? `${displayDesignation} - ${displayDepartment}`
+            : displayDesignation || displayDepartment;
 
         return `
             <article class="home-birthday-card">
@@ -3965,6 +4061,10 @@ function renderHomeBirthdayCelebrations() {
             </article>`;
     }).join("");
 }
+
+document.addEventListener("dekko:languagechange", () => {
+    renderHomeBirthdayCelebrations();
+});
 
 let selectedBirthdayMonth = null;
 let selectedBirthdayEmployees = [];
@@ -4015,7 +4115,7 @@ async function loadBirthdayEmployees(source) {
 
     try {
         const response = await fetch(
-            `${SUPABASE_URL}/rest/v1/${viewName}?select=employee_name,designation,department,birthday_text`,
+            `${SUPABASE_URL}/rest/v1/${viewName}?select=employee_name,employee_name_bangla,designation,department,birthday_text`,
             {
                 headers: {
                     apikey: SUPABASE_KEY,
@@ -4104,16 +4204,29 @@ function showBirthdayEmployees(month) {
                 <tbody>
                     ${selectedBirthdayEmployees.map((employee, index) => `
                         <tr>
-                            <td>${index + 1}</td>
-                            <td>${employee.name || employee.employee_name || ""}</td>
+                            <td>${(window.DEKKO_LANGUAGE === "bn"
+                                ? String(index + 1).replace(/[0-9]/g, digit => "০১২৩৪৫৬৭৮৯"[Number(digit)])
+                                : String(index + 1))}</td>
+                            <td>${getEmployeeDisplayName(employee)}</td>
                             <td>${employee.designation || ""}</td>
                             <td>${employee.department || ""}</td>
                             <td>${(() => {
                                 const parts = String(employee.birthday_text || "").split("-");
                                 if (parts.length === 2) {
                                     const day = parts[0].padStart(2, "0");
-                                    const monthLabel = birthdayMonthNames[parseInt(parts[1], 10) - 1];
-                                    return monthLabel ? `${day} ${monthLabel}` : employee.birthday_text || "";
+                                    const isBangla = window.DEKKO_LANGUAGE === "bn";
+                                    const englishMonths = birthdayMonthNames;
+                                    const bengaliMonths = [
+                                        "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল",
+                                        "মে", "জুন", "জুলাই", "আগস্ট",
+                                        "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+                                    ];
+                                    const monthIndex = parseInt(parts[1], 10) - 1;
+                                    const monthLabel = (isBangla ? bengaliMonths : englishMonths)[monthIndex];
+                                    const displayDay = isBangla
+                                        ? day.replace(/[0-9]/g, digit => "০১২৩৪৫৬৭৮৯"[Number(digit)])
+                                        : day;
+                                    return monthLabel ? `${displayDay} ${monthLabel}` : employee.birthday_text || "";
                                 }
                                 return employee.birthday_text || "";
                             })()}</td>
@@ -4124,6 +4237,12 @@ function showBirthdayEmployees(month) {
         </div>
     `;
 }
+
+document.addEventListener("dekko:languagechange", () => {
+    if (selectedBirthdayMonth) {
+        showBirthdayEmployees(selectedBirthdayMonth);
+    }
+});
 
 function exportBirthdayExcel() {
     if (!selectedBirthdayEmployees.length || !selectedBirthdayMonth) return;
@@ -4293,7 +4412,7 @@ if (designationFilter) {
                         ) === selectedDesignation;
 
                     const text =
-                        `${employee.employee_name || ""} ` +
+                        `${employee.employee_name || ""} ${employee.employee_name_bangla || ""} ` +
                         `${employee.employee_no || ""} ` +
                         `${employee.company || ""} ` +
                         `${employee.department || ""} ` +
@@ -5551,10 +5670,9 @@ setupEmployeeForm({
                     .filter(option => {
                         if (!option.value) return false;
                         const employee = employeeInfo.get(option.value);
-                        const name = String(employee?.employee_name || "Unnamed");
+                        const name = `${employee?.employee_name || ""} ${employee?.employee_name_bangla || ""}`.toLowerCase();
                         const no = String(option.value);
-                        return name.toLowerCase().includes(query) ||
-                               no.toLowerCase().includes(query);
+                        return name.includes(query) || no.toLowerCase().includes(query);
                     })
                     .slice(0, 12);
 
@@ -5564,7 +5682,7 @@ setupEmployeeForm({
                     button.className = "salary-employee-suggestion";
                     button.setAttribute("role", "option");
                     const employee = employeeInfo.get(option.value);
-                    const employeeName = String(employee?.employee_name || "Unnamed");
+                    const employeeName = getEmployeeDisplayName(employee);
                     button.textContent = `${option.value} (${employeeName})`;
 
                     button.addEventListener("click", function () {
@@ -5615,7 +5733,7 @@ setupEmployeeForm({
                         if (!option.value) return false;
                         const employee = employeeInfo.get(String(option.value));
                         const no = String(option.value).toLowerCase();
-                        const name = String(employee?.employee_name || "Unnamed").toLowerCase();
+                        const name = `${employee?.employee_name || ""} ${employee?.employee_name_bangla || ""}`.toLowerCase();
 
                         return no.includes(query) || name.includes(query);
                     })
@@ -5623,7 +5741,7 @@ setupEmployeeForm({
 
                 matches.forEach(option => {
                     const employee = employeeInfo.get(String(option.value));
-                    const name = String(employee?.employee_name || "Unnamed");
+                    const name = getEmployeeDisplayName(employee);
                     const button = document.createElement("button");
 
                     button.type = "button";
@@ -5781,7 +5899,7 @@ setupEmployeeForm({
                 (activeSalarySource === "factory"
                     ? "employee_directory_factory_public"
                     : "employee_directory_public") +
-                "?select=employee_no,employee_name,company,department,designation,joining_date,birthday&order=employee_name.asc",
+                "?select=employee_no,employee_name,employee_name_bangla,company,department,designation,joining_date,birthday&order=employee_name.asc",
                 { headers: apiHeaders() }
             );
 
@@ -5814,7 +5932,7 @@ setupEmployeeForm({
                 if (!employee.employee_no) return;
 
                 const no = String(employee.employee_no);
-                const name = employee.employee_name || "Unnamed";
+                const name = getEmployeeDisplayName(employee);
                 employeeNumbers.add(no);
                 employeeInfo.set(no, employee);
 
@@ -5836,6 +5954,46 @@ if (slipEmployee) {
 
             if (!employeeNumbers.size) throw new Error("No employees found.");
         }
+
+        document.addEventListener("dekko:languagechange", () => {
+            [employeeSelect, slipEmployee].forEach(select => {
+                if (!select) return;
+                const selectedValue = String(select.value || "");
+
+                Array.from(select.options).forEach(option => {
+                    if (!option.value) return;
+                    const employee = employeeInfo.get(String(option.value));
+                    if (!employee) return;
+
+                    const name = getEmployeeDisplayName(employee);
+                    option.textContent = select === slipEmployee
+                        ? `${option.value} (${name})`
+                        : [name, option.value, employee.department || ""]
+                            .filter(Boolean).join(" — ");
+                });
+
+                if (selectedValue) select.value = selectedValue;
+            });
+
+            if (employeeSelect?.value && salarySearchInput?.value) {
+                const option = Array.from(employeeSelect.options)
+                    .find(item => item.value === employeeSelect.value);
+                if (option) salarySearchInput.value = option.textContent;
+            }
+
+            if (slipEmployee?.value && slipSearchInput?.value) {
+                const option = Array.from(slipEmployee.options)
+                    .find(item => item.value === slipEmployee.value);
+                if (option) slipSearchInput.value = option.textContent;
+            }
+
+            if (salarySearchInput?.value && !employeeSelect?.value) {
+                salarySearchInput.dispatchEvent(new Event("input"));
+            }
+            if (slipSearchInput?.value && !slipEmployee?.value) {
+                slipSearchInput.dispatchEvent(new Event("input"));
+            }
+        });
 
         async function initializeSalary() {
             if (salarySummaryView) {
@@ -5952,7 +6110,7 @@ if (slipEmployee) {
                     : "salary_records_head_office";
 
                 const employeeParams = new URLSearchParams({
-                    select: "employee_no,employee_name,department,designation",
+                    select: "employee_no,employee_name,employee_name_bangla,department,designation",
                     order: "employee_name.asc"
                 });
 
@@ -6077,7 +6235,7 @@ if (slipEmployee) {
                     const query = String(searchInput?.value || "").trim().toLowerCase();
 
                     const filteredEmployees = sortedEmployees.filter(employee => {
-                        const name = String(employee.employee_name || "").toLowerCase();
+                        const name = `${employee.employee_name || ""} ${employee.employee_name_bangla || ""}`.toLowerCase();
                         const employeeNo = String(employee.employee_no || "").toLowerCase();
                         return !query || name.includes(query) || employeeNo.includes(query);
                     });
@@ -6108,7 +6266,7 @@ if (slipEmployee) {
                         addCell(row, String(index + 1));
                         addCell(row, employee.department || "-");
                         addCell(row, employee.employee_no || "-");
-                        addCell(row, employee.employee_name || "Unnamed");
+                        addCell(row, getEmployeeDisplayName(employee));
                         addCell(row, employee.designation || "-");
                         addCell(row, formatAmount(totals.bank), "salary-summary-amount");
                         addCell(row, formatAmount(totals.cash), "salary-summary-amount");
@@ -6171,6 +6329,19 @@ if (slipEmployee) {
                 }
 
                 renderSalarySummaryRows();
+
+                if (document.__dekkoSalarySummaryLanguageHandler) {
+                    document.removeEventListener(
+                        "dekko:languagechange",
+                        document.__dekkoSalarySummaryLanguageHandler
+                    );
+                }
+
+                document.__dekkoSalarySummaryLanguageHandler = renderSalarySummaryRows;
+                document.addEventListener(
+                    "dekko:languagechange",
+                    document.__dekkoSalarySummaryLanguageHandler
+                );
             } catch (error) {
                 console.error("Unable to load last month salary summary:", error);
                 if (status) status.textContent = error.message || "Unable to load salary summary.";
@@ -6308,7 +6479,55 @@ if (slipEmployee) {
             return Math.round((value + Number.EPSILON) * 100) / 100;
         }
 
+
+        function amountInBanglaWords(value, withDot = false) {
+            let number = Math.floor(Math.abs(Number(value) || 0));
+
+            const words = [
+                "শূন্য", "এক", "দুই", "তিন", "চার", "পাঁচ", "ছয়", "সাত", "আট", "নয়",
+                "দশ", "এগারো", "বারো", "তেরো", "চৌদ্দ", "পনেরো", "ষোলো", "সতেরো", "আঠারো", "উনিশ",
+                "বিশ", "একুশ", "বাইশ", "তেইশ", "চব্বিশ", "পঁচিশ", "ছাব্বিশ", "সাতাশ", "আটাশ", "ঊনত্রিশ",
+                "ত্রিশ", "একত্রিশ", "বত্রিশ", "তেত্রিশ", "চৌত্রিশ", "পঁয়ত্রিশ", "ছত্রিশ", "সাঁইত্রিশ", "আটত্রিশ", "ঊনচল্লিশ",
+                "চল্লিশ", "একচল্লিশ", "বিয়াল্লিশ", "তেতাল্লিশ", "চুয়াল্লিশ", "পঁয়তাল্লিশ", "ছেচল্লিশ", "সাতচল্লিশ", "আটচল্লিশ", "ঊনপঞ্চাশ",
+                "পঞ্চাশ", "একান্ন", "বাহান্ন", "তিপ্পান্ন", "চুয়ান্ন", "পঞ্চান্ন", "ছাপ্পান্ন", "সাতান্ন", "আটান্ন", "ঊনষাট",
+                "ষাট", "একষট্টি", "বাষট্টি", "তেষট্টি", "চৌষট্টি", "পঁয়ষট্টি", "ছেষট্টি", "সাতষট্টি", "আটষট্টি", "ঊনসত্তর",
+                "সত্তর", "একাত্তর", "বাহাত্তর", "তিয়াত্তর", "চুয়াত্তর", "পঁচাত্তর", "ছিয়াত্তর", "সাতাত্তর", "আটাত্তর", "ঊনআশি",
+                "আশি", "একাশি", "বিরাশি", "তিরাশি", "চুরাশি", "পঁচাশি", "ছিয়াশি", "সাতাশি", "আটাশি", "ঊননব্বই",
+                "নব্বই", "একানব্বই", "বিরানব্বই", "তিরানব্বই", "চুরানব্বই", "পঁচানব্বই", "ছিয়ানব্বই", "সাতানব্বই", "আটানব্বই", "নিরানব্বই"
+            ];
+
+            function underThousand(n) {
+                if (n < 100) return words[n];
+                const hundreds = Math.floor(n / 100);
+                const remainder = n % 100;
+                return words[hundreds] + "শত" +
+                    (remainder ? " " + words[remainder] : "");
+            }
+
+            if (number === 0) return "শূন্য টাকা মাত্র" + (withDot ? "." : "");
+
+            const groups = [
+                [10000000, "কোটি"],
+                [100000, "লাখ"],
+                [1000, "হাজার"],
+                [1, ""]
+            ];
+
+            const parts = [];
+
+            for (const [size, label] of groups) {
+                if (number >= size) {
+                    const count = Math.floor(number / size);
+                    number %= size;
+                    parts.push(underThousand(count) + (label ? " " + label : ""));
+                }
+            }
+
+            return parts.join(" ") + " টাকা মাত্র" + (withDot ? "." : "");
+        }
+
         function salaryAmountInWords(value) {
+            if (window.DEKKO_LANGUAGE === "bn") return amountInBanglaWords(value);
             let number = Math.floor(Math.abs(value));
 
             const ones = [
@@ -6399,6 +6618,7 @@ if (slipEmployee) {
             }
         }
 
+        document.addEventListener("dekko:languagechange", updateNet);
         const salaryAmountIds = [
             "payableSalary", "basicSalary", "houseRentAllowance",
             "medicalAllowance", "conveyanceAllowance", "othersAllowance",
@@ -7045,10 +7265,11 @@ if (slipEmployee) {
                         return "—";
                     };
 
+                    const payslipDateLocale = window.DEKKO_LANGUAGE === "bn" ? "bn-BD" : "en-GB";
                     const monthDate = new Date(record.salary_month + "-01T12:00:00");
                     const monthName = Number.isNaN(monthDate.getTime())
                         ? record.salary_month
-                        : monthDate.toLocaleDateString("en-GB", {
+                        : monthDate.toLocaleDateString(payslipDateLocale, {
                             month: "long",
                             year: "numeric"
                         });
@@ -7059,11 +7280,11 @@ if (slipEmployee) {
 
                     const period = Number.isNaN(monthDate.getTime())
                         ? record.salary_month
-                        : "01 " + monthDate.toLocaleDateString("en-GB", {
+                        : "01 " + monthDate.toLocaleDateString(payslipDateLocale, {
                             month: "short",
                             year: "numeric"
                         }) + " – " + lastDay + " " +
-                        monthDate.toLocaleDateString("en-GB", {
+                        monthDate.toLocaleDateString(payslipDateLocale, {
                             month: "short",
                             year: "numeric"
                         });
@@ -7150,6 +7371,7 @@ if (slipEmployee) {
                     }
 
                     function amountInWords(value) {
+                        if (window.DEKKO_LANGUAGE === "bn") return amountInBanglaWords(value, true);
                         let number = Math.floor(Math.abs(value));
                         if (number === 0) return "Zero Taka Only";
 
@@ -7251,7 +7473,7 @@ if (slipEmployee) {
                                 <div class="payslip-info-tables-grid">
                                     ${infoTable([
                                         ["Employee ID", record.employee_no || employee.employee_no || "—"],
-                                        ["Employee Name", employee.employee_name || "—"],
+                                        ["Employee Name", getEmployeeDisplayName(employee)],
                                         ["Designation", optionalDetails[0][1]],
                                         ["Department", employee.department || "—"],
                                         ["Joining Date", optionalDetails[1][1]],
@@ -7564,7 +7786,7 @@ if (departmentFilter) {
             const matchesDepartment = !selectedDepartment ||
                 String(employee.department || "Other").trim().toLowerCase() === selectedDepartment.toLowerCase();
 
-            const text = `${employee.employee_name || ""} ${employee.employee_no || ""} ${employee.company || ""} ${employee.department || ""} ${employee.designation || ""}`;
+            const text = `${employee.employee_name || ""} ${employee.employee_name_bangla || ""} ${employee.employee_no || ""} ${employee.company || ""} ${employee.department || ""} ${employee.designation || ""}`;
             const matchesSearch = !searchText || text.toLowerCase().includes(searchText);
 
             return matchesDesignation && matchesBloodGroup && matchesDepartment && matchesSearch;
@@ -7586,7 +7808,7 @@ if (bloodGroupFilter) {
                 normalizeDesignation(employee.designation) === selectedDesignation;
             const matchesBloodGroup = !selectedBloodGroup ||
                 String(employee.blood_group || "").trim().toUpperCase() === selectedBloodGroup;
-            const text = `${employee.employee_name || ""} ${employee.employee_no || ""} ${employee.company || ""} ${employee.department || ""} ${employee.designation || ""}`;
+            const text = `${employee.employee_name || ""} ${employee.employee_name_bangla || ""} ${employee.employee_no || ""} ${employee.company || ""} ${employee.department || ""} ${employee.designation || ""}`;
             const matchesSearch = !searchText || text.toLowerCase().includes(searchText);
             return matchesDesignation &&
                 matchesBloodGroup &&
@@ -7683,17 +7905,26 @@ if (bloodGroupFilter) {
         for (let year = selectedYear - 2; year <= selectedYear + 2; year++) {
             const option = document.createElement("option");
             option.value = String(year);
-            option.textContent = String(year);
+            option.textContent = window.DekkoLanguage?.get?.() === "bn"
+                ? toBanglaDigits(year)
+                : String(year);
             yearSelect.appendChild(option);
         }
         yearSelect.value = String(selectedYear);
     }
 
     function buildMonthButtons() {
+        const BANGLA_MONTHS = [
+            "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+            "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+        ];
+        const isBangla = window.DekkoLanguage?.get?.() === "bn";
+
         monthButtons.innerHTML = MONTHS.map((name, index) =>
             '<button type="button" class="holiday-calendar-month' +
             (index === selectedMonth ? ' active' : '') +
-            '" data-month="' + index + '">' + name + '</button>'
+            '" data-month="' + index + '">' +
+            (isBangla ? BANGLA_MONTHS[index] : name) + '</button>'
         ).join("");
 
         monthButtons.querySelectorAll("[data-month]").forEach(button => {
@@ -7718,6 +7949,15 @@ if (bloodGroupFilter) {
             if (info.holiday) totalHolidays++;
         }
 
+        const isBangla = window.DekkoLanguage?.get?.() === "bn";
+        const banglaLabels = {
+            "Government Holidays": "সরকারি ছুটি",
+            "Weekly Holidays": "সাপ্তাহিক ছুটি",
+            "Office Holidays": "অফিস ছুটি",
+            "Total Holidays": "মোট ছুটি",
+            "Working Days": "কর্মদিবস"
+        };
+
         const items = [
             ["Government Holidays", governmentDays],
             ["Weekly Holidays", weeklyDays],
@@ -7727,8 +7967,11 @@ if (bloodGroupFilter) {
         ];
 
         summary.innerHTML = items.map(item =>
-            '<div class="holiday-summary-item"><strong>' + item[1] +
-            '</strong><span>' + item[0] + '</span></div>'
+            '<div class="holiday-summary-item"><strong>' +
+            (isBangla ? toBanglaDigits(item[1]) : item[1]) +
+            '</strong><span>' +
+            (isBangla ? banglaLabels[item[0]] : item[0]) +
+            '</span></div>'
         ).join("");
     }
 
@@ -7749,15 +7992,15 @@ if (bloodGroupFilter) {
 
             if (info.special) {
                 classes += " special-working";
-                labels.push("Special Working Day");
+                labels.push(window.DekkoLanguage?.get?.() === "bn" ? "বিশেষ কর্মদিবস" : "Special Working Day");
             } else {
                 if (info.government) {
                     classes += " government";
-                    labels.push("Government Holiday");
+                    labels.push(window.DekkoLanguage?.get?.() === "bn" ? "সরকারি ছুটি" : "Government Holiday");
                 }
                 if (info.office) {
                     classes += " office";
-                    labels.push("Office Holiday");
+                    labels.push(window.DekkoLanguage?.get?.() === "bn" ? "অফিস ছুটি" : "Office Holiday");
                 }
                 if (info.weekly) {
                     if (!info.government && !info.office) {
@@ -7771,7 +8014,10 @@ if (bloodGroupFilter) {
 
             cells.push(
                 '<div class="' + classes + '" data-date="' + info.key + '">' +
-                '<span class="day-number">' + day + '</span>' +
+                '<span class="day-number">' +
+                (window.DekkoLanguage?.get?.() === "bn"
+                    ? toBanglaDigits(day)
+                    : day) + '</span>' +
                 labels.map(label =>
                     '<span class="day-label">' + escapeHTML(label) + '</span>'
                 ).join("") +
@@ -7792,9 +8038,11 @@ if (bloodGroupFilter) {
 
         function renderEntry(day, info, category) {
             const date = new Date(info.key + "T00:00:00");
-            const readableDate = date.toLocaleDateString("en-GB", {
-                day: "numeric", month: "long", year: "numeric"
-            });
+            const isBangla = window.DekkoLanguage?.get?.() === "bn";
+            const readableDate = date.toLocaleDateString(
+                isBangla ? "bn-BD" : "en-GB",
+                { day: "numeric", month: "long", year: "numeric" }
+            );
 
             const titles = info.records
                 .map(record => record.title)
@@ -7812,7 +8060,10 @@ if (bloodGroupFilter) {
             const isSpecialWorkingDay = category === "Special Working Day";
 
             const displayHeading = (isCategoryHoliday || isSpecialWorkingDay)
-                ? readableDate + " (" + date.toLocaleDateString("en-US", { weekday: "long" }) + ")"
+                ? readableDate + " (" + date.toLocaleDateString(
+                    isBangla ? "bn-BD" : "en-US",
+                    { weekday: "long" }
+                ) + ")"
                 : readableDate + " — " + title;
 
             const governmentNames = category === "Government Holiday"
@@ -7837,9 +8088,11 @@ if (bloodGroupFilter) {
                 ? info.records.map(record =>
                     '<div class="holiday-calendar-event-actions">' +
                     '<button type="button" data-calendar-edit="' +
-                    escapeHTML(record.id) + '">Edit</button>' +
+                    escapeHTML(record.id) + '">' +
+                    (isBangla ? "সম্পাদনা" : "Edit") + '</button>' +
                     '<button type="button" data-calendar-delete="' +
-                    escapeHTML(record.id) + '">Delete</button>' +
+                    escapeHTML(record.id) + '">' +
+                    (isBangla ? "মুছুন" : "Delete") + '</button>' +
                     '</div>'
                 ).join("")
                 : "";
@@ -7848,8 +8101,13 @@ if (bloodGroupFilter) {
                 '<strong>' + escapeHTML(displayHeading) + '</strong>' +
                 governmentNames +
                 (isSpecialWorkingDay
-                    ? '<p>' + escapeHTML(category + (titles.length ? ' — ' + titles.join(" · ") : '')) + '</p>'
-                    : (!isCategoryHoliday && category ? '<p>' + escapeHTML(category) + '</p>' : '')) +
+                    ? '<p>' + escapeHTML(
+                        (isBangla ? "বিশেষ কর্মদিবস" : category) +
+                        (titles.length ? ' — ' + titles.join(" · ") : '')
+                    ) + '</p>'
+                    : (!isCategoryHoliday && category
+                        ? '<p>' + escapeHTML(category) + '</p>'
+                        : '')) +
                 (isCategoryHoliday ? '' : descriptions) + actions + '</article>';
         }
 
@@ -7906,14 +8164,18 @@ if (bloodGroupFilter) {
             if (target) {
                 target.innerHTML = groups[group].length
                     ? groups[group].join("")
-                    : '<p class="holiday-empty">No holidays this month.</p>';
+                    : (window.DekkoLanguage?.get?.() === "bn"
+                        ? '<p class="holiday-empty">এই মাসে কোনো ছুটি নেই।</p>'
+                        : '<p class="holiday-empty">No holidays this month.</p>');
             }
         });
 
         if (eventList) {
             eventList.innerHTML = groups.other.length
                 ? groups.other.join("")
-                : '<p class="holiday-empty">No special working days or other entries this month.</p>';
+                : (window.DekkoLanguage?.get?.() === "bn"
+                    ? '<p class="holiday-empty">এই মাসে কোনো বিশেষ কর্মদিবস বা অন্যান্য তথ্য নেই।</p>'
+                    : '<p class="holiday-empty">No special working days or other entries this month.</p>');
         }
     }
 
@@ -7922,7 +8184,14 @@ if (bloodGroupFilter) {
             selectedYear, selectedMonth + 1, 0
         ).getDate();
 
-        monthTitle.textContent = MONTHS[selectedMonth] + " " + selectedYear;
+        const BANGLA_MONTHS = [
+            "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+            "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+        ];
+        const isBangla = window.DekkoLanguage?.get?.() === "bn";
+        monthTitle.textContent = (
+            isBangla ? BANGLA_MONTHS[selectedMonth] : MONTHS[selectedMonth]
+        ) + " " + (isBangla ? toBanglaDigits(selectedYear) : selectedYear);
         holidayPage.dataset.month = String(selectedMonth);
         buildMonthButtons();
         renderSummary(daysInMonth);
@@ -7933,7 +8202,9 @@ if (bloodGroupFilter) {
     async function loadYearRecords() {
         const requestId = ++loadRequest;
         const year = selectedYear;
-        status.textContent = "Loading calendar data...";
+        status.textContent = window.DekkoLanguage?.get?.() === "bn"
+            ? "ক্যালেন্ডারের তথ্য লোড হচ্ছে..."
+            : "Loading calendar data...";
 
         try {
             const response = await fetch(
@@ -7962,8 +8233,9 @@ if (bloodGroupFilter) {
             if (requestId !== loadRequest) return;
             calendarRecords = [];
             renderCalendar();
-            status.textContent =
-                "Could not load saved holidays. " + error.message;
+            status.textContent = window.DekkoLanguage?.get?.() === "bn"
+                ? "সংরক্ষিত ছুটির তথ্য লোড করা যায়নি। " + error.message
+                : "Could not load saved holidays. " + error.message;
         }
     }
 
@@ -7981,6 +8253,12 @@ if (bloodGroupFilter) {
     }
 
     window.addEventListener("holidayCalendarRefresh", loadYearRecords);
+
+    window.addEventListener("dekko:languagechange", () => {
+        buildMonthButtons();
+        buildYearSelector();
+        renderCalendar();
+    });
 })();
 
 
@@ -7991,6 +8269,8 @@ if (bloodGroupFilter) {
 
     const ADMIN_UID = "f0fcbd2e-003e-4fc2-bc2e-51b13c5f0814";
     const $ = id => document.getElementById(id);
+    const uiText = (en, bn) =>
+        window.DekkoLanguage?.get?.() === "bn" ? bn : en;
 
     const adminPanel = $("holidayCalendarAdmin");
     const form = $("holidayCalendarForm");
@@ -8031,10 +8311,24 @@ if (bloodGroupFilter) {
     function resetForm() {
         form.reset();
         recordId.value = "";
-        formTitle.textContent = "Manage Holiday";
-        saveButton.textContent = "Save Holiday";
+        formTitle.textContent = uiText("Manage Holiday", "ছুটি ব্যবস্থাপনা");
+        saveButton.textContent = uiText("Save Holiday", "ছুটি সংরক্ষণ করুন");
         cancelButton.style.display = "none";
     }
+
+    window.addEventListener("dekko:languagechange", () => {
+        if (recordId.value) {
+            formTitle.textContent = uiText("Edit Calendar Entry", "ক্যালেন্ডারের তথ্য সম্পাদনা");
+            saveButton.textContent = uiText("Update Entry", "তথ্য আপডেট করুন");
+        } else {
+            formTitle.textContent = uiText("Manage Holiday", "ছুটি ব্যবস্থাপনা");
+            saveButton.textContent = uiText("Save Holiday", "ছুটি সংরক্ষণ করুন");
+        }
+
+        if (cancelButton.style.display !== "none") {
+            cancelButton.textContent = uiText("Cancel Edit", "সম্পাদনা বাতিল করুন");
+        }
+    });
 
     function showAdminStatus(message) {
         adminStatus.textContent = message;
@@ -8103,7 +8397,7 @@ if (bloodGroupFilter) {
             if (!(await verifyAdmin())) {
                 window.holidayCalendarIsAdmin = false;
                 adminPanel.style.display = "none";
-                showAdminStatus("Admin verification failed. Please log in again.");
+                showAdminStatus(uiText("Admin verification failed. Please log in again.", "অ্যাডমিন যাচাই ব্যর্থ হয়েছে। অনুগ্রহ করে আবার লগইন করুন।"));
                 return;
             }
 
@@ -8118,7 +8412,7 @@ if (bloodGroupFilter) {
             );
 
             const record = Array.isArray(response) ? response[0] : response;
-            if (!record) throw new Error("Calendar record was not found.");
+            if (!record) throw new Error(uiText("Calendar record was not found.", "ক্যালেন্ডারের তথ্য খুঁজে পাওয়া যায়নি।"));
 
             if (editButton) {
                 recordId.value = String(record.id);
@@ -8126,16 +8420,16 @@ if (bloodGroupFilter) {
                 typeInput.value = record.event_type;
                 titleInput.value = record.title || "";
                 descriptionInput.value = record.description || "";
-                formTitle.textContent = "Edit Calendar Entry";
-                saveButton.textContent = "Update Entry";
+                formTitle.textContent = uiText("Edit Calendar Entry", "ক্যালেন্ডারের তথ্য সম্পাদনা");
+                saveButton.textContent = uiText("Update Entry", "তথ্য আপডেট করুন");
                 cancelButton.style.display = "inline-block";
-                showAdminStatus("Editing selected entry.");
+                showAdminStatus(uiText("Editing selected entry.", "নির্বাচিত তথ্য সম্পাদনা করা হচ্ছে।"));
                 adminPanel.scrollIntoView({ behavior: "smooth", block: "start" });
                 return;
             }
 
             if (!window.confirm(
-                'Delete "' + (record.title || "this calendar entry") +
+                'Delete "' + (record.title || uiText("this calendar entry", "এই ক্যালেন্ডার এন্ট্রি")) +
                 '" on ' + record.event_date + '?'
             )) return;
 
@@ -8149,7 +8443,7 @@ if (bloodGroupFilter) {
             );
 
             resetForm();
-            showAdminStatus("Calendar entry deleted.");
+            showAdminStatus(uiText("Calendar entry deleted.", "ক্যালেন্ডারের তথ্য মুছে ফেলা হয়েছে।"));
             await refreshCalendar();
         } catch (error) {
             showAdminStatus(error.message);
@@ -8168,13 +8462,13 @@ if (bloodGroupFilter) {
     form.addEventListener("submit", async function (event) {
         event.preventDefault();
         saveButton.disabled = true;
-        showAdminStatus("Verifying Admin and saving...");
+        showAdminStatus(uiText("Verifying Admin and saving...", "অ্যাডমিন যাচাই ও তথ্য সংরক্ষণ করা হচ্ছে..."));
 
         try {
             if (!(await verifyAdmin())) {
                 window.holidayCalendarIsAdmin = false;
                 adminPanel.style.display = "none";
-                throw new Error("Admin verification failed. Please log in again.");
+                throw new Error(uiText("Admin verification failed. Please log in again.", "অ্যাডমিন যাচাই ব্যর্থ হয়েছে। অনুগ্রহ করে আবার লগইন করুন।"));
             }
 
             const eventType = typeInput.value;
@@ -8188,7 +8482,7 @@ if (bloodGroupFilter) {
             };
 
             if (!payload.event_date || !payload.title) {
-                throw new Error("Please enter a date and title.");
+                throw new Error(uiText("Please enter a date and title.", "অনুগ্রহ করে তারিখ ও শিরোনাম লিখুন।"));
             }
 
             let url = SUPABASE_URL + "/rest/v1/office_calendar";
@@ -8208,7 +8502,7 @@ if (bloodGroupFilter) {
             });
 
             resetForm();
-            showAdminStatus("Calendar entry saved successfully.");
+            showAdminStatus(uiText("Calendar entry saved successfully.", "ক্যালেন্ডারের তথ্য সফলভাবে সংরক্ষণ করা হয়েছে।"));
             await refreshCalendar();
         } catch (error) {
             showAdminStatus(error.message);
@@ -8237,14 +8531,23 @@ if (bloodGroupFilter) {
         if (!dateElement) return;
 
         const now = new Date();
+        const isBangla = window.DekkoLanguage?.get?.() === "bn";
+        const banglaMonths = [
+            "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+            "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+        ];
         dateElement.innerHTML =
-            '<span class="holiday-today-day">' + now.getDate() + '</span>' +
+            '<span class="holiday-today-day">' +
+            (isBangla ? toBanglaDigits(now.getDate()) : now.getDate()) +
+            '</span>' +
             '<span class="holiday-today-month">' +
-            now.toLocaleString("en-US", { month: "short" }).toUpperCase() +
+            (isBangla ? banglaMonths[now.getMonth()] :
+                now.toLocaleString("en-US", { month: "short" }).toUpperCase()) +
             '</span>';
     }
 
     updateHolidayTodayDate();
+    window.addEventListener("dekko:languagechange", updateHolidayTodayDate);
     setInterval(updateHolidayTodayDate, 60000);
 })();
 
@@ -8256,11 +8559,18 @@ if (bloodGroupFilter) {
         if (!day || !month) return;
 
         const now = new Date();
-        day.textContent = now.getDate();
-        month.textContent = now.toLocaleString("en-US", { month: "short" }).toUpperCase();
+        const isBangla = window.DekkoLanguage?.get?.() === "bn";
+        const banglaMonths = [
+            "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+            "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+        ];
+        day.textContent = isBangla ? toBanglaDigits(now.getDate()) : now.getDate();
+        month.textContent = isBangla ? banglaMonths[now.getMonth()] :
+            now.toLocaleString("en-US", { month: "short" }).toUpperCase();
     }
 
     updateHolidayPageTodayDate();
+    window.addEventListener("dekko:languagechange", updateHolidayPageTodayDate);
     setInterval(updateHolidayPageTodayDate, 60000);
 })();
 
@@ -8351,7 +8661,7 @@ if (bloodGroupFilter) {
 
     async function loadDirectory() {
         const response = await fetch(
-            employeeEndpoint + "?select=employee_no,employee_name,designation,department,group_department&order=employee_name.asc",
+            employeeEndpoint + "?select=employee_no,employee_name,employee_name_bangla,designation,department,group_department&order=employee_name.asc",
             { headers: apiHeaders(false) }
         );
         if (!response.ok) {
@@ -8384,7 +8694,7 @@ if (bloodGroupFilter) {
     }
 
     function displayName(employee) {
-        return String(employee && employee.employee_name || "").trim();
+        return getEmployeeDisplayName(employee);
     }
 
     function employeeLabel(employee) {
@@ -9808,7 +10118,7 @@ function renderTree() {
 
         try {
             const response = await fetch(
-                `${SUPABASE_URL}/rest/v1/${view}?select=employee_no,employee_name,designation,company,department,phone_official,email_official,blood_group,joining_date,photo_path&order=employee_name.asc`,
+                `${SUPABASE_URL}/rest/v1/${view}?select=employee_no,employee_name,employee_name_bangla,designation,company,department,phone_official,email_official,blood_group,joining_date,photo_path&order=employee_name.asc`,
                 {
                     headers: {
                         apikey: SUPABASE_KEY,
@@ -9822,7 +10132,7 @@ function renderTree() {
             records.forEach(employee => {
                 const option = document.createElement("option");
                 option.value = String(employee.employee_no || "");
-                option.textContent = `${employee.employee_name || "Unknown"} (${employee.employee_no || "-"})`;
+                option.textContent = `${getEmployeeDisplayName(employee)} (${employee.employee_no || "-"})`;
                 select.appendChild(option);
             });
 
@@ -9837,7 +10147,7 @@ function renderTree() {
                 if (defaultEmployee) {
                     const employeeNo = String(defaultEmployee.employee_no);
                     select.value = employeeNo;
-                    search.value = `${defaultEmployee.employee_name || ""} (${employeeNo})`;
+                    search.value = `${getEmployeeDisplayName(defaultEmployee)} (${employeeNo})`;
                     showEmployee(employeeNo);
                 }
             }
@@ -9850,7 +10160,8 @@ function renderTree() {
     function filterEmployees() {
         const query = search.value.trim().toLocaleLowerCase();
         const filtered = records.filter(employee =>
-            String(employee.employee_name || "").toLocaleLowerCase().includes(query) ||
+            (String(employee.employee_name || "").toLocaleLowerCase().includes(query) ||
+             String(employee.employee_name_bangla || "").toLocaleLowerCase().includes(query)) ||
             String(employee.employee_no || "").toLocaleLowerCase().includes(query)
         );
 
@@ -9858,7 +10169,7 @@ function renderTree() {
         filtered.forEach(employee => {
             const option = document.createElement("option");
             option.value = String(employee.employee_no || "");
-            option.textContent = `${employee.employee_name || "Unknown"} (${employee.employee_no || "-"})`;
+            option.textContent = `${getEmployeeDisplayName(employee)} (${employee.employee_no || "-"})`;
             select.appendChild(option);
         });
 
@@ -9882,7 +10193,7 @@ function renderTree() {
             button.setAttribute("role", "option");
 
             const name = document.createElement("strong");
-            name.textContent = employee.employee_name || "Unknown";
+            name.textContent = getEmployeeDisplayName(employee);
 
             const number = document.createElement("small");
             number.textContent = `ID: ${employee.employee_no || "-"}`;
@@ -9890,7 +10201,7 @@ function renderTree() {
             button.append(name, number);
             button.addEventListener("click", () => {
                 const employeeNo = String(employee.employee_no || "");
-                search.value = `${employee.employee_name || ""} (${employeeNo})`;
+                search.value = `${getEmployeeDisplayName(employee)} (${employeeNo})`;
                 select.value = employeeNo;
                 suggestions.hidden = true;
                 search.setAttribute("aria-expanded", "false");
@@ -9921,7 +10232,7 @@ function renderTree() {
         selectedEmployee = employee;
         setStatus("Loading protected NID information...");
 
-        document.getElementById("idCardName").textContent = employee.employee_name || "-";
+        document.getElementById("idCardName").textContent = getEmployeeDisplayName(employee);
         document.getElementById("idCardNumber").textContent = employee.employee_no || "-";
         document.getElementById("idCardBloodValue").textContent = employee.blood_group || "—";
         const joiningDate = employee.joining_date
@@ -10035,6 +10346,31 @@ function renderTree() {
         search.setAttribute("aria-expanded", "false");
         showEmployee(select.value);
     });
+    document.addEventListener("dekko:languagechange", () => {
+        select.querySelectorAll("option").forEach(option => {
+            if (!option.value) return;
+
+            const employee = records.find(item =>
+                String(item.employee_no) === String(option.value)
+            );
+
+            if (employee) {
+                option.textContent =
+                    `${getEmployeeDisplayName(employee)} (${employee.employee_no || "-"})`;
+            }
+        });
+
+        if (selectedEmployee) {
+            document.getElementById("idCardName").textContent =
+                getEmployeeDisplayName(selectedEmployee);
+
+            search.value =
+                `${getEmployeeDisplayName(selectedEmployee)} (${selectedEmployee.employee_no})`;
+        } else if (search.value.trim()) {
+            filterEmployees();
+        }
+    });
+
     printButton.addEventListener("click", () => {
         if (!selectedEmployee || printButton.disabled) return;
 

@@ -18,9 +18,15 @@
         const button = document.getElementById("dekkoThemeToggle");
         if (!button) return;
 
-        button.textContent = theme === "dark" ? "☀ Light Mode" : "☾ Dark Mode";
-        button.setAttribute("aria-label",
-            theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode");
+        const isBangla = window.DekkoLanguage?.get?.() === "bn";
+
+        button.textContent = isBangla
+            ? (theme === "dark" ? "☀ লাইট মোড" : "☾ ডার্ক মোড")
+            : (theme === "dark" ? "☀ Light Mode" : "☾ Dark Mode");
+
+        button.setAttribute("aria-label", isBangla
+            ? (theme === "dark" ? "লাইট মোড চালু করুন" : "ডার্ক মোড চালু করুন")
+            : (theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"));
         button.setAttribute("aria-pressed", String(theme === "dark"));
     }
 
@@ -45,6 +51,11 @@
             applyTheme(next);
         });
     }
+
+
+    document.addEventListener("dekko:languagechange", function () {
+        applyTheme(getTheme());
+    });
 
     initTheme();
 })();
