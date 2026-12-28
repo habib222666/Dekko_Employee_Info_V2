@@ -2925,9 +2925,16 @@ async function restoreSavedAdminSession() {
             ? ["ক্রমিক", "বিভাগ", "নাম", "পদবি", "পিএবিএক্স"]
             : ["Sl.", "Department", "Name", "Designation", "PABX"];
 
-        pabxHeaders.forEach(label => {
+        pabxHeaders.forEach((label, headerIndex) => {
             const th = document.createElement("th");
             th.textContent = label;
+            th.className = [
+                "pabx-serial-header",
+                "pabx-department-header",
+                "pabx-name-header",
+                "pabx-designation-header",
+                "pabx-number-header"
+            ][headerIndex];
             headerRow.appendChild(th);
         });
 
@@ -2949,6 +2956,7 @@ async function restoreSavedAdminSession() {
             departmentSerial = isNewDepartment ? 1 : departmentSerial + 1;
 
             const slCell = document.createElement("td");
+            slCell.className = "pabx-serial-cell";
             slCell.textContent = isBangla
                 ? toBanglaDigits(departmentSerial)
                 : String(departmentSerial);
@@ -2975,6 +2983,11 @@ async function restoreSavedAdminSession() {
                 employee.pabx_number || "-"
             ].forEach((value, valueIndex) => {
                 const td = document.createElement("td");
+                td.className = [
+                    "pabx-name-cell",
+                    "pabx-designation-cell",
+                    "pabx-number-cell"
+                ][valueIndex];
                 td.textContent = valueIndex === 2
                     ? toBanglaDigits(value)
                     : String(value);
@@ -2992,6 +3005,8 @@ async function restoreSavedAdminSession() {
         if (!pabxSearchInput) return;
         const query = pabxSearchInput.value.trim().toLocaleLowerCase();
 
+        const isBangla = window.DekkoLanguage?.get?.() === "bn";
+
         if (!query) {
             if (pabxSuggestions) {
                 pabxSuggestions.replaceChildren();
@@ -2999,9 +3014,13 @@ async function restoreSavedAdminSession() {
             }
             pabxSearchInput.setAttribute("aria-expanded", "false");
             renderPabxTable(pabxEmployees);
+            const sourceLabel = pabxSourceName === "Factory"
+                ? "ফ্যাক্টরি" : "হেড অফিস";
             pabxStatus.textContent = pabxEmployees.length
-                ? `${pabxSourceName}: ${pabxEmployees.length} employees`
-                : "No employees found.";
+                ? (isBangla
+                    ? `${sourceLabel}: ${toBanglaDigits(pabxEmployees.length)} জন কর্মী`
+                    : `${pabxSourceName}: ${pabxEmployees.length} employees`)
+                : (isBangla ? "কোনো কর্মী পাওয়া যায়নি।" : "No employees found.");
             return;
         }
 
@@ -3013,8 +3032,10 @@ async function restoreSavedAdminSession() {
         renderPabxSuggestions(matches);
         renderPabxTable(matches);
         pabxStatus.textContent = matches.length
-            ? `Search results: ${matches.length} employees`
-            : "No matching employees found.";
+            ? (isBangla
+                ? `সার্চের ফলাফল: ${toBanglaDigits(matches.length)} জন কর্মী`
+                : `Search results: ${matches.length} employees`)
+            : (isBangla ? "কোনো মিল পাওয়া যায়নি।" : "No matching employees found.");
     }
 
     document.addEventListener("dekko:languagechange", updatePabxSearch);
@@ -3050,7 +3071,9 @@ async function restoreSavedAdminSession() {
             pabxSuggestions.replaceChildren();
             pabxSuggestions.hidden = true;
         }
-        pabxStatus.textContent = "Loading employees...";
+        pabxStatus.textContent = window.DekkoLanguage?.get?.() === "bn"
+            ? "কর্মীদের তথ্য লোড হচ্ছে..."
+            : "Loading employees...";
         pabxContent.replaceChildren();
 
         try {

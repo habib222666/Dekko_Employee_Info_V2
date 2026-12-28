@@ -15051,3 +15051,22 @@ html[lang="bn"] body #bloodGroupFilter option,
 html[lang="bn"] body #allEmployeesBackButton {
     font-family: "SolaimanLipi", sans-serif !important;
 }
+
+
+/* EMPLOYEE PABX TABLE: CENTER ALL EXCEPT NAME AND DESIGNATION */
+.employee-pabx-table th {
+    text-align: center;
+}
+
+.employee-pabx-table .pabx-name-header,
+.employee-pabx-table .pabx-designation-header,
+.employee-pabx-table .pabx-name-cell,
+.employee-pabx-table .pabx-designation-cell {
+    text-align: left;
+}
+
+.employee-pabx-table .pabx-serial-cell,
+.employee-pabx-table .pabx-department-cell,
+.employee-pabx-table .pabx-number-cell {
+    text-align: center;
+}
