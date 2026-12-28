@@ -4786,3 +4786,22 @@ html[lang="bn"] body #allEmployeesPage #allEmployeesBackButton {
     font-family: "SolaimanLipi", sans-serif !important;
     font-style: normal !important;
 }
+
+/* FIX: Move language buttons to second row on phones */
+@media (max-width: 600px) {
+    html body #listPage > #welcomeContainer > #dashboardTopActions {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+    }
+
+    html body #dashboardTopActions > #dekkoLanguageToggle {
+        order: 10 !important;
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        justify-content: center !important;
+        margin: 0 auto !important;
+    }
+}
