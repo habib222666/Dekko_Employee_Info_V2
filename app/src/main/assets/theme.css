@@ -4241,3 +4241,18 @@ html[lang="bn"] body #allEmployeesPage #allEmployeesBackButton {
         margin: 0 auto !important;
     }
 }
+
+/* DEKKO: GLOBAL SOLAIMANLIPI FOR BANGLA MODE */
+html[lang="bn"] body,
+html[lang="bn"] body :is(*, #dekkoBanglaFontOverride):not(#homeBirthdayTitle):not(.birthday-hero-script):not(.birthday-hero-message) {
+    font-family: "SolaimanLipi", sans-serif !important;
+}
+
+/* Keep Birthday decorative font unchanged. */
+html[lang="bn"] body #homeBirthdayTitle {
+    font-family: "BenSen Handwriting", cursive !important;
+}
+html[lang="bn"] body #birthdayPage .birthday-hero-script,
+html[lang="bn"] body #birthdayPage .birthday-hero-message {
+    font-family: "BenSen Handwriting", cursive !important;
+}

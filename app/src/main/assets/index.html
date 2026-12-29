@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>LIVE TEST - Employee App</title>
-<link rel="stylesheet" href="style.css?v=20261228solaimanfont1">
+<link rel="stylesheet" href="style.css?v=20261229solaimanall1">
 <link rel="stylesheet" href="salary-layout.css?v=20261210printblacktextv1">
-<link rel="stylesheet" href="theme.css?v=20261228solaimanfont1">
+<link rel="stylesheet" href="theme.css?v=20261229solaimanall1">
 
 <style id="employeeSquareCropStyles">
 #photoCropEditor {
@@ -468,7 +468,7 @@
                     <div class="holiday-calendar-admin-actions">
                         <button type="submit" id="holidayCalendarSaveButton">Save Holiday</button>
                         <button type="button" id="holidayCalendarCancelEdit"
-                                style="display:none;">Cancel Edit</button>
+                                style="display:none;">সম্পাদনা বাতিল</button>
                     </div>
                     <p id="holidayCalendarAdminStatus" role="status"></p>
                 </form>
@@ -1293,31 +1293,31 @@ View Employee Details &amp; Edit
                 <span class="salary-source-icon">🏢</span>
                 <strong>Head Office</strong>
                 <span>Monthly Pay Slip Generator</span>
-                <span>Manual Salary Entry &amp; Adjustment</span>
+                <span>Manual Salary Entry & Adjustment</span>
             </button>
 
             <button type="button" class="salary-source-card" data-salary-source="factory">
                 <span class="salary-source-icon">🏭</span>
                 <strong>Factory</strong>
                 <span>Monthly Pay Slip Generator</span>
-                <span>Manual Salary Entry &amp; Adjustment</span>
+                <span>Manual Salary Entry & Adjustment</span>
             </button>
             <button type="button" class="salary-source-card" data-salary-summary-source="headoffice">
                 <span class="salary-source-icon">📊</span>
                 <strong>Head Office Last Month Salary Record</strong>
-                <span>Previous Month Salary Summary</span>
+                <span>Last Month Salary Summary</span>
             </button>
 
             <button type="button" class="salary-source-card" data-salary-summary-source="factory">
                 <span class="salary-source-icon">📊</span>
                 <strong>Factory Last Month Salary Record</strong>
-                <span>Previous Month Salary Summary</span>
+                <span>Last Month Salary Summary</span>
             </button>
         </div>
 
         <div id="salarySourceWorkspace" style="display:none;">
             <button type="button" id="salarySourceBackButton" class="salary-source-back-button">
-                ← Back to Salary Sections
+                ← Back to Salary Section
             </button>
             <h2 id="salarySelectedHeading" class="salary-selected-heading"></h2>
 
@@ -1328,7 +1328,7 @@ View Employee Details &amp; Edit
 <label for="paySlipEmployeeSearch">Employee</label>
             <div class="salary-entry-field payslip-employee-field">
                 <input type="text" id="paySlipEmployeeSearch"
-                       placeholder="Type employee ID or name"
+                       placeholder="Enter Employee ID or Name"
                        autocomplete="off" required>
                 <div id="paySlipEmployeeSuggestions"
                      class="salary-employee-suggestions"
@@ -1348,15 +1348,15 @@ View Employee Details &amp; Edit
     <div class="payslip-filter-field">
 <label for="paySlipPaymentMethod">Payment Method</label>
             <select id="paySlipPaymentMethod" aria-label="Pay slip payment method">
-                <option value="BANK" selected>BANK</option>
-                <option value="CASH">CASH</option>
-                <option value="Mobile Wallet (Rocket)">Mobile Wallet (Rocket)</option>
+                <option value="BANK" selected>Bank</option>
+                <option value="CASH">Cash</option>
+                <option value="Mobile Wallet (Rocket)">Rocket</option>
             </select>    </div>
 </div>
 
 <label>Salary Month</label>
             <div id="paySlipMonthGrid" class="payslip-month-grid"
-                 role="group" aria-label="Select salary month"></div>
+                 role="group" aria-label="Select Salary Month"></div>
             <input type="month" id="paySlipMonth" required
                    style="display:none;" aria-hidden="true" tabindex="-1">
 
@@ -1367,7 +1367,7 @@ View Employee Details &amp; Edit
         </div>
 
         <div class="admin-card">
-            <h2>Manual Salary Entry &amp; Adjustment</h2>
+            <h2>Manual Salary Entry & Adjustment</h2>
 
             <form id="salaryEntryForm">
 
@@ -1375,7 +1375,7 @@ View Employee Details &amp; Edit
                     <div class="salary-entry-field">
                         <label for="salaryEmployeeSearch">Employee</label>
                         <input type="text" id="salaryEmployeeSearch"
-                               placeholder="Type employee ID or name"
+                               placeholder="Enter Employee ID or Name"
                                autocomplete="off" required>
                         <div id="salaryEmployeeSuggestions"
                              class="salary-employee-suggestions"
@@ -1433,7 +1433,7 @@ View Employee Details &amp; Edit
         <label for="conveyanceAllowance">Conveyance Allowance (5%)</label>
         <input type="text" inputmode="decimal" id="conveyanceAllowance" min="0" step="0.01" readonly value="0">
 
-        <label for="othersAllowance">Others Allowance</label>
+        <label for="othersAllowance">Other Allowance</label>
         <input type="text" inputmode="decimal" id="othersAllowance" min="0" step="0.01" required value="0">
 
         <div class="salary-breakdown-total">
@@ -1445,7 +1445,7 @@ View Employee Details &amp; Edit
     <section class="salary-component-group salary-deductions">
         <h3>- Deductions Breakdown</h3>
 
-        <label for="absentAmount">Absent Amount</label>
+        <label for="absentAmount">Absent Deduction</label>
         <input type="text" inputmode="decimal" id="absentAmount" min="0" step="0.01" required value="0">
 
         <label for="incomeTax">Advance Income Tax (AIT)</label>
@@ -1492,16 +1492,16 @@ View Employee Details &amp; Edit
                     <div class="salary-payment-options">
                         <button type="button" class="salary-payment-option active" data-payment="BANK" aria-pressed="true" title="Bank Transfer" aria-label="Bank Transfer"><svg class="payment-method-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18L12 3 3 9Z M5 10v8 M9 10v8 M15 10v8 M19 10v8 M3 20h18 M2 22h20"/></svg><span>Bank Transfer</span></button>
                         <button type="button" class="salary-payment-option" data-payment="CASH" aria-pressed="false" title="Cash" aria-label="Cash"><svg class="payment-method-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9h.01M18 15h.01"/></svg><span>Cash</span></button>
-                        <button type="button" class="salary-payment-option" data-payment="Mobile Wallet (Rocket)" aria-pressed="false" title="Mobile Wallet (Rocket)" aria-label="Mobile Wallet (Rocket)"><img class="rocket-payment-logo" src="assets/icons/rocket-logo.png" alt="Rocket"><span>Mobile Wallet (Rocket)</span></button>
+                        <button type="button" class="salary-payment-option" data-payment="Mobile Wallet (Rocket)" aria-pressed="false" title="Rocket" aria-label="Rocket"><img class="rocket-payment-logo" src="assets/icons/rocket-logo.png" alt="Rocket"><span>Rocket</span></button>
                     </div>
                     <select id="salaryPublishStatus" aria-hidden="true" tabindex="-1" style="display:none;">
-                        <option value="BANK" selected>BANK</option>
-                        <option value="CASH">CASH</option>
-    <option value="Mobile Wallet (Rocket)">Mobile Wallet (Rocket)</option>
+                        <option value="BANK" selected>Bank</option>
+                        <option value="CASH">Cash</option>
+    <option value="Mobile Wallet (Rocket)">Rocket</option>
                     </select>
                 </div>
 
-                <p>Net Pay: <strong id="salaryNetPreview">0.00</strong> <small id="salaryNetWordsPreview"></small></p>
+                <p>Net Payable Salary: <strong id="salaryNetPreview">0.00</strong> <small id="salaryNetWordsPreview"></small></p>
 
                 <div class="salary-edit-actions">
                     <button type="button" id="editSalaryButton">
@@ -1523,12 +1523,12 @@ View Employee Details &amp; Edit
 
 <div id="salaryLastMonthSummary" style="display:none;">
     <button type="button" id="salarySummaryBackButton" class="salary-source-back-button">
-        ← Back to Salary Sections
+        ← Back to Salary Section
     </button>
     <h2 id="salarySummaryHeading" class="salary-selected-heading">Last Month Salary Record</h2>
     <div class="admin-card salary-summary-card">
         <h3 id="salarySummaryMonth"></h3>
-        <p id="salarySummaryStatus" role="status" aria-live="polite">Loading salary records...</p>
+        <p id="salarySummaryStatus" role="status" aria-live="polite">Loading salary information...</p>
         <div class="salary-summary-search-wrap">
             <label for="salarySummarySearch">Search by Employee Name / ID</label>
             <div class="salary-summary-search-controls">
@@ -1541,14 +1541,14 @@ View Employee Details &amp; Edit
             <table class="salary-summary-table">
                 <thead>
                     <tr>
-                        <th>Sl.</th>
+                        <th>Serial</th>
                         <th>Department</th>
                         <th>Employee ID</th>
                         <th>Employee Name</th>
                         <th>Designation</th>
-                        <th>BANK</th>
-                        <th>CASH</th>
-                        <th>Mobile Wallet (Rocket)</th>
+                        <th>Bank</th>
+                        <th>Cash</th>
+                        <th>Rocket</th>
                         <th>Total Salary</th>
                         <th>Salary Month</th>
                     </tr>

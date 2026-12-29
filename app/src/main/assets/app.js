@@ -1231,7 +1231,7 @@ async function loadEmployeeSalarySummary(employeeNo) {
             }
         );
 
-        if (!response.ok) throw new Error("Unable to load salary summary.");
+        if (!response.ok) throw new Error("বেতনের সারসংক্ষেপ লোড করা যায়নি।");
 
         const rows = await response.json();
 
@@ -1265,10 +1265,15 @@ async function loadEmployeeSalarySummary(employeeNo) {
             if (method === "CASH") cash += amount;
         });
 
-        const format = amount => "৳ " + amount.toLocaleString("en-BD", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
+        const format = amount => {
+            const formatted = "৳ " + amount.toLocaleString("en-BD", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            return window.DekkoLanguage?.get?.() === "bn"
+                ? toBanglaDigits(formatted)
+                : formatted;
+        };
 
         document.getElementById("employeeSalaryTotal").textContent = format(total);
         document.getElementById("employeeSalaryBank").textContent = format(bank);
@@ -1283,9 +1288,14 @@ async function loadEmployeeSalarySummary(employeeNo) {
 
         if (monthElement && latestSalaryMonth) {
             const parts = String(latestSalaryMonth).split("-");
-            monthElement.textContent = parts.length === 2
-                ? "Salary Month: " + parts[1] + "-" + parts[0]
-                : "Salary Month: " + latestSalaryMonth;
+            const isBangla = window.DekkoLanguage?.get?.() === "bn";
+            const monthValue = parts.length === 2
+                ? parts[1] + "-" + parts[0]
+                : latestSalaryMonth;
+
+            monthElement.textContent =
+                (isBangla ? "বেতনের মাস: " : "Salary Month: ") +
+                (isBangla ? toBanglaDigits(monthValue) : monthValue);
         }
 
         summary.hidden = false;
@@ -1403,22 +1413,22 @@ async function setupDetailsEdit(employee, source, previousPage) {
         form.appendChild(heading);
 
         const fields = [
-            ["employee_name", "Employee Name", "text"],
-            ["designation", "Designation", "text"],
+            ["employee_name", "কর্মচারীর নাম", "text"],
+            ["designation", "পদবি", "text"],
             ["company", "Company", "text"],
-            ["department", "Department", "text"],
+            ["department", "বিভাগ", "text"],
             ["phone_official", "Official No.", "text"],
             ["personal_no", "Personal No.", "text"],
             ["email_official", "Email Address", "email"],
             ["pabx_number", "PABX No.", "text"],
             ["blood_group", "Blood Group", "text"],
-            ["joining_date", "Joining Date", "date"],
+            ["joining_date", "যোগদানের তারিখ", "date"],
             ["birthday_text", "Birthday", "text"],
             ["date_of_birth", "Date of Birth", "date"],
             ["nid", "NID No.", "text"],
             ["tin_no", "TIN No.", "text"],
-            ["bank_name", "Bank Name", "text"],
-            ["account_no", "Account No.", "text"]
+            ["bank_name", "ব্যাংকের নাম", "text"],
+            ["account_no", "অ্যাকাউন্ট নম্বর", "text"]
         ];
 
         const privateFields = new Set([
@@ -1495,7 +1505,7 @@ async function setupDetailsEdit(employee, source, previousPage) {
 
             const confirmed = window.confirm(
                 `Permanently delete ${employeeName} (ID: ${employeeNo}) from ` +
-                `${source === "factory" ? "Factory" : "Head Office"}?\n\n` +
+                `${source === "factory" ? "কারখানা" : "প্রধান কার্যালয়"}?\n\n` +
                 "This action cannot be undone."
             );
 
@@ -1804,10 +1814,10 @@ function showDetails(employee, previousPage = "list") {
 
         <div id="employeeSalarySummary" class="details-card employee-salary-summary" hidden>
             <h3>Salary Summary</h3>
-            <div class="detail-row"><span>Total Salary</span><strong id="employeeSalaryTotal">-</strong></div>
-            <div class="detail-row"><span>Bank</span><strong id="employeeSalaryBank">-</strong></div>
-            <div class="detail-row"><span>Cash</span><strong id="employeeSalaryCash">-</strong></div>
-            <div class="detail-row" id="employeeSalaryOtherAllowanceRow" hidden><span>Other Allowance</span><strong id="employeeSalaryOtherAllowance">-</strong></div>
+            <div class="detail-row"><span>${window.DekkoLanguage?.get?.() === "bn" ? "মোট বেতন" : "Total Salary"}</span><strong id="employeeSalaryTotal">-</strong></div>
+            <div class="detail-row"><span>${window.DekkoLanguage?.get?.() === "bn" ? "ব্যাংক" : "Bank"}</span><strong id="employeeSalaryBank">-</strong></div>
+            <div class="detail-row"><span>${window.DekkoLanguage?.get?.() === "bn" ? "নগদ" : "Cash"}</span><strong id="employeeSalaryCash">-</strong></div>
+            <div class="detail-row" id="employeeSalaryOtherAllowanceRow" hidden><span>${window.DekkoLanguage?.get?.() === "bn" ? "অন্যান্য ভাতা" : "Other Allowance"}</span><strong id="employeeSalaryOtherAllowance">-</strong></div>
             <p id="employeeSalaryMonth"></p>
         </div>
     `;
@@ -2923,7 +2933,7 @@ async function restoreSavedAdminSession() {
         const isBangla = window.DekkoLanguage?.get?.() === "bn";
         const pabxHeaders = isBangla
             ? ["ক্রমিক", "বিভাগ", "নাম", "পদবি", "পিএবিএক্স"]
-            : ["Sl.", "Department", "Name", "Designation", "PABX"];
+            : ["Sl.", "বিভাগ", "Name", "পদবি", "PABX"];
 
         pabxHeaders.forEach((label, headerIndex) => {
             const th = document.createElement("th");
@@ -3020,7 +3030,7 @@ async function restoreSavedAdminSession() {
                 ? (isBangla
                     ? `${sourceLabel}: ${toBanglaDigits(pabxEmployees.length)} জন কর্মী`
                     : `${pabxSourceName}: ${pabxEmployees.length} employees`)
-                : (isBangla ? "কোনো কর্মী পাওয়া যায়নি।" : "No employees found.");
+                : (isBangla ? "কোনো কর্মী পাওয়া যায়নি।" : "কোনো কর্মচারী পাওয়া যায়নি।");
             return;
         }
 
@@ -3599,7 +3609,7 @@ async function uploadEmployeePhoto(file, source, employeeNo) {
         }
 
         uploadStatus.textContent =
-            `Photo uploaded successfully for ${source === "factory" ? "Factory" : "Head Office"} employee ${employeeNo}.`;
+            `Photo uploaded successfully for ${source === "factory" ? "কারখানা" : "প্রধান কার্যালয়"} employee ${employeeNo}.`;
 
         photoInput.value = "";
         await loadEmployees(source);
@@ -4595,10 +4605,10 @@ function setupEmployeeForm(config) {
         const isAdmin = await verifyEmployeeAdminAccess();
         const payload = {
             employee_name: employeeName,
-            designation: read("Designation"),
+            designation: read("পদবি"),
             company: read("Company"),
             employee_no: isEditing ? editingEmployeeNo : employeeNo,
-            department: read("Department"),
+            department: read("বিভাগ"),
             phone_official: read("OfficialNo"),
             personal_no: read("PersonalNo"),
             email_official: read("Email"),
@@ -4622,7 +4632,7 @@ function setupEmployeeForm(config) {
         }
 
         saveButton.disabled = true;
-        saveButton.textContent = isEditing ? "Updating..." : "Saving...";
+        saveButton.textContent = isEditing ? "Updating..." : "সংরক্ষণ করা হচ্ছে...";
         status.textContent = isEditing ? "Updating employee..." : "Saving employee...";
 
         try {
@@ -5836,7 +5846,11 @@ setupEmployeeForm({
 
         if (paySlipYearSelect && paySlipMonthGrid && slipMonth) {
             const currentYear = new Date().getFullYear();
-            const monthNames = [
+            const isBangla = window.DEKKO_LANGUAGE === "bn";
+            const monthNames = isBangla ? [
+                "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+                "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+            ] : [
                 "January", "February", "March", "April", "May", "June",
                 "July", "August", "September", "October", "November", "December"
             ];
@@ -5844,7 +5858,9 @@ setupEmployeeForm({
             for (let year = 2011; year <= currentYear + 10; year++) {
                 const option = document.createElement("option");
                 option.value = String(year);
-                option.textContent = String(year);
+                option.textContent = isBangla
+                    ? String(year).replace(/[0-9]/g, digit => "০১২৩৪৫৬৭৮৯"[Number(digit)])
+                    : String(year);
                 paySlipYearSelect.appendChild(option);
             }
 
@@ -5936,7 +5952,7 @@ setupEmployeeForm({
             );
 
             if (!response.ok) {
-                throw new Error("Employee list error: " + await response.text());
+                throw new Error("কর্মচারীদের তালিকায় সমস্যা: " + await response.text());
             }
 
             const employees = await response.json();
@@ -5984,7 +6000,7 @@ if (slipEmployee) {
                 }
             });
 
-            if (!employeeNumbers.size) throw new Error("No employees found.");
+            if (!employeeNumbers.size) throw new Error("কোনো কর্মচারী পাওয়া যায়নি।");
         }
 
         document.addEventListener("dekko:languagechange", () => {
@@ -6033,14 +6049,14 @@ if (slipEmployee) {
             }
             management.style.display = "none";
             if (loginButton) loginButton.style.display = "none";
-            salaryStatus.textContent = "Checking Admin access...";
+            salaryStatus.textContent = "অ্যাডমিন প্রবেশাধিকার যাচাই করা হচ্ছে...";
 
             try {
                 await checkAdmin();
                 management.style.display = "block";
                 if (salarySourcePicker) salarySourcePicker.style.display = "grid";
                 if (salarySourceWorkspace) salarySourceWorkspace.style.display = "none";
-                salaryStatus.textContent = "Admin verified. Select Head Office or Factory.";
+                salaryStatus.textContent = "অ্যাডমিন যাচাই সম্পন্ন। প্রধান কার্যালয় অথবা কারখানা নির্বাচন করুন।";
             } catch (error) {
                 salaryStatus.textContent = error.message;
                 if (loginButton) loginButton.style.display = "inline-block";
@@ -6054,27 +6070,32 @@ if (slipEmployee) {
                     if (!["headoffice", "factory"].includes(source)) return;
 
                     activeSalarySource = source;
-                    salaryStatus.textContent = "Loading " +
-                        (source === "factory" ? "Factory" : "Head Office") + " employees...";
+                    const sourceName = source === "factory"
+                        ? (window.DEKKO_LANGUAGE === "bn" ? "কারখানা" : "Factory")
+                        : (window.DEKKO_LANGUAGE === "bn" ? "প্রধান কার্যালয়" : "Head Office");
+                    salaryStatus.textContent = window.DEKKO_LANGUAGE === "bn"
+                        ? sourceName + "-এর কর্মচারীদের তথ্য লোড হচ্ছে..."
+                        : "Loading " + sourceName + " employee information...";
 
                     if (salarySourcePicker) salarySourcePicker.style.display = "none";
                     if (salarySourceWorkspace) salarySourceWorkspace.style.display = "block";
 
                     if (salarySelectedHeading) {
                         salarySelectedHeading.textContent =
-                            (source === "factory" ? "Factory" : "Head Office") +
-                            " Salary Management";
+                            window.DEKKO_LANGUAGE === "bn"
+                                ? (source === "factory" ? "কারখানা" : "প্রধান কার্যালয়") + " বেতন ব্যবস্থাপনা"
+                                : (source === "factory" ? "Factory" : "Head Office") + " Salary Management";
                     }
 
-                    salaryStatus.textContent = "Loading " +
-                        (source === "factory" ? "Factory" : "Head Office") +
-                        " employees...";
+                    salaryStatus.textContent = window.DEKKO_LANGUAGE === "bn"
+                        ? sourceName + "-এর কর্মচারীদের তথ্য লোড হচ্ছে..."
+                        : "Loading " + sourceName + " employee information...";
 
                     try {
                         await loadEmployees();
-                        salaryStatus.textContent = "Admin verified. " +
-                            (source === "factory" ? "Factory" : "Head Office") +
-                            " Salary Management is ready.";
+                        salaryStatus.textContent = window.DEKKO_LANGUAGE === "bn"
+                            ? "অ্যাডমিন যাচাই সম্পন্ন। " + sourceName + " বেতন ব্যবস্থাপনা প্রস্তুত।"
+                            : sourceName + " Salary Management is ready.";
                     } catch (error) {
                         salaryStatus.textContent = error.message;
                     }
@@ -6086,7 +6107,9 @@ if (slipEmployee) {
             salarySourceBackButton.addEventListener("click", function () {
                 if (salarySourceWorkspace) salarySourceWorkspace.style.display = "none";
                 if (salarySourcePicker) salarySourcePicker.style.display = "grid";
-                salaryStatus.textContent = "Select Head Office or Factory.";
+                salaryStatus.textContent = window.DEKKO_LANGUAGE === "bn"
+                    ? "প্রধান কার্যালয় অথবা কারখানা নির্বাচন করুন।"
+                    : "Please select Head Office or Factory.";
             });
         }
 
@@ -6114,12 +6137,17 @@ if (slipEmployee) {
             const tbody = $("salarySummaryTableBody");
             const tfoot = $("salarySummaryTableFoot");
 
-            const sourceName = source === "factory" ? "Factory" : "Head Office";
-            if (heading) heading.textContent = sourceName + " Last Month Salary Record";
+            const sourceName = source === "factory"
+                ? (window.DEKKO_LANGUAGE === "bn" ? "কারখানা" : "Factory")
+                : (window.DEKKO_LANGUAGE === "bn" ? "প্রধান কার্যালয়" : "Head Office");
+
+            if (heading) heading.textContent = window.DEKKO_LANGUAGE === "bn"
+                ? sourceName + "-এর গত মাসের বেতন রেকর্ড"
+                : sourceName + " Last Month Salary Record";
             if (tbody) tbody.replaceChildren();
             if (tfoot) tfoot.replaceChildren();
             if (searchInput) searchInput.value = "";
-            if (status) status.textContent = "Loading employees and salary records...";
+            if (status) status.textContent = "কর্মচারী ও বেতনের তথ্য লোড হচ্ছে...";
 
             try {
                 await checkAdmin();
@@ -6170,10 +6198,10 @@ if (slipEmployee) {
                 ]);
 
                 if (!employeeResponse.ok) {
-                    throw new Error("Employee list error: " + await employeeResponse.text());
+                    throw new Error("কর্মচারীদের তালিকায় সমস্যা: " + await employeeResponse.text());
                 }
                 if (!salaryResponse.ok) {
-                    throw new Error("Salary record error: " + await salaryResponse.text());
+                    throw new Error("বেতনের রেকর্ডে সমস্যা: " + await salaryResponse.text());
                 }
 
                 const employees = await employeeResponse.json();
@@ -6310,7 +6338,7 @@ if (slipEmployee) {
                                 Number(totals.salaryMonth.slice(0, 4)),
                                 Number(totals.salaryMonth.slice(5, 7)) - 1,
                                 1
-                            ).toLocaleDateString("en-BD", {
+                            ).toLocaleDateString("bn-BD", {
                                 month: "long",
                                 year: "numeric"
                             })
@@ -6325,7 +6353,7 @@ if (slipEmployee) {
 
                     const grandLabel = document.createElement("td");
                     grandLabel.colSpan = 5;
-                    grandLabel.textContent = "Grand Total";
+                    grandLabel.textContent = "সর্বমোট";
                     grandRow.appendChild(grandLabel);
 
                     addCell(grandRow, formatAmount(grand.bank));
@@ -6336,13 +6364,22 @@ if (slipEmployee) {
                     tfoot.appendChild(grandRow);
 
                     if (status) {
+                        const isBangla = window.DEKKO_LANGUAGE === "bn";
+
                         status.textContent = query
-                            ? "Search Results: " + filteredEmployees.length +
-                              " of " + employees.length + " employees"
+                            ? (isBangla
+                                ? "অনুসন্ধানের ফলাফল: "
+                                : "Search results: ") + filteredEmployees.length +
+                              (isBangla ? " জনের মধ্যে " : " of ") + employees.length +
+                              (isBangla ? " জন কর্মচারী" : " employees")
                             : employees.length
-                                ? "Total Employees: " + employees.length +
-                                  " | Salary Records: " + records.length
-                                : "No employees found.";
+                                ? (isBangla ? "মোট কর্মচারী: " : "Total Employees: ") +
+                                  employees.length +
+                                  (isBangla ? " | বেতন রেকর্ড: " : " | Salary Records: ") +
+                                  records.length
+                                : (isBangla
+                                    ? "কোনো কর্মচারী পাওয়া যায়নি।"
+                                    : "No employees found.");
                     }
                 };
 
@@ -6376,7 +6413,7 @@ if (slipEmployee) {
                 );
             } catch (error) {
                 console.error("Unable to load last month salary summary:", error);
-                if (status) status.textContent = error.message || "Unable to load salary summary.";
+                if (status) status.textContent = error.message || "বেতনের সারসংক্ষেপ লোড করা যায়নি।";
             }
         }
 
@@ -6394,7 +6431,7 @@ if (slipEmployee) {
                 if (management) management.style.display = "block";
                 if (salarySourcePicker) salarySourcePicker.style.display = "grid";
                 if (salarySourceWorkspace) salarySourceWorkspace.style.display = "none";
-                salaryStatus.textContent = "Select a Salary Management section.";
+                salaryStatus.textContent = "বেতন ব্যবস্থাপনার একটি বিভাগ নির্বাচন করুন।";
                 window.scrollTo({ top: 0, behavior: "smooth" });
             });
         }
@@ -6409,7 +6446,7 @@ if (slipEmployee) {
                     return;
                 }
 
-                window.alert(error.message || "Access denied.");
+                window.alert(error.message || "প্রবেশাধিকার নেই।");
                 return;
             }
 
@@ -6645,7 +6682,7 @@ if (slipEmployee) {
                 $("salaryNetWordsPreview").textContent =
                     "(" + salaryAmountInWords(netPay) + ")";
             } catch (_) {
-                $("salaryNetPreview").textContent = "Invalid amount";
+                $("salaryNetPreview").textContent = "সঠিক পরিমাণ লিখুন";
                 $("salaryNetWordsPreview").textContent = "";
             }
         }
@@ -6696,7 +6733,7 @@ if (slipEmployee) {
 
             if (!response.ok) {
                 throw new Error(
-                    "Could not load Holiday Calendar (HTTP " +
+                    "ছুটির ক্যালেন্ডার লোড করা যায়নি (HTTP " +
                     response.status + ")."
                 );
             }
@@ -6717,7 +6754,7 @@ if (slipEmployee) {
             if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
                 workingInput.value = "";
                 updatePresentDays();
-                throw new Error("Select a valid salary month.");
+                throw new Error("সঠিক বেতনের মাস নির্বাচন করুন।");
             }
 
             const [yearText, monthText] = month.split("-");
@@ -6839,11 +6876,11 @@ if (slipEmployee) {
                 return Promise.resolve();
             }
 
-            saveStatus.textContent = "Loading Working Days from Holiday Calendar...";
+            saveStatus.textContent = "ছুটির ক্যালেন্ডার থেকে কর্মদিবসের তথ্য লোড হচ্ছে...";
 
             return updateWorkingDaysForMonth(monthInput.value)
                 .then(() => {
-                    saveStatus.textContent = "Working Days updated from Holiday Calendar.";
+                    saveStatus.textContent = "ছুটির ক্যালেন্ডার অনুযায়ী কর্মদিবস হালনাগাদ হয়েছে।";
                 })
                 .catch(error => {
                     workingInput.value = "";
@@ -6886,7 +6923,7 @@ if (slipEmployee) {
             );
 
             if (!response.ok) {
-                throw new Error("Database error (" + response.status + "): " +
+                throw new Error("ডেটাবেসে সমস্যা (" + response.status + "): " +
                     await response.text());
             }
         }
@@ -6931,7 +6968,7 @@ if (slipEmployee) {
             isEditingSalary = enabled;
             if (saveSalaryButton) {
                 saveSalaryButton.textContent =
-                    enabled ? "Update Salary" : "Save Salary";
+                    enabled ? "বেতন হালনাগাদ করুন" : "বেতন সংরক্ষণ করুন";
             }
             if (cancelSalaryEditButton) {
                 cancelSalaryEditButton.hidden = !enabled;
@@ -6946,7 +6983,7 @@ if (slipEmployee) {
 
         if (editSalaryButton) {
             editSalaryButton.addEventListener("click", async function () {
-                saveStatus.textContent = "Loading saved salary...";
+                saveStatus.textContent = "সংরক্ষিত বেতনের তথ্য লোড হচ্ছে...";
 
                 try {
                     await checkAdmin();
@@ -6955,14 +6992,14 @@ if (slipEmployee) {
                     const month = monthInput.value;
                     const paymentMethod = salaryPaymentStatus.value;
                     if (!["BANK", "CASH", "Mobile Wallet (Rocket)"].includes(paymentMethod)) {
-                        throw new Error("Select BANK, CASH, or Mobile Wallet (Rocket) before editing.");
+                        throw new Error("সম্পাদনার আগে ব্যাংক, নগদ অথবা রকেট নির্বাচন করুন।");
                     }
 
                     if (!employeeNumbers.has(employeeNo)) {
-                        throw new Error("Select an employee first.");
+                        throw new Error("প্রথমে একজন কর্মচারী নির্বাচন করুন।");
                     }
                     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
-                        throw new Error("Select a valid salary month.");
+                        throw new Error("সঠিক বেতনের মাস নির্বাচন করুন।");
                     }
 
                     const query = new URLSearchParams({
@@ -6980,14 +7017,14 @@ if (slipEmployee) {
 
                     if (!response.ok) {
                         throw new Error(
-                            "Could not load salary: " + await response.text()
+                            "বেতনের তথ্য লোড করা যায়নি: " + await response.text()
                         );
                     }
 
                     const rows = await response.json();
                     if (!rows.length) {
                         throw new Error(
-                            "No " + paymentMethod + " salary found for this employee and month."
+                            "এই কর্মচারীর নির্বাচিত মাসে " + (paymentMethod === "BANK" ? "ব্যাংক" : paymentMethod === "CASH" ? "নগদ" : "রকেট") + " পদ্ধতিতে কোনো বেতনের রেকর্ড পাওয়া যায়নি।"
                         );
                     }
 
@@ -7028,7 +7065,7 @@ if (slipEmployee) {
 
                     setSalaryEditMode(true);
                     saveStatus.textContent =
-                        "Salary loaded. Make changes and click Update Salary.";
+                        "বেতনের তথ্য লোড হয়েছে। প্রয়োজনীয় পরিবর্তন করে বেতন হালনাগাদ করুন।";
                 } catch (error) {
                     saveStatus.textContent = error.message;
                 }
@@ -7052,7 +7089,7 @@ if (slipEmployee) {
                 editingMonth = "";
                 editingPaymentMethod = "";
                 saveStatus.textContent =
-                    "Edit cancelled. Original saved salary restored.";
+                    "সম্পাদনা বাতিল হয়েছে। আগের সংরক্ষিত বেতনের তথ্য ফিরিয়ে আনা হয়েছে।";
             });
         }
 
@@ -7060,7 +7097,7 @@ if (slipEmployee) {
         if (form) {
             form.addEventListener("submit", async function (event) {
                 event.preventDefault();
-                saveStatus.textContent = "Saving...";
+                saveStatus.textContent = "সংরক্ষণ করা হচ্ছে...";
 
                 try {
                     await checkAdmin();
@@ -7070,7 +7107,7 @@ if (slipEmployee) {
                     const paymentMethod = salaryPaymentStatus.value;
 
                     if (!["BANK", "CASH", "Mobile Wallet (Rocket)"].includes(paymentMethod)) {
-                        throw new Error("Select BANK, CASH, or Mobile Wallet (Rocket).");
+                        throw new Error("ব্যাংক, নগদ অথবা রকেট নির্বাচন করুন।");
                     }
 
                     if (isEditingSalary &&
@@ -7078,7 +7115,7 @@ if (slipEmployee) {
                          month !== editingMonth ||
                          paymentMethod !== editingPaymentMethod)) {
                         throw new Error(
-                            "Employee, month, or payment method changed during editing. Cancel edit and load the correct salary again."
+                            "সম্পাদনার সময় কর্মচারী, মাস অথবা পরিশোধের মাধ্যম পরিবর্তিত হয়েছে। সম্পাদনা বাতিল করে সঠিক বেতনের তথ্য আবার লোড করুন।"
                         );
                     }
                     await updateWorkingDaysForMonth(month);
@@ -7097,7 +7134,7 @@ if (slipEmployee) {
 
                     const presentDays = workingDays === null ? null : workingDays - ((leaveDays ?? 0) + (absentDays ?? 0));
                     if ([workingDays, leaveDays, absentDays].some(Number.isNaN) || (presentDays !== null && presentDays < 0)) {
-                        alert("Attendance days must be whole numbers, and Present Days cannot be negative.");
+                        alert("উপস্থিতি, ছুটি ও অনুপস্থিতির দিন পূর্ণসংখ্যা হতে হবে এবং উপস্থিতির দিন ঋণাত্মক হতে পারবে না।");
                         return;
                     }
 
@@ -7123,17 +7160,17 @@ if (slipEmployee) {
 
                     const attendance = [workingDays, presentDays, leaveDays, absentDays];
                     if (!attendance.every(n => n === null || (Number.isInteger(n) && n >= 0))) {
-                        throw new Error("Attendance days must be non-negative whole numbers, or left blank.");
+                        throw new Error("উপস্থিতি, ছুটি ও অনুপস্থিতির দিন শূন্য বা ধনাত্মক পূর্ণসংখ্যা হতে হবে, অথবা খালি রাখতে হবে।");
                     }
 
                     if (!employeeNumbers.has(employeeNo)) {
-                        throw new Error("Select a valid employee.");
+                        throw new Error("সঠিক কর্মচারী নির্বাচন করুন।");
                     }
                     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
-                        throw new Error("Select a valid salary month.");
+                        throw new Error("সঠিক বেতনের মাস নির্বাচন করুন।");
                     }
                     if (deductions > totalEarnings) {
-                        throw new Error("Deductions cannot exceed total earnings.");
+                        throw new Error("মোট কর্তনের পরিমাণ মোট আয়ের চেয়ে বেশি হতে পারবে না।");
                     }
 
                     await saveRecords([{
@@ -7167,8 +7204,8 @@ if (slipEmployee) {
                     }]);
 
                     saveStatus.textContent = isEditingSalary
-                        ? "Salary updated successfully."
-                        : "Salary saved successfully.";
+                        ? "বেতন সফলভাবে হালনাগাদ হয়েছে।"
+                        : "বেতন সফলভাবে সংরক্ষিত হয়েছে।";
                     setSalaryEditMode(false);
                     originalSalaryFormValues = null;
                     editingEmployeeNo = "";
@@ -7209,7 +7246,7 @@ if (slipEmployee) {
         if (viewButton) {
             viewButton.addEventListener("click", async function () {
                 slipResult.replaceChildren();
-                slipResult.textContent = "Loading Pay Slip...";
+                slipResult.textContent = "বেতন স্লিপ লোড হচ্ছে...";
 
                 try {
                     await checkAdmin();
@@ -7218,12 +7255,12 @@ if (slipEmployee) {
                     const month = slipMonth.value;
                     const paymentMethod = slipPaymentMethod.value;
                     if (!["BANK", "CASH", "Mobile Wallet (Rocket)"].includes(paymentMethod)) {
-                        throw new Error("Select BANK, CASH, or Mobile Wallet (Rocket).");
+                        throw new Error("ব্যাংক, নগদ অথবা রকেট নির্বাচন করুন।");
                     }
 
-                    if (!employeeNumbers.has(employeeNo)) throw new Error("Select an employee.");
+                    if (!employeeNumbers.has(employeeNo)) throw new Error("একজন কর্মচারী নির্বাচন করুন।");
                     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
-                        throw new Error("Select a valid month.");
+                        throw new Error("সঠিক মাস নির্বাচন করুন।");
                     }
 
                     const query = new URLSearchParams({
@@ -7239,14 +7276,14 @@ if (slipEmployee) {
                     );
 
                     if (!response.ok) {
-                        throw new Error("Pay Slip request failed: " + await response.text());
+                        throw new Error("বেতন স্লিপের অনুরোধ ব্যর্থ হয়েছে: " + await response.text());
                     }
 
                     const rows = await response.json();
                     slipResult.replaceChildren();
 
                     if (!rows.length) {
-                        slipResult.textContent = "No " + paymentMethod + " salary record found for this employee/month.";
+                        slipResult.textContent = "এই কর্মচারীর নির্বাচিত মাসে " + (paymentMethod === "BANK" ? "ব্যাংক" : paymentMethod === "CASH" ? "নগদ" : "রকেট") + " পদ্ধতিতে কোনো বেতনের রেকর্ড পাওয়া যায়নি।";
                         return;
                     }
 
@@ -7259,7 +7296,7 @@ if (slipEmployee) {
                     });
                     const privateResult = await privateResponse.json();
                     if (!privateResponse.ok || !privateResult.success || !privateResult.employee) {
-                        throw new Error(privateResult.error || "Could not load employee bank details.");
+                        throw new Error(privateResult.error || "কর্মচারীর ব্যাংক-সংক্রান্ত তথ্য লোড করা যায়নি।");
                     }
                     employee.bank_name = privateResult.employee.bank_name || "";
                     employee.account_no = privateResult.employee.account_no || "";
@@ -7275,8 +7312,16 @@ if (slipEmployee) {
                         })[char]
                     );
 
+                    const formatPayslipDigits = value => {
+                        const text = String(value ?? "");
+                        return window.DEKKO_LANGUAGE === "bn"
+                            ? text.replace(/[0-9]/g, digit => "০১২৩৪৫৬৭৮৯"[Number(digit)])
+                            : text;
+                    };
+
                     const amount = value =>
-                        Number(value || 0).toLocaleString("en-BD", {
+                        Number(value || 0).toLocaleString(
+                            window.DEKKO_LANGUAGE === "bn" ? "bn-BD" : "en-BD", {
                             minimumFractionDigits: 2,
                             maximumFractionDigits: 2
                         });
@@ -7311,11 +7356,11 @@ if (slipEmployee) {
                     const lastDay = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
 
                     const period = Number.isNaN(monthDate.getTime())
-                        ? record.salary_month
-                        : "01 " + monthDate.toLocaleDateString(payslipDateLocale, {
+                        ? formatPayslipDigits(record.salary_month)
+                        : formatPayslipDigits("01") + " " + monthDate.toLocaleDateString(payslipDateLocale, {
                             month: "short",
                             year: "numeric"
-                        }) + " – " + lastDay + " " +
+                        }) + " – " + formatPayslipDigits(lastDay) + " " +
                         monthDate.toLocaleDateString(payslipDateLocale, {
                             month: "short",
                             year: "numeric"
@@ -7430,18 +7475,18 @@ if (slipEmployee) {
                     }
 
                     const optionalDetails = [
-                        ["Designation", getEmployeeValue("designation", "job_title")],
-                        ["Joining Date", (() => {
+                        ["পদবি", getEmployeeValue("designation", "job_title")],
+                        ["যোগদানের তারিখ", (() => {
                             const value = getEmployeeValue("joining_date", "date_of_joining", "date_joined");
                             const date = String(value ?? "").slice(0, 10);
                             return /^\d{4}-\d{2}-\d{2}$/.test(date)
-                                ? date.slice(8, 10) + "-" + date.slice(5, 7) + "-" + date.slice(0, 4)
+                                ? formatPayslipDigits(date.slice(8, 10) + "-" + date.slice(5, 7) + "-" + date.slice(0, 4))
                                 : value;
                         })()],
-                        ["Working Days", record.working_days ?? "-"],
-                        ["Present Days", record.present_days ?? "-"],
-                        ["Leave Days", record.leave_days ?? "-"],
-                        ["Absent Days", record.absent_days ?? "-"]
+                        ["কর্মদিবস", formatPayslipDigits(record.working_days ?? "-")],
+                        ["উপস্থিতির দিন", formatPayslipDigits(record.present_days ?? "-")],
+                        ["ছুটির দিন", formatPayslipDigits(record.leave_days ?? "-")],
+                        ["অনুপস্থিতির দিন", formatPayslipDigits(record.absent_days ?? "-")]
                     ];
 
                     const detail = (label, value, showEmpty = false) => {
@@ -7482,42 +7527,49 @@ if (slipEmployee) {
                             ? "Niraan Logo"
                             : "Dekko Logo";
 
-                    slipResult.innerHTML = `
+                    const payslipText = (bn, en) => window.DEKKO_LANGUAGE === "bn" ? bn : en;
+slipResult.innerHTML = `
                         <article class="professional-payslip">
                             <header class="payslip-company">
     <img src="${payslipLogo}" alt="${payslipLogoAlt}" class="payslip-company-logo">
     <div class="payslip-company-text">
         <h2>Dekko Accessories Ltd.</h2>
-        <p class="payslip-address">${activeSalarySource === "factory" ? "Factory: Singair Road, Hemayetpur, Savar" : "Head Office: Shimanto Shambhar (8th Floor), Road No. 2, Dhanmondi, Dhaka-1205"}</p>
-        <p class="payslip-contact">Phone: +880 9666774400 <span>|</span> www.dekkolegacy.com</p>
+        <p class="payslip-address">${window.DEKKO_LANGUAGE === "bn"
+            ? (activeSalarySource === "factory"
+                ? "কারখানা: সিংগাইর রোড, হেমায়েতপুর, সাভার"
+                : "শিমান্ত শম্ভার (৮ম তলা), রোড নং ২, ধানমন্ডি, ঢাকা-১২০৫")
+            : (activeSalarySource === "factory"
+                ? "Factory: Singair Road, Hemayetpur, Savar"
+                : "Head Office: Shimanto Shambhar (8th Floor), Road No. 2, Dhanmondi, Dhaka-1205")}</p>
+        <p class="payslip-contact"><span>${window.DEKKO_LANGUAGE === "bn" ? "ফোন:" : "Phone:"}</span> ${formatPayslipDigits("+880 9666774400")} <span>|</span> www.dekkolegacy.com</p>
     </div>
 </header>
 <div class="payslip-heading">
-    <h3>PAY SLIP</h3>
+    <h3>${payslipText("বেতন স্লিপ", "Salary Slip")}</h3>
     <div class="payslip-period-row">
-        <p>For the Month of ${safe(monthName)}</p>
-        <span class="payslip-status-label">Payment Method:</span>
-<span class="payslip-status">${String(record.payment_method || "BANK").toUpperCase() === "MOBILE WALLET (ROCKET)" ? '<img class="rocket-payslip-logo" src="assets/icons/rocket-logo.png" alt="Rocket"> ' : String(record.payment_method || "BANK").toUpperCase() === "CASH" ? "৳ " : "🏛️ "}${safe(record.payment_method || "BANK")}</span>
+        <p><span>${payslipText("বেতনের মাস:", "Salary Month:")}</span> ${safe(monthName)}</p>
+        <span class="payslip-status-label">${payslipText("পরিশোধের মাধ্যম:", "Payment Method:")}</span>
+<span class="payslip-status">${String(record.payment_method || "BANK").toUpperCase() === "MOBILE WALLET (ROCKET)" ? '<img class="rocket-payslip-logo" src="assets/icons/rocket-logo.png" alt="Rocket"> ' : String(record.payment_method || "BANK").toUpperCase() === "CASH" ? "৳ " : "🏛️ "}${safe(record.payment_method === "CASH" ? payslipText("নগদ", "Cash") : record.payment_method === "Mobile Wallet (Rocket)" ? "Rocket" : "Bank")}</span>
     </div>
 </div>
 <section class="payslip-section payslip-employee-section">
-                                <h4><span aria-hidden="true">👤</span> Employee &amp; Attendance Information</h4>
+                                <h4><span aria-hidden="true">👤</span> ${payslipText("কর্মচারী ও উপস্থিতির তথ্য", "Employee & Attendance Details")}</h4>
                                 <div class="payslip-info-tables-grid">
                                     ${infoTable([
-                                        ["Employee ID", record.employee_no || employee.employee_no || "—"],
-                                        ["Employee Name", getEmployeeDisplayName(employee)],
-                                        ["Designation", optionalDetails[0][1]],
-                                        ["Department", employee.department || "—"],
-                                        ["Joining Date", optionalDetails[1][1]],
-                                        ["Pay Period", period]
+                                        [payslipText("কর্মচারী আইডি", "Employee ID"), record.employee_no || employee.employee_no || "—"],
+                                        [payslipText("কর্মচারীর নাম", "Employee Name"), getEmployeeDisplayName(employee)],
+                                        [payslipText("পদবি", "Designation"), optionalDetails[0][1]],
+                                        [payslipText("বিভাগ", "Department"), employee.department || "—"],
+                                        [payslipText("যোগদানের তারিখ", "Joining Date"), optionalDetails[1][1]],
+                                        [payslipText("বেতনকাল", "Salary Period"), period]
                                     ])}
                                     ${infoTable([
-                                        ["Bank Name", getEmployeeValue("bank_name"), true],
-                                        ["Account No.", getEmployeeValue("account_no"), true],
-                                        ["Working Days", optionalDetails[2][1]],
-                                        ["Present Days", optionalDetails[3][1]],
-                                        ["Leave Days", optionalDetails[4][1]],
-                                        ["Absent Days", optionalDetails[5][1]]
+                                        [payslipText("ব্যাংকের নাম", "Bank Name"), getEmployeeValue("bank_name"), true],
+                                        [payslipText("অ্যাকাউন্ট নম্বর", "Account Number"), getEmployeeValue("account_no"), true],
+                                        [payslipText("কর্মদিবস", "Working Days"), optionalDetails[2][1]],
+                                        [payslipText("উপস্থিতির দিন", "Present Days"), optionalDetails[3][1]],
+                                        [payslipText("ছুটির দিন", "Leave Days"), optionalDetails[4][1]],
+                                        [payslipText("অনুপস্থিতির দিন", "Absent Days"), optionalDetails[5][1]]
                                     ])}
                                 </div>
                             </section>
@@ -7528,68 +7580,68 @@ if (slipEmployee) {
 <path d="M23 9 Q32 15 41 9 L46 19 Q58 29 54 45 Q51 59 32 59 Q13 59 10 45 Q6 29 18 19 Z" fill="#F5C542" stroke="#A87516" stroke-width="2.5"/>
 <path d="M23 9 Q32 15 41 9 L44 17 Q32 22 20 17 Z" fill="#D99D25" stroke="#A87516" stroke-width="2"/>
 <text x="32" y="43" text-anchor="middle" font-size="25" font-weight="bold" fill="#68430D">৳</text>
-</svg></span> Earning</h4>
+</svg></span> ${payslipText("আয়", "Earnings")}</h4>
                                 <table class="payslip-table">
                                     <thead>
-                                        <tr><th>Particulars</th><th>Amount</th></tr>
+                                        <tr><th>${payslipText("বিবরণ", "Description")}</th><th>${payslipText("পরিমাণ", "Amount")}</th></tr>
                                     </thead>
                                     <tbody>
-                                        <tr><td>Basic Salary</td><td>${amount(basic)}</td></tr>
-                                        <tr><td>House Rent Allowance</td><td>${amount(houseRent)}</td></tr>
-                                        <tr><td>Medical Allowance</td><td>${amount(medical)}</td></tr>
-                                        <tr><td>Conveyance Allowance</td><td>${Number(conveyance) ? amount(conveyance) : "-"}</td></tr>
-                                        <tr><td>Payable Salary</td><td>${Number(payableSalary) ? amount(payableSalary) : "-"}</td></tr>
-                                        <tr><td>Others Allowance</td><td>${Number(othersAllowance) ? amount(othersAllowance) : "-"}</td></tr>
-                                        ${legacyAllowances ? `<tr><td>Allowances (legacy record)</td><td>${amount(legacyAllowances)}</td></tr>` : ""}
-                                        <tr class="payslip-total-row"><td>Total Earnings</td><td>${Number(totalEarnings) ? amount(totalEarnings) : "-"}</td></tr>
+                                        <tr><td>${payslipText("মূল বেতন", "Basic Salary")}</td><td>${amount(basic)}</td></tr>
+                                        <tr><td>${payslipText("বাড়ি ভাড়া ভাতা", "House Rent Allowance")}</td><td>${amount(houseRent)}</td></tr>
+                                        <tr><td>${payslipText("চিকিৎসা ভাতা", "Medical Allowance")}</td><td>${amount(medical)}</td></tr>
+                                        <tr><td>${payslipText("যাতায়াত ভাতা", "Conveyance Allowance")}</td><td>${Number(conveyance) ? amount(conveyance) : "-"}</td></tr>
+                                        <tr><td>${payslipText("প্রদেয় বেতন", "Payable Salary")}</td><td>${Number(payableSalary) ? amount(payableSalary) : "-"}</td></tr>
+                                        <tr><td>${payslipText("অন্যান্য ভাতা", "Other Allowances")}</td><td>${Number(othersAllowance) ? amount(othersAllowance) : "-"}</td></tr>
+                                        ${legacyAllowances ? `<tr><td>${payslipText("অন্যান্য ভাতা (পুরোনো রেকর্ড)", "Other Allowances (Legacy Record)")}</td><td>${amount(legacyAllowances)}</td></tr>` : ""}
+                                        <tr class="payslip-total-row"><td>${payslipText("মোট আয়", "Total Earnings")}</td><td>${Number(totalEarnings) ? amount(totalEarnings) : "-"}</td></tr>
                                     </tbody>
                                 </table>
                             </section>
 
                             <section class="payslip-section">
-                                <h4><span aria-hidden="true">⛔</span> Deduct</h4>
+                                <h4><span aria-hidden="true">⛔</span> কর্তন</h4>
                                 <table class="payslip-table">
                                     <thead>
-                                        <tr><th>Particulars</th><th>Amount</th></tr>
+                                        <tr><th>${payslipText("বিবরণ", "Description")}</th><th>${payslipText("পরিমাণ", "Amount")}</th></tr>
                                     </thead>
                                     <tbody>
-                                        <tr><td>Absent Amount</td><td>${Number(absentAmount) ? amount(absentAmount) : "-"}</td></tr>
-                                        <tr><td>Advance Income Tax (AIT)</td><td>${Number(incomeTax) ? amount(incomeTax) : "-"}</td></tr>
-                                        <tr><td>Lunch Bill</td><td>${Number(lunchBill) ? amount(lunchBill) : "-"}</td></tr>
-                                        <tr><td>Excess Mobile Bill</td><td>${Number(excessMobileBill) ? amount(excessMobileBill) : "-"}</td></tr>
-                                        ${providentFund ? `<tr><td>Employee Provident Fund (legacy)</td><td>${amount(providentFund)}</td></tr>` : ""}
-                                        ${healthInsurance ? `<tr><td>Health Insurance (legacy)</td><td>${amount(healthInsurance)}</td></tr>` : ""}
-                                        <tr><td>Loan Repayment</td><td>${Number(loanRepayment) ? amount(loanRepayment) : "-"}</td></tr>
-                                        <tr><td>Other Deductions</td><td>${Number(otherDeductions) ? amount(otherDeductions) : "-"}</td></tr>
-                                        ${legacyDeductions ? `<tr><td>Deductions (legacy record)</td><td>${amount(legacyDeductions)}</td></tr>` : ""}
-                                        <tr class="payslip-total-row"><td>Total Deductions</td><td>${Number(totalDeductions) ? amount(totalDeductions) : "-"}</td></tr>
+                                        <tr><td>${payslipText("অনুপস্থিতির জন্য কর্তন", "Absent Deduction")}</td><td>${Number(absentAmount) ? amount(absentAmount) : "-"}</td></tr>
+                                        <tr><td>${payslipText("অগ্রিম আয়কর (AIT)", "Advance Income Tax (AIT)")}</td><td>${Number(incomeTax) ? amount(incomeTax) : "-"}</td></tr>
+                                        <tr><td>${payslipText("দুপুরের খাবারের বিল", "Lunch Bill")}</td><td>${Number(lunchBill) ? amount(lunchBill) : "-"}</td></tr>
+                                        <tr><td>${payslipText("অতিরিক্ত মোবাইল বিল", "Excess Mobile Bill")}</td><td>${Number(excessMobileBill) ? amount(excessMobileBill) : "-"}</td></tr>
+                                        ${providentFund ? `<tr><td>${payslipText("কর্মচারী প্রভিডেন্ট ফান্ড (পুরোনো রেকর্ড)", "Employee Provident Fund (Legacy Record)")}</td><td>${amount(providentFund)}</td></tr>` : ""}
+                                        ${healthInsurance ? `<tr><td>${payslipText("স্বাস্থ্য বীমা (পুরোনো রেকর্ড)", "Health Insurance (Legacy Record)")}</td><td>${amount(healthInsurance)}</td></tr>` : ""}
+                                        <tr><td>${payslipText("ঋণ পরিশোধ", "Loan Repayment")}</td><td>${Number(loanRepayment) ? amount(loanRepayment) : "-"}</td></tr>
+                                        <tr><td>${payslipText("অন্যান্য কর্তন", "Other Deductions")}</td><td>${Number(otherDeductions) ? amount(otherDeductions) : "-"}</td></tr>
+                                        ${legacyDeductions ? `<tr><td>${payslipText("কর্তন (পুরোনো রেকর্ড)", "Deductions (Legacy Record)")}</td><td>${amount(legacyDeductions)}</td></tr>` : ""}
+                                        <tr class="payslip-total-row"><td>${payslipText("মোট কর্তন", "Total Deductions")}</td><td>${Number(totalDeductions) ? amount(totalDeductions) : "-"}</td></tr>
                                     </tbody>
                                 </table>
                             </section>
 
                                                         </div>
 
-                            ${`<section class="payslip-remarks"><p><strong class="payslip-remarks-label">Remarks:</strong><span class="payslip-remarks-text">${record.remarks && String(record.remarks).trim() ? safe(record.remarks) : "-"}</span></p></section>`}
+                            ${`<section class="payslip-remarks"><p><strong class="payslip-remarks-label">${payslipText("মন্তব্য:", "Remarks:")}</strong><span class="payslip-remarks-text">${record.remarks && String(record.remarks).trim() ? safe(record.remarks) : "-"}</span></p></section>`}
 
 <div class="payslip-net-summary">
     <section class="payslip-net">
-        <span>NET PAY (BDT)</span>
+        <span>${payslipText("নিট প্রদেয় বেতন (টাকা)", "Net Pay (Taka)")}</span>
         <strong>${Number(netPay) ? amount(netPay) : "-"}</strong>
     </section>
     <section class="payslip-words">
-        <p><strong>Net Pay (In Words):</strong> ${Number(netPay) ? safe(amountInWords(netPay)) : "-"}</p>
+        <p><strong>${payslipText("কথায় নিট প্রদেয় বেতন:", "Net Pay in Words:")}</strong> ${Number(netPay) ? safe(amountInWords(netPay)) : "-"}</p>
     </section>
 </div>
 
                             <footer class="payslip-footer">
-    <p class="payslip-disclaimer">This is a system-generated payslip. For any query, please contact the HR Department.</p>
+    <p class="payslip-disclaimer">${payslipText("এই বেতন স্লিপটি সিস্টেম থেকে তৈরি করা হয়েছে। যেকোনো প্রয়োজনে মানবসম্পদ বিভাগের সঙ্গে যোগাযোগ করুন।", "This payslip has been generated by the system. Please contact the Human Resources Department for any assistance.")}</p>
     <div class="payslip-signature">
         <img class="payslip-authorized-signature-image"
              src="assets/logo/Authorized%20Signature.png"
-             alt="Authorized Signature">
+             alt="${payslipText("অনুমোদিত স্বাক্ষর", "Authorized Signature")}">
         <div class="payslip-signature-line"></div>
-        <strong>Authorized Signature</strong>
-        <span>HR Department</span>
+        <strong>${payslipText("অনুমোদিত স্বাক্ষর", "Authorized Signature")}</strong>
+        <span>${payslipText("মানবসম্পদ বিভাগ", "Human Resources Department")}</span>
     </div>
 </footer>
                         </article>
@@ -7600,7 +7652,7 @@ if (slipEmployee) {
                     const salaryPage = $("salaryPage");
 
                     if (!page || !pageContent || !salaryPage) {
-                        throw new Error("Pay Slip page could not be opened.");
+                        throw new Error("বেতন স্লিপের পৃষ্ঠা খোলা যায়নি।");
                     }
 
                     const root = document.documentElement;
@@ -7987,7 +8039,7 @@ if (bloodGroupFilter) {
             "Weekly Holidays": "সাপ্তাহিক ছুটি",
             "Office Holidays": "অফিস ছুটি",
             "Total Holidays": "মোট ছুটি",
-            "Working Days": "কর্মদিবস"
+            "কর্মদিবস": "কর্মদিবস"
         };
 
         const items = [
@@ -7995,7 +8047,7 @@ if (bloodGroupFilter) {
             ["Weekly Holidays", weeklyDays],
             ["Office Holidays", officeDays],
             ["Total Holidays", totalHolidays],
-            ["Working Days", daysInMonth - totalHolidays]
+            ["কর্মদিবস", daysInMonth - totalHolidays]
         ];
 
         summary.innerHTML = items.map(item =>
@@ -8974,7 +9026,7 @@ function renderTree() {
                             const staffGroup = document.createElement("div");
                             staffGroup.className = "organogram-staff";
                             const staffTitle = document.createElement("h4");
-                            staffTitle.textContent = (department || "Department") +
+                            staffTitle.textContent = (department || "বিভাগ") +
                                 " — Team (" + staff.length + ")";
                             staffGroup.appendChild(staffTitle);
 
@@ -10410,6 +10462,13 @@ function renderTree() {
             typeof window.AndroidEmployeeIdCardPrint.printEmployeeIdCard === "function") {
             window.AndroidEmployeeIdCardPrint.printEmployeeIdCard();
         } else {
+            document.body.classList.add("employee-id-card-print-mode");
+
+            const cleanupPrintMode = () => {
+                document.body.classList.remove("employee-id-card-print-mode");
+            };
+
+            window.addEventListener("afterprint", cleanupPrintMode, { once: true });
             window.print();
         }
     });

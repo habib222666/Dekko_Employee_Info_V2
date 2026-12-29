@@ -3559,3 +3559,47 @@ html[data-theme="dark"] #salaryLastMonthSummary .salary-selected-heading {
         font-size: 12px;
     }
 }
+
+/* REMOVE BLUE LEFT BORDERS ONLY IN DOUBLE PRINT */
+@media print {
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-info-table,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-table,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-section h4,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-net-summary,
+    #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-remarks {
+        border-left: none !important;
+    }
+}
+
+/* FINAL FIX: REMOVE BLUE LEFT ACCENTS IN DOUBLE PRINT ONLY */
+
+@media print {
+
+    html body #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-info-table,
+    html body #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-table,
+    html body #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-section h4,
+    html body #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-net-summary,
+    html body #paySlipPage.payslip-double-print-mode .professional-payslip .payslip-remarks {
+        border-left: 1px solid #808080 !important;
+    }
+
+}
+
+
+
+/* Employee ID Card print: prevent Salary Pay Slip from appearing. */
+@media print {
+    html body.employee-id-card-print-mode #paySlipPage {
+        display: none !important;
+        visibility: hidden !important;
+    }
+}
+
+
+/* Hide Employee ID Card during Double Pay Slip print only. */
+@media print {
+    html body:has(#paySlipPage.payslip-double-print-mode) #employeeIdCardPage {
+        display: none !important;
+        visibility: hidden !important;
+    }
+}

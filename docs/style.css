@@ -11662,6 +11662,10 @@ html body #editExistingEmployeePage > h1 {
     font-weight: 400;
 }
 
+html[lang="bn"] #salaryPage > h1::after {
+    content: "মাসিক বেতন স্লিপ, ম্যানুয়াল বেতন এন্ট্রি, ভাতা ও কর্তন ব্যবস্থাপনা";
+}
+
 #salaryPage > #salaryBackButton {
     display: inline-block;
     margin: 0 0 12px;
@@ -15069,4 +15073,10 @@ html[lang="bn"] body #allEmployeesBackButton {
 .employee-pabx-table .pabx-department-cell,
 .employee-pabx-table .pabx-number-cell {
     text-align: center;
+}
+
+
+/* Salary Page Back Button - SolaimanLipi */
+#salaryPage #salaryBackButton {
+    font-family: 'SolaimanLipi', sans-serif !important;
 }
