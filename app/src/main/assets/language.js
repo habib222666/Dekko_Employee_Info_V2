@@ -76,6 +76,18 @@
         "Select a month to view Head Office birthdays.": "প্রধান কার্যালয়ের জন্মদিনগুলো দেখতে একটি মাস নির্বাচন করুন।",
         "Select a month to view Factory birthdays.": "ফ্যাক্টরির জন্মদিনগুলো দেখতে একটি মাস নির্বাচন করুন।",
         "← Back": "← পিছনে",
+
+    "NID NO.:": "জাতীয় পরিচয়পত্র নম্বর:",
+    "If found, please return": "পাওয়া গেলে অনুগ্রহ করে ফেরত দিন",
+    "to the following address.": "নিম্নলিখিত ঠিকানায়।",
+    "DEKKO LEGACY GROUP": "ডেক্কো লিগ্যাসি গ্রুপ",
+    "Shimanto Shombhar (8th Floor),": "সীমান্ত সম্ভার (৮ম তলা),",
+    "Road No. 2, Dhanmondi,": "রোড নং ২, ধানমন্ডি,",
+    "Dhaka-1205, Bangladesh.": "ঢাকা-১২০৫, বাংলাদেশ।",
+    "Emergency Contact : 09666774400": "জরুরি যোগাযোগ : 09666774400",
+    "Authorized Signature": "অনুমোদিত স্বাক্ষর",
+    "Issuing Authority": "ইস্যুকারী কর্তৃপক্ষ",
+
         "👥 All Employees (Head Office)": "👥 সকল কর্মী (হেড অফিস)",
         "👥 All Employees (Factory)": "👥 সকল কর্মী (ফ্যাক্টরি)",
 

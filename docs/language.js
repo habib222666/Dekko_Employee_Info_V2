@@ -7,6 +7,18 @@
 
     const translations = {
     "← Back": "← পিছনে",
+
+    "NID NO.:": "জাতীয় পরিচয়পত্র নম্বর:",
+    "If found, please return": "পাওয়া গেলে অনুগ্রহ করে ফেরত দিন",
+    "to the following address.": "নিম্নলিখিত ঠিকানায়।",
+    "DEKKO LEGACY GROUP": "ডেক্কো লিগ্যাসি গ্রুপ",
+    "Shimanto Shombhar (8th Floor),": "সীমান্ত সম্ভার (৮ম তলা),",
+    "Road No. 2, Dhanmondi,": "রোড নং ২, ধানমন্ডি,",
+    "Dhaka-1205, Bangladesh.": "ঢাকা-১২০৫, বাংলাদেশ।",
+    "Emergency Contact : 09666774400": "জরুরি যোগাযোগ : 09666774400",
+    "Authorized Signature": "অনুমোদিত স্বাক্ষর",
+    "Issuing Authority": "ইস্যুকারী কর্তৃপক্ষ",
+
     "Holiday Calendar": "ছুটির ক্যালেন্ডার",
     "Government & Office Holidays": "সরকারি ও অফিস ছুটি",
     "Calendar year": "ক্যালেন্ডারের বছর",

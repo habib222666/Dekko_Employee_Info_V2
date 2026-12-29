@@ -1,7 +1,7 @@
 @font-face {
     font-family: "SolaimanLipi";
     src: url("fonts/SolaimanLipi.ttf") format("truetype");
-    font-weight: 100 900;
+    font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
@@ -10788,7 +10788,7 @@ html body #birthdayPage #birthdayMonths button.active:hover {
 
 /* E-mail Signature: slightly increase main container height */
 html body #emailSignaturePage {
-    padding-bottom: 20px !important;
+    padding-bottom: 40px !important;
 }
 
 /* DARK MODE: CLEAR SELECTED PAYSLIP MONTH */
@@ -14964,6 +14964,14 @@ html body #departmentHeader > button#employeeIdCardDashboardButton[hidden] {
     font-weight: 700 !important;
 }
 
+@font-face {
+    font-family: "SolaimanLipi";
+    src: url("fonts/SolaimanLipi-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* Bengali language mode: SolaimanLipi */
 html[lang="bn"] body,
 html[lang="bn"] body * {
@@ -15079,4 +15087,10 @@ html[lang="bn"] body #allEmployeesBackButton {
 /* Salary Page Back Button - SolaimanLipi */
 #salaryPage #salaryBackButton {
     font-family: 'SolaimanLipi', sans-serif !important;
+}
+
+
+/* ID Card Back - NID Font Size 6pt */
+#employeeIdCardPage .employee-id-card-back .id-card-nid {
+    font-size: 6pt !important;
 }

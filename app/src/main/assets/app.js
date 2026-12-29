@@ -10331,8 +10331,12 @@ function renderTree() {
                     ].join("-");
             })()
             : "-";
+        const isBanglaMode = window.DekkoLanguage?.get?.() === "bn";
         document.getElementById("idCardJoining").textContent =
-            "JOINING DATE: " + joiningDate;
+            (isBanglaMode
+                ? "যোগদানের তারিখঃ "
+                : "JOINING DATE: ") +
+            (isBanglaMode ? toBanglaDigits(joiningDate) : joiningDate);
         document.getElementById("idCardPhone").textContent =
             "Official Phone: " + (employee.phone_official || "-");
         document.getElementById("idCardEmail").textContent =
@@ -10397,8 +10401,14 @@ function renderTree() {
                 throw new Error("NID information could not be verified.");
             }
 
+            const nidValue = result.employee.nid || "-";
+            const isBanglaMode = window.DekkoLanguage?.get?.() === "bn";
+
+            document.querySelector(".id-card-nid").firstChild.textContent =
+                isBanglaMode ? "জাতীয় পরিচয়পত্র নম্বর: " : "NID NO.: ";
+
             document.getElementById("idCardNid").textContent =
-                result.employee.nid || "-";
+                isBanglaMode ? toBanglaDigits(nidValue) : nidValue;
             printButton.disabled = false;
             setStatus("Employee ID Card is ready.");
         } catch (error) {
