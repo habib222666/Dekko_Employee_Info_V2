@@ -14869,6 +14869,25 @@ html body #departmentHeader > button#employeeIdCardDashboardButton[hidden] {
 
 
 
+/* ID Card: center the complete card group inside its page */
+@media screen {
+    #employeeIdCardPage {
+        text-align: center !important;
+    }
+
+    #employeeIdCardPage #employeeIdCardPreview.employee-id-card-preview {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: flex-start !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 28px auto !important;
+        box-sizing: border-box !important;
+    }
+}
+
 /* ID Card: scaled side-by-side screen preview */
 @media screen and (max-width: 1000px) {
     #employeeIdCardPage #employeeIdCardPreview.employee-id-card-preview {
@@ -14877,8 +14896,10 @@ html body #departmentHeader > button#employeeIdCardDashboardButton[hidden] {
         flex-wrap: nowrap !important;
         justify-content: center !important;
         align-items: flex-start !important;
-        gap: 2mm !important;
-        width: 100% !important;
+        gap: 1.5mm !important;
+        width: fit-content !important;
+        max-width: 100% !important;
+        margin: 28px auto !important;
         overflow: visible !important;
         zoom: 1 !important;
     }
@@ -14886,7 +14907,7 @@ html body #departmentHeader > button#employeeIdCardDashboardButton[hidden] {
     #employeeIdCardPage #employeeIdCardPreview .employee-id-card-side {
         flex: 0 0 36.72mm !important;
         width: 54mm !important;
-        min-width: 54mm !important;
+        min-width: 0 !important;
         height: 86mm !important;
         transform: scale(0.68) !important;
         transform-origin: top left !important;

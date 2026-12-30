@@ -2673,6 +2673,7 @@ async function restoreSavedAdminSession() {
         "employeePhotoUploadPage",
         "editExistingEmployeePage",
         "employeePabxListPage",
+        "employeeIdCardPage",
         "emailSignaturePage",
         "userManagementPage"
     ];
@@ -2846,7 +2847,7 @@ async function restoreSavedAdminSession() {
     });
 
     document.getElementById("employeeIdCardBackButton")?.addEventListener("click", () => {
-        document.getElementById("employeeIdCardPage").style.display = "none";
+        hideFeaturePages();
         listPage.style.display = "block";
         window.scrollTo(0, 0);
     });
@@ -2933,7 +2934,7 @@ async function restoreSavedAdminSession() {
         const isBangla = window.DekkoLanguage?.get?.() === "bn";
         const pabxHeaders = isBangla
             ? ["ক্রমিক", "বিভাগ", "নাম", "পদবি", "পিএবিএক্স"]
-            : ["Sl.", "বিভাগ", "Name", "পদবি", "PABX"];
+            : ["Sl.", "Department", "Name", "Designation", "PABX"];
 
         pabxHeaders.forEach((label, headerIndex) => {
             const th = document.createElement("th");
@@ -8039,7 +8040,7 @@ if (bloodGroupFilter) {
             "Weekly Holidays": "সাপ্তাহিক ছুটি",
             "Office Holidays": "অফিস ছুটি",
             "Total Holidays": "মোট ছুটি",
-            "কর্মদিবস": "কর্মদিবস"
+            "Working Days": "কর্মদিবস"
         };
 
         const items = [
@@ -8047,7 +8048,7 @@ if (bloodGroupFilter) {
             ["Weekly Holidays", weeklyDays],
             ["Office Holidays", officeDays],
             ["Total Holidays", totalHolidays],
-            ["কর্মদিবস", daysInMonth - totalHolidays]
+            ["Working Days", daysInMonth - totalHolidays]
         ];
 
         summary.innerHTML = items.map(item =>
@@ -8338,7 +8339,7 @@ if (bloodGroupFilter) {
 
     window.addEventListener("holidayCalendarRefresh", loadYearRecords);
 
-    window.addEventListener("dekko:languagechange", () => {
+    document.addEventListener("dekko:languagechange", () => {
         buildMonthButtons();
         buildYearSelector();
         renderCalendar();
@@ -8400,7 +8401,7 @@ if (bloodGroupFilter) {
         cancelButton.style.display = "none";
     }
 
-    window.addEventListener("dekko:languagechange", () => {
+    document.addEventListener("dekko:languagechange", () => {
         if (recordId.value) {
             formTitle.textContent = uiText("Edit Calendar Entry", "ক্যালেন্ডারের তথ্য সম্পাদনা");
             saveButton.textContent = uiText("Update Entry", "তথ্য আপডেট করুন");
@@ -8631,7 +8632,7 @@ if (bloodGroupFilter) {
     }
 
     updateHolidayTodayDate();
-    window.addEventListener("dekko:languagechange", updateHolidayTodayDate);
+    document.addEventListener("dekko:languagechange", updateHolidayTodayDate);
     setInterval(updateHolidayTodayDate, 60000);
 })();
 
@@ -8654,7 +8655,7 @@ if (bloodGroupFilter) {
     }
 
     updateHolidayPageTodayDate();
-    window.addEventListener("dekko:languagechange", updateHolidayPageTodayDate);
+    document.addEventListener("dekko:languagechange", updateHolidayPageTodayDate);
     setInterval(updateHolidayPageTodayDate, 60000);
 })();
 
