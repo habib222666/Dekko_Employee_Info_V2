@@ -15115,3 +15115,133 @@ html[lang="bn"] body #allEmployeesBackButton {
 #employeeIdCardPage .employee-id-card-back .id-card-nid {
     font-size: 6pt !important;
 }
+
+
+/* DEKKO GLOBAL PAGE CONTAINER WIDTH - ALL PAGES V1 */
+html body #listPage,
+html body #detailsPage,
+html body #allEmployeesPage,
+html body #departmentPage,
+html body #favoritePage,
+html body #birthdayPage,
+html body #emailSignaturePage,
+html body #salaryPage,
+html body #headOfficeLayoutPage,
+html body #organogramPage,
+html body #holidayCalendarPage,
+html body #employeePabxListPage,
+html body #loginPage,
+html body #resetPasswordPage,
+html body #adminPage,
+html body #paySlipPage,
+html body #createEmployeeMenuPage,
+html body #addHeadOfficeEmployeePage,
+html body #addFactoryEmployeePage,
+html body #employeePhotoUploadPage,
+html body #editExistingEmployeePage,
+html body #employeeIdCardPage,
+html body #userManagementPage {
+    width: 100% !important;
+    max-width: 1200px !important;
+    box-sizing: border-box !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+
+/* DEKKO FINAL ALL-PAGES MAIN CONTAINER - 1200PX V3 */
+html body :is(
+    #listPage,
+    #detailsPage,
+    #allEmployeesPage,
+    #departmentPage,
+    #favoritePage,
+    #birthdayPage,
+    #emailSignaturePage,
+    #salaryPage,
+    #headOfficeLayoutPage,
+    #organogramPage,
+    #holidayCalendarPage,
+    #employeePabxListPage,
+    #loginPage,
+    #resetPasswordPage,
+    #adminPage,
+    #paySlipPage,
+    #createEmployeeMenuPage,
+    #addHeadOfficeEmployeePage,
+    #addFactoryEmployeePage,
+    #employeePhotoUploadPage,
+    #editExistingEmployeePage,
+    #employeeIdCardPage,
+    #userManagementPage
+) {
+    box-sizing: border-box !important;
+    width: calc(100% - 40px) !important;
+    max-width: 1200px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+}
+
+/* DARK MODE: WHITE OUTLINE ON EVERY MAIN CONTAINER */
+html[data-theme="dark"] body :is(
+    #listPage,
+    #detailsPage,
+    #allEmployeesPage,
+    #departmentPage,
+    #favoritePage,
+    #birthdayPage,
+    #emailSignaturePage,
+    #salaryPage,
+    #headOfficeLayoutPage,
+    #organogramPage,
+    #holidayCalendarPage,
+    #employeePabxListPage,
+    #loginPage,
+    #resetPasswordPage,
+    #adminPage,
+    #paySlipPage,
+    #createEmployeeMenuPage,
+    #addHeadOfficeEmployeePage,
+    #addFactoryEmployeePage,
+    #employeePhotoUploadPage,
+    #editExistingEmployeePage,
+    #employeeIdCardPage,
+    #userManagementPage
+) {
+    border: 1px solid #ffffff !important;
+    border-radius: 16px !important;
+}
+
+/* MOBILE RESPONSIVE WIDTH */
+@media (max-width: 600px) {
+    html body :is(
+        #listPage,
+        #detailsPage,
+        #allEmployeesPage,
+        #departmentPage,
+        #favoritePage,
+        #birthdayPage,
+        #emailSignaturePage,
+        #salaryPage,
+        #headOfficeLayoutPage,
+        #organogramPage,
+        #holidayCalendarPage,
+        #employeePabxListPage,
+        #loginPage,
+        #resetPasswordPage,
+        #adminPage,
+        #paySlipPage,
+        #createEmployeeMenuPage,
+        #addHeadOfficeEmployeePage,
+        #addFactoryEmployeePage,
+        #employeePhotoUploadPage,
+        #editExistingEmployeePage,
+        #employeeIdCardPage,
+        #userManagementPage
+    ) {
+        width: calc(100% - 20px) !important;
+        max-width: 1200px !important;
+    }
+}

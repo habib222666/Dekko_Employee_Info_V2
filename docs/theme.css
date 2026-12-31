@@ -979,7 +979,7 @@ html body #salaryPage,
 html body #organogramPage,
 html body #holidayCalendarPage {
     width: 100% !important;
-    max-width: 1100px !important;
+    max-width: 1200px !important;
     box-sizing: border-box !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -1247,8 +1247,8 @@ html body #headOfficeLayoutPage,
 html body #organogramPage,
 html body #emailSignaturePage {
     box-sizing: border-box !important;
-    width: calc(100% - 50px) !important;
-    max-width: 1100px !important;
+    width: 100% !important;
+    max-width: 1200px !important;
     margin: 20px auto !important;
     padding: 20px !important;
 }
@@ -1331,8 +1331,8 @@ body:has(#emailSignaturePage[style*="display: block"]) #dashboardTopActions > .w
 /* HEAD OFFICE LAYOUT - SINGLE OUTER CONTAINER */
 html body #headOfficeLayoutPage {
     box-sizing: border-box !important;
-    width: calc(100% - 50px) !important;
-    max-width: 1100px !important;
+    width: 100% !important;
+    max-width: 1200px !important;
     min-height: 0 !important;
     margin: 20px auto !important;
     padding: 24px !important;
@@ -2135,8 +2135,9 @@ html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table tbody td
 
 /* PABX: Visible 1px outer frame - Dark Mode */
 html[data-theme="dark"] body #employeePabxListPage .employee-pabx-table {
-    outline: 1px solid #ffffff !important;
-    outline-offset: -1px !important;
+    outline: none !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 12px !important;
 }
 
 /* PABX: Dark Mode - White 1px borders */
@@ -4819,4 +4820,134 @@ html[lang="bn"] body #homeBirthdayTitle {
 html[lang="bn"] body #birthdayPage .birthday-hero-script,
 html[lang="bn"] body #birthdayPage .birthday-hero-message {
     font-family: "BenSen Handwriting", cursive !important;
+}
+
+
+/* DEKKO FINAL DARK MODE ROUNDED WHITE BORDER V2 */
+html[data-theme="dark"] body :is(
+    #listPage,
+    #detailsPage,
+    #allEmployeesPage,
+    #departmentPage,
+    #favoritePage,
+    #birthdayPage,
+    #emailSignaturePage,
+    #salaryPage,
+    #headOfficeLayoutPage,
+    #organogramPage,
+    #holidayCalendarPage,
+    #employeePabxListPage,
+    #loginPage,
+    #resetPasswordPage,
+    #adminPage,
+    #paySlipPage,
+    #createEmployeeMenuPage,
+    #addHeadOfficeEmployeePage,
+    #addFactoryEmployeePage,
+    #employeePhotoUploadPage,
+    #editExistingEmployeePage,
+    #employeeIdCardPage,
+    #userManagementPage
+) {
+    outline: none !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 16px !important;
+}
+
+
+/* DEKKO FINAL ALL-PAGES MAIN CONTAINER - 1200PX V3 */
+html body :is(
+    #listPage,
+    #detailsPage,
+    #allEmployeesPage,
+    #departmentPage,
+    #favoritePage,
+    #birthdayPage,
+    #emailSignaturePage,
+    #salaryPage,
+    #headOfficeLayoutPage,
+    #organogramPage,
+    #holidayCalendarPage,
+    #employeePabxListPage,
+    #loginPage,
+    #resetPasswordPage,
+    #adminPage,
+    #paySlipPage,
+    #createEmployeeMenuPage,
+    #addHeadOfficeEmployeePage,
+    #addFactoryEmployeePage,
+    #employeePhotoUploadPage,
+    #editExistingEmployeePage,
+    #employeeIdCardPage,
+    #userManagementPage
+) {
+    box-sizing: border-box !important;
+    width: calc(100% - 40px) !important;
+    max-width: 1200px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+}
+
+/* DARK MODE: WHITE OUTLINE ON EVERY MAIN CONTAINER */
+html[data-theme="dark"] body :is(
+    #listPage,
+    #detailsPage,
+    #allEmployeesPage,
+    #departmentPage,
+    #favoritePage,
+    #birthdayPage,
+    #emailSignaturePage,
+    #salaryPage,
+    #headOfficeLayoutPage,
+    #organogramPage,
+    #holidayCalendarPage,
+    #employeePabxListPage,
+    #loginPage,
+    #resetPasswordPage,
+    #adminPage,
+    #paySlipPage,
+    #createEmployeeMenuPage,
+    #addHeadOfficeEmployeePage,
+    #addFactoryEmployeePage,
+    #employeePhotoUploadPage,
+    #editExistingEmployeePage,
+    #employeeIdCardPage,
+    #userManagementPage
+) {
+    border: 1px solid #ffffff !important;
+    border-radius: 16px !important;
+}
+
+/* MOBILE RESPONSIVE WIDTH */
+@media (max-width: 600px) {
+    html body :is(
+        #listPage,
+        #detailsPage,
+        #allEmployeesPage,
+        #departmentPage,
+        #favoritePage,
+        #birthdayPage,
+        #emailSignaturePage,
+        #salaryPage,
+        #headOfficeLayoutPage,
+        #organogramPage,
+        #holidayCalendarPage,
+        #employeePabxListPage,
+        #loginPage,
+        #resetPasswordPage,
+        #adminPage,
+        #paySlipPage,
+        #createEmployeeMenuPage,
+        #addHeadOfficeEmployeePage,
+        #addFactoryEmployeePage,
+        #employeePhotoUploadPage,
+        #editExistingEmployeePage,
+        #employeeIdCardPage,
+        #userManagementPage
+    ) {
+        width: calc(100% - 20px) !important;
+        max-width: 1200px !important;
+    }
 }
