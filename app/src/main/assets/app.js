@@ -1410,25 +1410,26 @@ async function setupDetailsEdit(employee, source, previousPage) {
 
         const heading = document.createElement("h3");
         heading.textContent = "Edit Employee Information";
+        const isBangla = window.DekkoLanguage?.get?.() === "bn";
         form.appendChild(heading);
 
         const fields = [
-            ["employee_name", "কর্মচারীর নাম", "text"],
-            ["designation", "পদবি", "text"],
+            ["employee_name", isBangla ? "কর্মচারীর নাম" : "Employee Name", "text"],
+            ["designation", isBangla ? "পদবি" : "Designation", "text"],
             ["company", "Company", "text"],
-            ["department", "বিভাগ", "text"],
+            ["department", isBangla ? "বিভাগ" : "Department", "text"],
             ["phone_official", "Official No.", "text"],
             ["personal_no", "Personal No.", "text"],
             ["email_official", "Email Address", "email"],
             ["pabx_number", "PABX No.", "text"],
             ["blood_group", "Blood Group", "text"],
-            ["joining_date", "যোগদানের তারিখ", "date"],
+            ["joining_date", isBangla ? "যোগদানের তারিখ" : "Joining Date", "date"],
             ["birthday_text", "Birthday", "text"],
             ["date_of_birth", "Date of Birth", "date"],
             ["nid", "NID No.", "text"],
             ["tin_no", "TIN No.", "text"],
-            ["bank_name", "ব্যাংকের নাম", "text"],
-            ["account_no", "অ্যাকাউন্ট নম্বর", "text"]
+            ["bank_name", isBangla ? "ব্যাংকের নাম" : "Bank Name", "text"],
+            ["account_no", isBangla ? "অ্যাকাউন্ট নম্বর" : "Account Number", "text"]
         ];
 
         const privateFields = new Set([
