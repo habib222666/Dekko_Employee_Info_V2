@@ -362,7 +362,6 @@ html body button#dekkoThemeToggle {
 }
 
 /* FINAL: Keep all main pages at a consistent 1200px width */
-html body #listPage,
 html body #organogramPage,
 html body #holidayCalendarPage,
 html body #allEmployeesPage,
@@ -383,7 +382,6 @@ html body #paySlipPage {
 }
 
 /* FINAL: Align every page content with Welcome card left edge */
-html body #listPage,
 html body #organogramPage,
 html body #holidayCalendarPage,
 html body #allEmployeesPage,
@@ -4825,7 +4823,6 @@ html[lang="bn"] body #birthdayPage .birthday-hero-message {
 
 /* DEKKO FINAL DARK MODE ROUNDED WHITE BORDER V2 */
 html[data-theme="dark"] body :is(
-    #listPage,
     #detailsPage,
     #allEmployeesPage,
     #departmentPage,
@@ -4857,7 +4854,6 @@ html[data-theme="dark"] body :is(
 
 /* DEKKO FINAL ALL-PAGES MAIN CONTAINER - 1200PX V3 */
 html body :is(
-    #listPage,
     #detailsPage,
     #allEmployeesPage,
     #departmentPage,
@@ -4892,7 +4888,6 @@ html body :is(
 
 /* DARK MODE: WHITE OUTLINE ON EVERY MAIN CONTAINER */
 html[data-theme="dark"] body :is(
-    #listPage,
     #detailsPage,
     #allEmployeesPage,
     #departmentPage,
@@ -4923,7 +4918,6 @@ html[data-theme="dark"] body :is(
 /* MOBILE RESPONSIVE WIDTH */
 @media (max-width: 600px) {
     html body :is(
-        #listPage,
         #detailsPage,
         #allEmployeesPage,
         #departmentPage,

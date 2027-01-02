@@ -6663,10 +6663,10 @@ button.department-card.department-color-30 { background-color: #ede9fe !importan
 
 #listPage {
     width: 100% !important;
-    max-width: 1180px !important;
+    max-width: none !important;
     min-height: 100vh;
     margin: 0 auto !important;
-    padding: 22px 24px 110px !important;
+    padding: 22px 0 110px !important;
     background: transparent;
 }
 
@@ -9414,6 +9414,18 @@ body button#dekkoThemeToggle {
 }
 
 
+/* HOMEPAGE INNER CONTENT WIDTH - 1100PX */
+#welcomeContainer > #dashboardTopActions,
+#welcomeContainer > #appTitle,
+#departmentSection > #departmentHeader,
+#departmentSection > #homeBirthdaySection {
+    width: 100% !important;
+    max-width: 1100px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+}
+
 /* FINAL MATCH ALL WHITE CONTAINER EDGES WITH PABX V3 */
 #detailsPage,
 #allEmployeesPage,
@@ -9429,6 +9441,7 @@ body button#dekkoThemeToggle {
     box-sizing: border-box !important;
     width: 100% !important;
     max-width: 1200px !important;
+    margin-top: 22px !important;
     margin-left: auto !important;
     margin-right: auto !important;
     padding-left: 20px !important;
@@ -15118,7 +15131,6 @@ html[lang="bn"] body #allEmployeesBackButton {
 
 
 /* DEKKO GLOBAL PAGE CONTAINER WIDTH - ALL PAGES V1 */
-html body #listPage,
 html body #detailsPage,
 html body #allEmployeesPage,
 html body #departmentPage,
@@ -15151,7 +15163,6 @@ html body #userManagementPage {
 
 /* DEKKO FINAL ALL-PAGES MAIN CONTAINER - 1200PX V3 */
 html body :is(
-    #listPage,
     #detailsPage,
     #allEmployeesPage,
     #departmentPage,
@@ -15186,7 +15197,6 @@ html body :is(
 
 /* DARK MODE: WHITE OUTLINE ON EVERY MAIN CONTAINER */
 html[data-theme="dark"] body :is(
-    #listPage,
     #detailsPage,
     #allEmployeesPage,
     #departmentPage,
@@ -15217,7 +15227,6 @@ html[data-theme="dark"] body :is(
 /* MOBILE RESPONSIVE WIDTH */
 @media (max-width: 600px) {
     html body :is(
-        #listPage,
         #detailsPage,
         #allEmployeesPage,
         #departmentPage,
