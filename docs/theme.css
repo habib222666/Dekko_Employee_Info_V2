@@ -4945,3 +4945,53 @@ html[data-theme="dark"] body :is(
         max-width: 1200px !important;
     }
 }
+
+/* EMPLOYEE ID CARD - DARK MODE BACKGROUNDS ONLY */
+html[data-theme="dark"] body #employeeIdCardPage .id-card-page-header {
+    background: #000000 !important;
+}
+
+html[data-theme="dark"] body #employeeIdCardPage #employeeIdCardSearch,
+html[data-theme="dark"] body #employeeIdCardPage #employeeIdCardEmployee,
+html[data-theme="dark"] body #employeeIdCardPage .id-card-suggestions,
+html[data-theme="dark"] body #employeeIdCardPage .id-card-suggestion-item,
+html[data-theme="dark"] body #employeeIdCardPage #employeeIdCardStatus {
+    background: #000000 !important;
+}
+
+html[data-theme="dark"] body #employeeIdCardPage #employeeIdCardSearch,
+html[data-theme="dark"] body #employeeIdCardPage #employeeIdCardEmployee,
+html[data-theme="dark"] body #employeeIdCardPage .id-card-suggestion-item {
+    color: #ffffff !important;
+}
+
+/* EMPLOYEE ID CARD MAIN CONTAINER - DARK MODE */
+html[data-theme="dark"] body #employeeIdCardPage {
+    background: #000000 !important;
+}
+
+/* BIRTHDAY CARD DETAILS - DARK MODE WHITE TEXT */
+html[data-theme="dark"] body .home-birthday-role,
+html[data-theme="dark"] body .home-birthday-date {
+    color: #ffffff !important;
+}
+
+/* BOTTOM DEKKO LOGO - DARK MODE WHITE */
+html[data-theme="dark"] body #homeBottomLogo {
+    filter: brightness(0) invert(1) !important;
+}
+
+/* REDUCE SPACE BELOW BOTTOM LOGO */
+body #homeBottomLogo {
+    margin-bottom: 0 !important;
+}
+
+/* REDUCE HOMEPAGE BIRTHDAY CONTAINER BOTTOM SPACE */
+html body #departmentSection > #homeBirthdaySection {
+    padding-bottom: 6px !important;
+}
+
+/* HOMEPAGE BIRTHDAY CONTAINER - BOTTOM SPACE 2PX */
+html body #departmentSection > #homeBirthdaySection {
+    padding-bottom: 2px !important;
+}
