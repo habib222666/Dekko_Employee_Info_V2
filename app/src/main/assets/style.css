@@ -2914,7 +2914,7 @@ button.department-card.department-color-30 { background-color: #ede9fe !importan
 }
 
 .organogram-header {
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
@@ -2970,7 +2970,7 @@ button.department-card.department-color-30 { background-color: #ede9fe !importan
 }
 
 .organogram-content {
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
@@ -3252,7 +3252,7 @@ button.department-card.department-color-30 { background-color: #ede9fe !importan
 
 .holiday-calendar-header,
 .holiday-calendar-content {
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
@@ -7075,7 +7075,7 @@ body button#dekkoThemeToggle {
 /* Individual feature pages */
 .create-employee-feature-page {
     width: 100%;
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 20px auto;
     padding: 20px;
     border: 1px solid #e2e8f0;
@@ -7939,7 +7939,7 @@ html body button#adminButton {
 
 .head-office-layout-header,
 .head-office-layout-content {
-    max-width: 1100px;
+    max-width: 1200px;
     margin-left: auto;
     margin-right: auto;
 }
@@ -9028,7 +9028,7 @@ html[data-theme="dark"] #birthdayPage .birthday-table thead th {
 /* Dashboard main white container */
 #departmentSection {
     width: 100% !important;
-    max-width: 1100px !important;
+    max-width: 1200px !important;
     box-sizing: border-box !important;
     margin: 20px auto !important;
     padding: 20px 20px 10px !important;
@@ -9060,7 +9060,7 @@ html[data-theme="dark"] #birthdayPage .birthday-table thead th {
    Keep Employee PABX List untouched. */
 .create-employee-feature-page:not(#employeePabxListPage) {
     width: 100% !important;
-    max-width: 1100px !important;
+    max-width: 1200px !important;
     box-sizing: border-box !important;
     margin: 20px auto !important;
     padding: 20px !important;
@@ -9127,7 +9127,7 @@ html[data-theme="dark"] #birthdayPage .birthday-table thead th {
 #holidayCalendarPage {
     display: block;
     width: calc(100% - 40px) !important;
-    max-width: 1100px !important;
+    max-width: 1200px !important;
     margin: 20px auto !important;
     padding: 20px !important;
     box-sizing: border-box !important;
@@ -9339,7 +9339,7 @@ body button#dekkoThemeToggle {
 #organogramPage,
 #holidayCalendarPage {
     width: 100% !important;
-    max-width: 1100px !important;
+    max-width: 1200px !important;
     margin: 20px auto !important;
     box-sizing: border-box !important;
 }
@@ -9387,7 +9387,7 @@ body button#dekkoThemeToggle {
 #welcomeContainer {
     box-sizing: content-box !important;
     width: 100% !important;
-    max-width: 1100px !important;
+    max-width: 1200px !important;
 }
 
 @media (max-width: 600px) {
@@ -9428,7 +9428,7 @@ body button#dekkoThemeToggle {
 #welcomeContainer {
     box-sizing: border-box !important;
     width: 100% !important;
-    max-width: 1100px !important;
+    max-width: 1200px !important;
     margin-left: auto !important;
     margin-right: auto !important;
     padding-left: 20px !important;
@@ -9595,7 +9595,7 @@ html body .email-signature-division-card small {
 #organogramPage, #holidayCalendarPage, #employeePabxListPage {
     box-sizing: border-box !important;
     width: calc(100% - 50px) !important;
-    max-width: 1100px !important;
+    max-width: 1200px !important;
     margin-left: auto !important;
     margin-right: auto !important;
 }
@@ -9636,7 +9636,7 @@ html body #organogramPage,
 html body #emailSignaturePage {
     box-sizing: border-box !important;
     width: calc(100% - 50px) !important;
-    max-width: 1100px !important;
+    max-width: 1200px !important;
     margin: 20px auto !important;
     padding: 20px !important;
     border: 1px solid #e2e8f0 !important;
@@ -9738,7 +9738,7 @@ body:has(#emailSignaturePage[style*="display: block"]) .welcome-badge {
 
 /* E-mail Signature: fixed 1100px desktop container */
 html body #emailSignaturePage {
-    width: 1100px !important;
+    width: 1200px !important;
     max-width: calc(100% - 50px) !important;
 }
 
